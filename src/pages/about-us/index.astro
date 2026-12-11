@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Stats from '../../components/Stats.astro';
+import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
+import Clients from '../../components/Clients.astro';
+import { site } from '../../data/site';
+const about = [
+  ['Website Design & Development', 'We build responsive, user-friendly, and SEO-optimized websites that drive business growth and deliver exceptional results.', 'code'],
+  ['Mobile Application Design', 'From concept to launch, we design and develop intuitive mobile applications that users love and that meet your business objectives.', 'layout'],
+  ['3D & 2D', 'Our team creates stunning 3D/2D animations and assets for gaming, film and advertising, bringing your creative visions to life.', 'cube'],
+  ['UI/UX Design & Research', 'We offer comprehensive UI/UX services to ensure your digital products are intuitive, engaging and easy to use, backed by thorough research.', 'pen'],
+  ['Virtual Reality Apps', 'Step into the future with immersive virtual reality applications. We develop innovative VR solutions for a variety of industries.', 'vr'],
+  ['Digital Marketing', 'Leverage our digital marketing expertise to enhance your online presence, reach your target audience, and achieve measurable results.', 'chart'],
+];
+const why = [
+  ['Client-Centric Approach', 'We prioritize your goals and tailor our solutions to your business vision.'],
+  ['End-to-End Expertise', 'From concept and design to deployment and marketing — everything under one roof.'],
+  ['SEO & Performance', 'Every website and app we build is optimized for speed, scalability, and search visibility.'],
+  ['Innovative Minds', 'We stay ahead of trends to deliver future-ready digital products.'],
+];
+---
+<Base title="About us" description="Salto Corp is a next-generation agency born in Noida with one mission — to make businesses leap forward through reliable technology, creative design, and human-centered innovation." path="/about-us/">
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>About US</span>
+      <h1 class="h1 split">Crafting Digital Experiences That <span class="grad">Inspire</span></h1>
+      <p class="lead" data-reveal>We turn ideas into visually stunning, high-performance digital products that help brands stand out in the digital landscape.</p>
+      <div class="hero__cta" data-reveal><a class="btn btn--lg magnetic" href="/get-in-touch/"><span>Contact Us</span><i class="btn__ic"><Icon name="arrow" /></i></a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow" data-reveal>About Saltocorp</span>
+        <h2 class="split">Your trusted partner for innovative digital solutions.</h2>
+        <p class="lead" data-reveal>Salto Corp is a next-generation agency born in Noida with one mission — <b>to make businesses leap forward</b> through reliable technology, creative design, and human-centered innovation.</p>
+        <p class="lead" data-reveal>From web development and custom applications to CRM support, 3D animation, UI/UX design, and digital platforms, we craft solutions that feel alive, intuitive, and meaningful. Every project is treated as a <b>bold transformation</b>, not just general execution.</p>
+      </div>
+      <Stats stats={[
+        { value: 75, suffix: '+', label: 'Happy Customers' },
+        { value: 72, suffix: '+', label: 'Projects Delivered' },
+        { value: 98, suffix: '%', label: 'Client Satisfaction' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="Our Services" title="Everything under one roof" />
+      <div class="cards cards--3 svc">
+        {about.map(([t, d, ic], i) => (
+          <article class="card tilt spot svc__card" data-reveal style={`--d:${i * 60}ms`}>
+            <span class="svc__ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap duo">
+      <div>
+        <SectionHead eyebrow="Who We Are" title="A team of designers, developers, artists, and strategists." text="Committed to delivering innovative digital solutions that go beyond the ordinary." />
+        <p class="lead" data-reveal>Founded by passionate creators and tech innovators, Saltocorp has grown into a trusted partner for startups, enterprises, and creative studios worldwide. Our expertise lies in blending creativity with functionality — ensuring every product we create not only looks amazing but also performs flawlessly.</p>
+      </div>
+      <div class="mv">
+        <article class="card spot tilt" data-reveal>
+          <span class="card__n">Mission</span>
+          <h3>Empower businesses with cutting-edge design and technology</h3>
+          <p>To empower businesses with cutting-edge design and technology, delivering <b>customized digital solutions</b> that drive growth, engagement, and long-term success. We strive to be more than a service provider — we aim to be your creative and technical partner at every step of your digital journey.</p>
+        </article>
+        <article class="card spot tilt" data-reveal>
+          <span class="card__n">Vision</span>
+          <h3>The go-to name for digital</h3>
+          <p>To become the go-to name for <b>website design</b>, <b>app development</b>, and <b>digital marketing services</b>, known for innovation, reliability, and creativity. We envision a world where technology and design come together seamlessly to create meaningful human experiences.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="Our clients" title="Brands we’ve worked with" />
+      <Clients />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="Why us" title="Why Choose Us, Saltocorp?" />
+      <div class="cards cards--4">
+        {why.map(([t, d], i) => <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}><span class="card__n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Let’s create together" text="Let’s build something amazing together. Get in touch with our team today." button="Query Now" />
+</Base>

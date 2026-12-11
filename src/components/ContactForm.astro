@@ -1,0 +1,28 @@
+---
+interface Props { subject?: boolean; title?: string; type?: string; career?: boolean; button?: string; }
+import { careerRoles, jobTypes } from '../data/site';
+const { subject = true, title = 'Send me a message', career = false, button = 'Send Message' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<form class="form" data-form data-endpoint={endpoint} data-kind={career ? 'Career application' : 'Contact'} novalidate>
+  <h3>{title}</h3>
+  <div class="grid2">
+    <label class="field"><input name="name" required placeholder=" " autocomplete="name" /><span>{career ? 'Full Name' : 'Name'} *</span></label>
+    {career && <label class="field"><input name="phone" type="tel" required placeholder=" " autocomplete="tel" /><span>Phone Number *</span></label>}
+    <label class="field"><input name="email" type="email" required placeholder=" " autocomplete="email" /><span>Email *</span></label>
+    {subject && !career && <label class="field"><input name="subject" required placeholder=" " /><span>Subject *</span></label>}
+  </div>
+  {career ? (
+    <>
+      <div class="grid2">
+        <label class="field sel"><select name="jobType" required>{jobTypes.map((j) => <option>{j}</option>)}</select><span>Job Type *</span></label>
+        <label class="field sel"><select name="role" required>{careerRoles.map((j) => <option>{j}</option>)}</select><span>We are currently hiring for *</span></label>
+      </div>
+      <label class="field"><input name="resume" type="url" required placeholder=" " /><span>Resume (Drive link) *</span></label>
+    </>
+  ) : (
+    <label class="field"><textarea name="message" rows="4" required placeholder=" "></textarea><span>{subject ? 'Comment or Message' : 'Message'} *</span></label>
+  )}
+  <button class="btn magnetic" type="submit"><span>{career ? 'Submit' : button}</span><i class="btn__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></button>
+  <p class="form__msg" role="status" aria-live="polite"></p>
+</form>

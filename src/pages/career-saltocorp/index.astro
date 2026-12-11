@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Marquee from '../../components/Marquee.astro';
+import Icon from '../../components/Icon.astro';
+import { site, marqueeWords, careerRoles } from '../../data/site';
+---
+<Base title="Career" description="Join Saltocorp — industry-experienced developers, designers and marketers. Apply for full-time, internship, work-from-home or part-time roles." path="/career-saltocorp/">
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>Career</span>
+      <h1 class="h1 split">Industry-Experienced Developers, <span class="grad">On-Demand</span></h1>
+      <p class="lead" data-reveal>We love to collaborate. And make awesome stuff.</p>
+      <div class="pills" data-reveal><b class="muted">Hiring:</b>{careerRoles.map((r) => <span>{r}</span>)}</div>
+    </div>
+  </section>
+  <Marquee words={marqueeWords} />
+  <section class="sec">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow" data-reveal>Get In Touch</span>
+        <h2 class="split">Apply and join the team</h2>
+        <ul class="reach reach--big" data-reveal>
+          <li><Icon name="pin" /><span>{site.address}</span></li>
+          <li><Icon name="phone" /><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+      <div class="panel" data-reveal><ContactForm career title="Send me a message" /></div>
+    </div>
+  </section>
+</Base>

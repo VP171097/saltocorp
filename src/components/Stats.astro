@@ -1,0 +1,13 @@
+---
+import type { Stat } from '../data/site';
+interface Props { stats: Stat[]; }
+const { stats } = Astro.props;
+---
+<div class="stats">
+  {stats.map((s) => (
+    <div class="stat" data-reveal>
+      <div class="stat__n"><span data-count={s.value}>0</span><em>{s.suffix}</em></div>
+      <div class="stat__l">{s.label}</div>
+    </div>
+  ))}
+</div>

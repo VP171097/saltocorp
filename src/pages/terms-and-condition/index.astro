@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { terms, termsIntro, termsUpdated } from '../../data/terms';
+import { site } from '../../data/site';
+---
+<Base title="Terms and Condition" description="Saltocorp terms and conditions and privacy policy." path="/terms-and-condition/">
+  <section class="hero hero--inner hero--short">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>Legal</span>
+      <h1 class="h1 split">Terms and <span class="grad">Condition</span></h1>
+      <p class="muted" data-reveal>Last updated: {termsUpdated}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap legal">
+      <aside class="toc" data-toc>
+        <b>On this page</b>
+        <ol>{terms.map((t) => <li><a href={`#${t.id}`}>{t.title}</a></li>)}<li><a href="#contact-us">Contact Us</a></li></ol>
+      </aside>
+      <article class="prose">
+        {termsIntro.map((p) => <p>{p}</p>)}
+        {terms.map((t) => (
+          <section id={t.id} data-reveal>
+            <h2>{t.title}</h2>
+            {t.paras?.map((p) => <p>{p}</p>)}
+            {t.defs && <dl>{t.defs.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>}
+            {t.list && <ul>{t.list.map((l) => <li>{l}</li>)}</ul>}
+          </section>
+        ))}
+        <section id="contact-us" data-reveal>
+          <h2>Contact Us</h2>
+          <p>If you have any questions about this Privacy Policy, You can contact us:</p>
+          <ul>
+            <li>By email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>By visiting this page on our website: <a href="/get-in-touch/">saltocorp.com/get-in-touch</a></li>
+            <li>By phone number: <a href={`tel:${site.phoneHref}`}>{site.phoneHref.replace('+91', '+91 ')}</a></li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </section>
+</Base>

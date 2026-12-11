@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+const why = [
+  ['Fast Response', 'Our team responds within 24 hours to all project inquiries.'],
+  ['Long-Term Support', 'We stay with you from concept to continuous growth.'],
+  ['Free Consultation', 'Discuss your website design or app idea with our experts.'],
+  ['Expert Guidance', 'We recommend the best digital strategy for your business.'],
+];
+const trust = ['Strategic digital marketing', 'Engaging UI/UX design', 'High-performance websites & mobile apps', 'Immersive Virtual Reality experiences', 'Visually stunning 3D & 2D animation'];
+---
+<Base title="Get In Touch" description="Every great project begins with a conversation. Talk to Saltocorp about your website, app or 3D digital experience." path="/get-in-touch/">
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>Contact Us</span>
+      <h1 class="h1 split">Get In <span class="grad">Touch</span></h1>
+      <p class="lead" data-reveal>At <b>Saltocorp</b>, we believe every great project begins with a conversation. Whether you’re looking to revamp your website design, build a new application, or develop immersive 3D digital experiences — we’re here to help turn your vision into reality.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap contact">
+      <div>
+        <h2 class="split">Your goals matter to us. Let’s make your brand stand out in the digital world.</h2>
+        <p class="lead" data-reveal>We believe that great digital solutions start with a great conversation. Reach out to us today, and let’s explore how our expertise can bring your vision to life and drive your business growth.</p>
+        <ul class="reach reach--big" data-reveal>
+          <li><Icon name="phone" /><a href={`tel:${site.phoneHref}`}>+91 93541 55311</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Icon name="pin" /><span>Noida sector 125, Uttar Pradesh.</span></li>
+        </ul>
+        <p class="muted small" data-reveal>From startups to global brands, businesses trust Saltocorp for:</p>
+        <div class="pills" data-reveal>{trust.map((t) => <span>{t}</span>)}</div>
+      </div>
+      <div class="panel" data-reveal><ContactForm subject={false} title="Contact Us" /></div>
+    </div>
+  </section>
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <h2 class="split sh">Why Contact Saltocorp</h2>
+      <div class="cards cards--4">
+        {why.map(([t, d], i) => <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}><span class="card__n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></article>)}
+      </div>
+    </div>
+  </section>
+</Base>
