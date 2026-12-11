@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Stats from '../../components/Stats.astro';
+import Clients from '../../components/Clients.astro';
+import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
+import { services, websiteSteps } from '../../data/site';
+---
+<Base title="Our Services" description="Website design, app development, VR, UI/UX, 3D & 2D animation and digital marketing — full-service digital solutions by Saltocorp." path="/our-services/">
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>Our Services</span>
+      <h1 class="h1 split">Empowering <span class="grad">Enterprise IT</span></h1>
+      <p class="lead" data-reveal><b>IT Solution for Growing Businesses.</b> Maximize your IT performance and security with AI-driven technologies and expert-managed services.</p>
+      <div class="hero__cta" data-reveal>
+        <a class="btn btn--lg magnetic" href="/get-in-touch/"><span>Get started</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+      </div>
+      <div class="badges" data-reveal><span>High Performance</span><span>Creative Design</span><span>Pixel Perfect</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="lead narrow big-lead" data-reveal>At <b>Saltocorp</b>, we transform ideas into powerful digital experiences. As a full-service <b>website design and app development company</b>, we specialize in innovative, result-driven solutions that help your business grow online. From visually captivating 3D animations to seamless user experiences, we ensure every project reflects creativity, technology, and strategic thinking.</p>
+      <div class="cards cards--3 svc">
+        {services.map((s, i) => (
+          <a href={s.href} class="card tilt spot svc__card" data-reveal style={`--d:${i * 60}ms`}>
+            <span class="svc__ic"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p class="svc__lead">{s.lead}</p>
+            <p>{s.text}</p>
+            <span class="svc__go">Explore <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="Clients" title="Clients we had the pleasure of working with" />
+      <Clients />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="Process" title="Why Choose Salto Corp for Your Website Design Needs?" />
+      <div class="cards cards--4">
+        {websiteSteps.map((s, i) => (
+          <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>
+            <span class="card__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3><p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+      <Stats stats={[
+        { value: 72, suffix: '%', label: 'average business growth achieved for clients' },
+        { value: 98, suffix: '%', label: 'customer satisfaction rate' },
+        { value: 76, suffix: '+', label: 'happy clients across industries' },
+        { value: 100, suffix: '%', label: 'dedication to innovation, quality, and transparency' },
+      ]} />
+    </div>
+  </section>
+  <CTA />
+</Base>

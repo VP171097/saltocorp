@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string; button?: string; href?: string; }
+const { title = 'We love to collaborate and make awesome content. Let’s talk!', text = 'Tell us about your project — our team responds within 24 hours.', button = 'Get In Touch', href = '/get-in-touch/' } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__box" data-reveal>
+      <div class="cta__orb"></div>
+      <h2 class="split">{title}</h2>
+      <p>{text}</p>
+      <a href={href} class="btn btn--lg magnetic"><span>{button}</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+    </div>
+  </div>
+</section>
