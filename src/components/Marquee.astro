@@ -1,0 +1,11 @@
+---
+interface Props { words: string[]; reverse?: boolean; }
+const { words, reverse = false } = Astro.props;
+---
+<div class:list={['marquee', { rev: reverse }]} aria-hidden="true">
+  <div class="marquee__t">
+    {[0, 1].map(() => (
+      <div class="marquee__g">{words.map((w) => <span>{w}<i></i></span>)}</div>
+    ))}
+  </div>
+</div>

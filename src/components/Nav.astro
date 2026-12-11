@@ -1,0 +1,33 @@
+---
+import { nav } from '../data/site';
+import Icon from './Icon.astro';
+const { path = '/' } = Astro.props;
+const active = (h: string) => (path === h ? 'page' : undefined);
+const inServices = nav.services.some((s) => s.href === path) || path === '/our-services/';
+---
+<header class="nav" data-nav>
+  <div class="wrap nav__in">
+    <a href="/" class="brand" aria-label="Saltocorp home"><img src="/img/logo.png" alt="Saltocorp" width="160" height="36" /></a>
+    <nav class="nav__links" aria-label="Primary">
+      <div class="dd" data-dd>
+        <button class:list={['dd__btn', { on: inServices }]} aria-expanded="false" aria-haspopup="true">Our services <span class="chev"></span></button>
+        <div class="dd__panel" role="menu">
+          <a href="/our-services/" class="dd__all" role="menuitem">All services <Icon name="arrow" /></a>
+          {nav.services.map((s) => (
+            <a href={s.href} role="menuitem" aria-current={active(s.href)}><b>{s.label}</b><small>{s.blurb}</small></a>
+          ))}
+        </div>
+      </div>
+      {nav.main.map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
+    </nav>
+    <a href="/get-in-touch/" class="btn btn--sm magnetic nav__cta"><span>Let’s Talk</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" data-burger><i></i><i></i></button>
+  </div>
+  <div class="mobile" data-mobile>
+    <a href="/our-services/">Our services</a>
+    {nav.services.map((s) => <a class="sub" href={s.href}>{s.label}</a>)}
+    {nav.main.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a href="/terms-and-condition/" class="sub">Terms and condition</a>
+    <a href="/get-in-touch/" class="btn"><span>Let’s Talk</span></a>
+  </div>
+</header>

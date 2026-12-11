@@ -1,0 +1,130 @@
+---
+import Base from './Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Stats from '../components/Stats.astro';
+import CTA from '../components/CTA.astro';
+import Marquee from '../components/Marquee.astro';
+import Icon from '../components/Icon.astro';
+import type { ServicePage } from '../data/site';
+interface Props { page: ServicePage; }
+const { page } = Astro.props;
+const [pre, post] = page.title.split(page.accent).length === 2 ? page.title.split(page.accent) : [page.title, ''];
+const hasAccent = page.title.includes(page.accent);
+---
+<Base title={page.seoTitle} description={page.lead.slice(0, 160)} path={`/${page.slug}/`}>
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>{page.eyebrow}</span>
+      <h1 class="h1 split">{hasAccent ? <>{pre}<span class="grad">{page.accent}</span>{post}</> : page.title}</h1>
+      <p class="lead" data-reveal>{page.lead}</p>
+      <div class="hero__cta" data-reveal>
+        <a class="btn btn--lg magnetic" href={page.ctaPrimary.href}><span>{page.ctaPrimary.label}</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+        {page.ctaSecondary && <a class="btn btn--ghost btn--lg magnetic" href={page.ctaSecondary.href}><span>{page.ctaSecondary.label}</span></a>}
+      </div>
+    </div>
+  </section>
+
+  {page.chips && <Marquee words={page.chips} />}
+
+  <section class="sec" id="why">
+    <div class="wrap">
+      <SectionHead eyebrow="Why Saltocorp" title={page.introTitle} />
+      {page.introNote && <p class="lead narrow" data-reveal>{page.introNote}</p>}
+      <div class="cards">
+        {page.intro.map((b, i) => (
+          <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>
+            <span class="card__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{b.title}</h3>
+            {b.text && <p>{b.text}</p>}
+            {b.items && <ul class="ticks">{b.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="What we do" title={page.offersTitle} />
+      <div class="cards cards--3">
+        {page.offers.map((b, i) => (
+          <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>
+            <h3>{b.title}</h3>
+            {b.text && <p>{b.text}</p>}
+            {b.items && <div class="pills">{b.items.map((it) => <span>{it}</span>)}</div>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="How we work" title={page.stepsTitle} />
+      <div class="stepper" data-stepper>
+        <ol class="stepper__nav" role="tablist">
+          {page.steps.map((s, i) => (
+            <li><button role="tab" class:list={{ on: i === 0 }} aria-selected={i === 0} data-i={i}><b>{String(i + 1).padStart(2, '0')}</b><span>{s.title}</span></button></li>
+          ))}
+        </ol>
+        <div class="stepper__body">
+          <div class="stepper__bar"><i></i></div>
+          {page.steps.map((s, i) => (
+            <div class:list={['stepper__pane', { on: i === 0 }]} role="tabpanel" data-i={i}>
+              <span class="big">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {page.extra && (
+    <section class="sec sec--alt">
+      <div class="wrap">
+        <SectionHead eyebrow="More" title={page.extraTitle ?? ''} />
+        <div class="cards">
+          {page.extra.map((b, i) => (
+            <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>
+              <h3>{b.title}</h3>
+              {b.text && <p>{b.text}</p>}
+              {b.items && <ul class="ticks">{b.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>}
+            </article>
+          ))}
+          {page.extraList && (
+            <article class="card tilt spot" data-reveal>
+              <h3>{page.extraList.title}</h3>
+              <ul class="ticks">{page.extraList.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>
+            </article>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {!page.extra && page.extraList && (
+    <section class="sec sec--alt">
+      <div class="wrap">
+        <SectionHead eyebrow="Results" title={page.statsTitle ?? ''} />
+        <ul class="ticks ticks--big" data-reveal>{page.extraList.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="By the numbers" title={(!page.extra && page.extraList) || !page.statsTitle ? 'Results that speak' : page.statsTitle} />
+      <Stats stats={page.stats} />
+      <div class="closing" data-reveal>
+        <h3>{page.closing.title}</h3>
+        <p>{page.closing.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

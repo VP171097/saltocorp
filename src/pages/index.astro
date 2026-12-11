@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Marquee from '../components/Marquee.astro';
+import Clients from '../components/Clients.astro';
+import Stats from '../components/Stats.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
+---
+<Base path="/">
+  <section class="hero" id="top">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div><div class="orb orb--c"></div>
+    <div class="wrap hero__in hero__grid">
+      <div>
+        <span class="eyebrow" data-reveal><i class="dot"></i> CMMI Level 3 company · Noida, India</span>
+        <h1 class="h1 split">Young Professionals for your <span class="grad rot" data-rotate='["digital world","next big app","brand story","virtual reality"]'>digital world</span></h1>
+        <p class="lead" data-reveal>SaltoCorp is a team of software developers, animation designers, game developers, XR content creators, and UI/UX developers creating digital experiences for global visionaries.</p>
+        <div class="hero__cta" data-reveal>
+          <a href="/get-in-touch/" class="btn btn--lg magnetic"><span>Let’s Talk</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+          <a href="/our-services/" class="btn btn--ghost btn--lg magnetic"><span>Our services</span></a>
+        </div>
+        <div class="social social--hero" data-reveal>
+          <span>Follow Us</span>
+          {site.social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+        </div>
+      </div>
+      <div class="hero__visual" data-parallax>
+        <div class="phone-glow"></div>
+        <img src="/img/mobile.png" alt="Mobile app design by Saltocorp" width="1600" height="540" fetchpriority="high" />
+        <div class="float f1"><b data-count="75">0</b>+ customers</div>
+        <div class="float f2"><b data-count="98">0</b>% satisfaction</div>
+      </div>
+    </div>
+    <a href="#about" class="scrollhint" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <Marquee words={marqueeWords} />
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow" data-reveal>About US</span>
+        <h2 class="split">A creative software development venture that can help you with anything from technology to the secret behind a perfect cup of coffee!</h2>
+        <p class="lead" data-reveal>Usually, we let our products soak up all the limelight. But sometimes, we don’t mind the spotlight as a best web application developer company!</p>
+        <a href="/about-us/" class="link" data-reveal>More about us <Icon name="arrow" /></a>
+      </div>
+      <div class="about__stats">
+        <div class="stat stat--row" data-reveal><div class="stat__n"><span data-count={site.stats.customers}>0</span><em>+</em></div><div class="stat__l">Customers</div></div>
+        <div class="stat stat--row" data-reveal><div class="stat__n"><span data-count={site.stats.projects}>0</span><em>+</em></div><div class="stat__l">Delivered Project</div></div>
+        <div class="stat stat--row" data-reveal><div class="stat__n"><span data-count={site.stats.satisfaction}>0</span><em>%</em></div><div class="stat__l">Client Satisfaction</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="Services" title="What we build, end to end" />
+      <div class="cards cards--3 svc">
+        {services.map((s, i) => (
+          <a href={s.href} class="card tilt spot svc__card" data-reveal style={`--d:${i * 60}ms`}>
+            <span class="svc__ic"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p class="svc__lead">{s.lead}</p>
+            <p>{s.text}</p>
+            <span class="svc__go">Explore <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="Our clients" title="Our selected happy clients" center />
+      <Clients />
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="How we think" title="Mission, vision & the way we work" />
+      <div class="tabs" data-tabs>
+        <div class="tabs__nav" role="tablist">
+          {pillars.map((p, i) => (
+            <button role="tab" class:list={{ on: i === 0 }} aria-selected={i === 0} data-i={i}><b>{p.n}.</b><span>{p.title}</span></button>
+          ))}
+        </div>
+        <div class="tabs__body">
+          {pillars.map((p, i) => (
+            <div class:list={['tabs__pane', { on: i === 0 }]} role="tabpanel" data-i={i}>
+              <span class="big">{p.n}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap why">
+      <SectionHead eyebrow="Why us" title="Why Choose SaltoCorp For Your Next Project?" />
+      <ul class="why__list">
+        {whyChoose.map((w, i) => <li data-reveal style={`--d:${i * 70}ms`}><span>{String(i + 1).padStart(2, '0')}</span><b>{w}</b><Icon name="arrow" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="contact">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow" data-reveal>Get In Touch</span>
+        <h2 class="split">We love to collaborate and make awesome content. Let’s talk!</h2>
+        <ul class="reach reach--big" data-reveal>
+          <li><Icon name="pin" /><span>{site.address}</span></li>
+          <li><Icon name="phone" /><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+      <div class="panel" data-reveal><ContactForm /></div>
+    </div>
+  </section>
+</Base>
