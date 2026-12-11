@@ -7,11 +7,11 @@
   --f-body:'Inter Variable','Inter',system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%;overflow-x:clip}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--f-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;max-width:100vw;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--f-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{max-width:100%;height:auto;display:block}
@@ -130,7 +130,7 @@ h3{font-size:1.35rem}
 .badges span,.pills span{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.9rem;color:#cdd6ea;transition:.3s}
 .pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pills span:hover,.badges span:hover{border-color:var(--accent);background:rgba(43,170,225,.12);color:#fff;transform:translateY(-2px)}
-@media(max-width:980px){.hero__grid{grid-template-columns:1fr}.hero__visual{max-width:560px;width:100%;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media(max-width:980px){.hero__grid{grid-template-columns:minmax(0,1fr)}.hero__visual{max-width:min(560px,100%);min-width:0;width:100%;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hero__visual img{width:100%;margin:0;animation:none}.hero__visual .phone-glow{inset:0}
 .hero__visual .float{position:static;animation:none;flex:1 1 140px;text-align:center;padding:10px 14px}
 .hero{padding-top:120px}}
@@ -153,7 +153,7 @@ h3{font-size:1.35rem}
 .sh h2{margin-bottom:.35em}
 .about,.contact,.duo{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,90px);align-items:start}
 .about__stats{display:grid;gap:16px}
-@media(max-width:900px){.about,.contact,.duo{grid-template-columns:1fr}}
+@media(max-width:900px){.about,.contact,.duo{grid-template-columns:minmax(0,1fr)}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
@@ -208,7 +208,7 @@ h3{font-size:1.35rem}
 .tabs__pane p,.stepper__pane p{font-size:1.15rem;color:#c0cade;max-width:56ch;position:relative}
 .stepper__bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
 .stepper__bar i{display:block;height:100%;width:0;background:var(--grad)}
-@media(max-width:860px){.tabs,.stepper{grid-template-columns:1fr}.tabs__nav,.stepper__nav{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tabs__nav button,.stepper__nav button{white-space:nowrap;width:auto}.tabs__nav button.on,.stepper__nav button.on{transform:none}}
+@media(max-width:860px){.tabs,.stepper{grid-template-columns:minmax(0,1fr)}.tabs__nav,.stepper__nav{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tabs__nav button,.stepper__nav button{white-space:nowrap;width:auto}.tabs__nav button.on,.stepper__nav button.on{transform:none}}
 
 /* why list */
 .why__list li{display:grid;grid-template-columns:70px 1fr 40px;align-items:center;gap:20px;padding:28px 6px;border-top:1px solid var(--line);cursor:default;transition:.4s var(--ease);position:relative}
@@ -267,7 +267,7 @@ h3{font-size:1.35rem}
 .prose p,.prose li,.prose dd{color:#b4bfd6}.prose ul{list-style:disc;padding-left:1.3em;margin-bottom:1em}
 .prose dt{font:600 1.05rem var(--f-head);color:#fff;margin-top:1.1em}.prose dd{margin:.2em 0 0}
 .prose a{color:var(--accent);word-break:break-word}.prose section{scroll-margin-top:100px}
-@media(max-width:960px){.legal{grid-template-columns:1fr}.toc{position:static;max-height:none}}
+@media(max-width:960px){.legal{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none}}
 
 /* footer */
 .foot{position:relative;z-index:2;border-top:1px solid var(--line);padding:70px 0 0;background:var(--bg2);overflow:hidden}
