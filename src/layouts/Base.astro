@@ -9,13 +9,14 @@ import { site } from '../data/site';
 interface Props { title?: string; description?: string; path?: string; }
 const { title, description = site.description, path = Astro.url.pathname } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
-const canonical = new URL(path, site.url).href;
-const ogImage = new URL('/img/logo.png', site.url).href;
+const root = (Astro.site?.href ?? site.url).replace(/\/$/, '') + import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = root + path;
+const ogImage = root + '/img/logo.png';
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Saltocorp',
-  url: site.url,
+  url: root + '/',
   logo: ogImage,
   email: site.email,
   telephone: site.phone,
