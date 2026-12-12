@@ -135,9 +135,6 @@ export const marqueeWords = [
   'Software Support',
   'Social Media Marketing',
   'Data Engineering',
-  'Databricks',
-  'PySpark',
-  'Microsoft Azure',
 ];
 
 export const websiteSteps = [

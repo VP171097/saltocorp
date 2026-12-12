@@ -1,10 +1,17 @@
 ---
 import { clients } from '../data/site';
+// Logos ship as dark artwork (light theme). A "-dark" light-coloured variant is swapped in for the dark theme
+// where it exists; Career Thirst keeps its original artwork (with a slim white outline) in both themes.
+const darkSrc = (src: string) => (src.includes('careerthirst') ? null : src.replace('.png', '-dark.png'));
 ---
 <div class="clients">
-  {clients.map((c) => (
-    <figure class="client tilt" data-reveal>
-      <img src={c.img} alt={c.name} loading="lazy" />
-    </figure>
-  ))}
+  {clients.map((c) => {
+    const d = darkSrc(c.img);
+    return (
+      <figure class="client tilt" data-reveal>
+        <img class={d ? 'logo--l' : ''} src={c.img} alt={c.name} loading="lazy" />
+        {d && <img class="logo--d" src={d} alt="" aria-hidden="true" loading="lazy" />}
+      </figure>
+    );
+  })}
 </div>

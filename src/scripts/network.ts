@@ -21,6 +21,7 @@ export function initNetwork(canvas: HTMLCanvasElement) {
     }));
   };
 
+  const dark = () => document.documentElement.dataset.theme === 'dark';
   const link = 130;
   const frame = () => {
     raf = requestAnimationFrame(frame);
@@ -38,11 +39,11 @@ export function initNetwork(canvas: HTMLCanvasElement) {
       const a = pts[i];
       for (let j = i + 1; j < pts.length; j++) {
         const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < link) { ctx.strokeStyle = `rgba(43,170,225,${(1 - d / link) * 0.28})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        if (d < link) { ctx.strokeStyle = dark() ? `rgba(43,170,225,${(1 - d / link) * 0.28})` : `rgba(10,108,158,${(1 - d / link) * 0.32})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
       }
       const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (dm < 190) { ctx.strokeStyle = `rgba(124,107,255,${(1 - dm / 190) * 0.55})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
-      ctx.fillStyle = 'rgba(180,225,255,.85)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+      if (dm < 190) { ctx.strokeStyle = dark() ? `rgba(124,107,255,${(1 - dm / 190) * 0.55})` : `rgba(90,73,224,${(1 - dm / 190) * 0.6})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+      ctx.fillStyle = dark() ? 'rgba(180,225,255,.85)' : 'rgba(10,108,158,.7)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
     }
   };
 
