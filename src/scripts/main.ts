@@ -253,7 +253,7 @@ $<HTMLFormElement>('[data-form]').forEach((form) => {
     const kind = form.dataset.kind || 'Contact';
     try {
       if (endpoint) {
-        const payload: Record<string, string> = { ...data, form: kind, page: location.href, subject: `${kind} — Saltocorp website${data.name ? ' (' + data.name + ')' : ''}` };
+        const payload: Record<string, string> = { ...data, form: kind, page: location.href, subject: `${kind} — SaltoCorp website${data.name ? ' (' + data.name + ')' : ''}` };
         if (key) payload.access_key = key;
         const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         if (!r.ok) throw new Error('bad');
@@ -277,3 +277,22 @@ if (fab) { const t = () => fab.classList.toggle('show', scrollY > 240); addEvent
 
 /* ---------- refresh after fonts/images ---------- */
 addEventListener('load', () => ScrollTrigger.refresh());
+
+
+/* ---------- theme toggle (light default) ---------- */
+{
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const apply = (t: 'light' | 'dark') => {
+    root.dataset.theme = t;
+    meta?.setAttribute('content', t === 'dark' ? '#05070d' : '#f6f8fc');
+    btn?.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+}

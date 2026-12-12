@@ -1,4 +1,4 @@
-# Saltocorp website
+# SaltoCorp website
 
 Marketing site for saltocorp.com — Astro (static) + GSAP / ScrollTrigger + Lenis, canvas particle hero. All content lives in `src/data/` (`site.ts`, `terms.ts`, `posts.json`).
 

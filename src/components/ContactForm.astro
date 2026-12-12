@@ -17,8 +17,8 @@ const endpoint = lead.formEndpoint;
   {career ? (
     <>
       <div class="grid2">
-        <label class="field sel"><select name="jobType" required>{jobTypes.map((j) => <option>{j}</option>)}</select><span>Job Type *</span></label>
-        <label class="field sel"><select name="role" required>{careerRoles.map((j) => <option>{j}</option>)}</select><span>We are currently hiring for *</span></label>
+        <label class="field sel field--full"><select name="jobType" required>{jobTypes.map((j) => <option>{j}</option>)}</select><span>Job Type *</span></label>
+        <label class="field sel field--full"><select name="role" required>{careerRoles.map((j) => <option>{j}</option>)}</select><span>We are currently hiring for *</span></label>
       </div>
       <label class="field"><input name="resume" type="url" required placeholder=" " /><span>Resume (Drive link) *</span></label>
     </>

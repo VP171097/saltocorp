@@ -12,7 +12,7 @@ const path = `/blog-post-saltocorp/${post.slug}/`;
 ---
 <Base title={post.title} description={post.excerpt.slice(0, 158)} path={path}>
   <Fragment slot="head">
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date, author: { '@type': 'Organization', name: 'Saltocorp' }, publisher: { '@type': 'Organization', name: 'Saltocorp' }, description: post.excerpt }} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date, author: { '@type': 'Organization', name: 'SaltoCorp' }, publisher: { '@type': 'Organization', name: 'SaltoCorp' }, description: post.excerpt }} />
   </Fragment>
   <section class="hero hero--inner hero--short">
     <canvas class="hero__canvas" data-net></canvas>
