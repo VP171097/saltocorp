@@ -54,7 +54,7 @@ import { caseStudies, services } from '../../data/site';
       <SectionHead eyebrow="Capabilities" title="What we deliver" />
       <div class="cards cards--3 svc">
         {services.map((s, i) => (
-          <a href={s.href} class="card tilt spot svc__card" data-reveal style={`--d:${i * 60}ms`}>
+          <a href={s.href} class:list={["card tilt spot svc__card", { "svc__card--wide": services.length % 3 === 1 && i === services.length - 1 }]} data-reveal style={`--d:${i * 60}ms`}>
             <span class="svc__ic"><Icon name={s.icon} /></span><h3>{s.title}</h3><p>{s.text}</p><span class="svc__go">Explore <Icon name="arrow" /></span>
           </a>
         ))}
