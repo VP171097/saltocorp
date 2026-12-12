@@ -7,7 +7,7 @@ import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
 import { services, websiteSteps } from '../../data/site';
 ---
-<Base title="Our Services" description="Website design, app development, VR, UI/UX, 3D & 2D animation and digital marketing — full-service digital solutions by Saltocorp." path="/our-services/">
+<Base title="Our Services" description="Website design, app development, VR, UI/UX, 3D & 2D animation, data engineering and digital marketing — full-service digital solutions by SaltoCorp." path="/our-services/">
   <section class="hero hero--inner">
     <canvas class="hero__canvas" data-net></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div>
@@ -24,7 +24,7 @@ import { services, websiteSteps } from '../../data/site';
 
   <section class="sec">
     <div class="wrap">
-      <p class="lead narrow big-lead" data-reveal>At <b>Saltocorp</b>, we transform ideas into powerful digital experiences. As a full-service <b>website design and app development company</b>, we specialize in innovative, result-driven solutions that help your business grow online. From visually captivating 3D animations to seamless user experiences, we ensure every project reflects creativity, technology, and strategic thinking.</p>
+      <p class="lead narrow big-lead" data-reveal>At <b>SaltoCorp</b>, we transform ideas into powerful digital experiences. As a full-service <b>website design and app development company</b>, we specialize in innovative, result-driven solutions that help your business grow online. From visually captivating 3D animations to seamless user experiences, we ensure every project reflects creativity, technology, and strategic thinking.</p>
       <div class="cards cards--3 svc">
         {services.map((s, i) => (
           <a href={s.href} class:list={["card tilt spot svc__card", { "svc__card--wide": services.length % 3 === 1 && i === services.length - 1 }]} data-reveal style={`--d:${i * 60}ms`}>
@@ -48,7 +48,7 @@ import { services, websiteSteps } from '../../data/site';
 
   <section class="sec">
     <div class="wrap">
-      <SectionHead eyebrow="Process" title="Why Choose Salto Corp for Your Website Design Needs?" />
+      <SectionHead eyebrow="Process" title="Why Choose SaltoCorp for Your Website Design Needs?" />
       <div class="cards cards--4">
         {websiteSteps.map((s, i) => (
           <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>

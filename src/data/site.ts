@@ -1,7 +1,7 @@
 // Single source of truth for all site content (carried over from saltocorp.com).
 
 export const site = {
-  name: 'Saltocorp',
+  name: 'SaltoCorp',
   url: 'https://saltocorp.com',
   tagline: 'Leaping Businesses Forward.',
   description:
@@ -62,7 +62,7 @@ export const pillars = [
   {
     n: '04',
     title: 'Requirement Gathering',
-    text: 'At Salto Corp, we believe in collaborative idea generation. We listen to your requirements and align them with the latest technology trends. Our experts analyze your requirements and provide suggestions to transform your app into a superior product that meets your business objectives.',
+    text: 'At SaltoCorp, we believe in collaborative idea generation. We listen to your requirements and align them with the latest technology trends. Our experts analyze your requirements and provide suggestions to transform your app into a superior product that meets your business objectives.',
   },
 ];
 
@@ -78,7 +78,7 @@ export const services = [
   {
     title: 'Digital Marketing',
     short: 'Digital Marketing',
-    lead: 'Maximize your online reach with Saltocorp’s strategic digital marketing services.',
+    lead: 'Maximize your online reach with SaltoCorp’s strategic digital marketing services.',
     text: 'We blend creativity and data analytics to boost your visibility, increase conversions, and build brand loyalty.',
     href: '/get-in-touch/',
     icon: 'chart',
@@ -103,7 +103,7 @@ export const services = [
     title: '3D & 2D Design and Animation',
     short: '3D & 2D Animation',
     lead: 'Bring your brand to life with stunning visuals that tell your story.',
-    text: 'At Saltocorp, we create jaw-dropping 3D and 2D animations that enhance product visualization, advertising, and digital storytelling.',
+    text: 'At SaltoCorp, we create jaw-dropping 3D and 2D animations that enhance product visualization, advertising, and digital storytelling.',
     href: '/2d-3d-design/',
     icon: 'cube',
   },
@@ -144,7 +144,7 @@ export const websiteSteps = [
   },
   {
     title: 'Innovative Designing',
-    text: 'Every great website begins with a solid plan. We adapt our website design process to your specific needs, ensuring the final product captures your audience’s attention from the first click.',
+    text: 'Great design is more than looks. Our designers craft clean, on-brand layouts and interfaces that balance visual storytelling with usability, so every page guides visitors naturally towards action.',
   },
   {
     title: 'Robust Development',
@@ -220,6 +220,10 @@ export interface ServicePage {
   stats: Stat[];
   closing: { title: string; text: string };
   faq?: { q: string; a: string }[];
+  articles?: string[];
+  toolsTitle?: string;
+  toolsLead?: string;
+  tools?: { name: string; role: string; items: string[] }[];
 }
 
 export const servicePages: Record<string, ServicePage> = {
@@ -297,7 +301,7 @@ export const servicePages: Record<string, ServicePage> = {
     eyebrow: 'Virtual Reality',
     title: 'Virtual Reality App Development',
     accent: 'Virtual Reality',
-    lead: 'At Saltocorp, we pride ourselves on being 100% committed to innovation. As a leading Application Design and development company, we understand that VR is not just a trend — it is the future of engagement.',
+    lead: 'At SaltoCorp, we pride ourselves on being 100% committed to innovation. As a leading Application Design and development company, we understand that VR is not just a trend — it is the future of engagement.',
     ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
     ctaSecondary: { label: 'Learn more', href: '#why' },
     introTitle: 'Why Choose SaltoCorp for Website & Application Design?',
@@ -415,7 +419,7 @@ export const servicePages: Record<string, ServicePage> = {
     ],
     closing: {
       title: 'Let’s Create a Design That Users Love',
-      text: 'Whether you’re building a website, mobile application, dashboard, or digital product, Saltocorp is your trusted partner for meaningful and innovative design solutions.',
+      text: 'Whether you’re building a website, mobile application, dashboard, or digital product, SaltoCorp is your trusted partner for meaningful and innovative design solutions.',
     },
   },
 
@@ -423,12 +427,12 @@ export const servicePages: Record<string, ServicePage> = {
     slug: '2d-3d-design',
     seoTitle: '3D & 2D Design and Animation',
     eyebrow: '3D & 2D Design',
-    title: '2D & 3D Design & Animation Services — Visual Innovation by Saltocorp',
+    title: '2D & 3D Design & Animation Services — Visual Innovation by SaltoCorp',
     accent: 'Visual Innovation',
     lead: 'Captivating visuals are the cornerstone of a strong brand presence. Our 3D & 2D Design and Animation services elevate your business’s reputation and engage your audience like never before — from stunning marketing visuals to immersive application experiences.',
     ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
     ctaSecondary: { label: 'Live Chat', href: '/get-in-touch/' },
-    introTitle: 'Why Choose Saltocorp?',
+    introTitle: 'Why Choose SaltoCorp?',
     introNote:
       'In today’s competitive digital landscape, static images are often not enough. Dynamic 3D & 2D animations capture attention, convey complex information simply, and leave a lasting impression. Whether you need compelling website design elements, intuitive application design animations, or engaging content for your digital marketing campaigns, our expert team utilizes cutting-edge technology to deliver exceptional results. Every project is unique, and our approach is tailored to your specific goals.',
     intro: [
@@ -468,10 +472,10 @@ export const servicePages: Record<string, ServicePage> = {
     eyebrow: 'Data Engineering',
     title: 'Data engineering that turns raw data into business decisions.',
     accent: 'business decisions',
-    lead: 'At Saltocorp, we design and build the data foundations behind great products — reliable pipelines, modern warehouses and analytics platforms that are scalable, secure and ready for BI and AI.',
+    lead: 'At SaltoCorp, we design and build the data foundations behind great products — reliable pipelines, lakehouses and analytics platforms on Databricks, PySpark and Microsoft Azure that are scalable, secure and ready for BI and AI.',
     ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
     ctaSecondary: { label: 'Talk to an expert', href: '/get-in-touch/' },
-    chips: ['Data Pipelines', 'ETL / ELT', 'Data Warehousing', 'Cloud Data Platforms', 'Business Intelligence', 'Real-Time Streaming', 'Data Quality'],
+    chips: ['Databricks', 'PySpark', 'Microsoft Azure', 'Data Pipelines', 'ETL / ELT', 'Delta Lake', 'Lakehouse', 'Azure Data Factory', 'Power BI', 'Real-Time Streaming'],
     introTitle: 'Why Choose SaltoCorp for Data Engineering?',
     intro: [
       { title: 'Business-First Planning', text: 'We start with your goals, not your tools — understanding the decisions your data must support before we design a single pipeline.' },
@@ -481,12 +485,12 @@ export const servicePages: Record<string, ServicePage> = {
     ],
     offersTitle: 'Our Data Engineering Services',
     offers: [
-      { title: 'Data Pipelines & Integration', text: 'Reliable ingestion and transformation from every source:', items: ['ETL / ELT pipelines', 'API & database integration', 'Batch processing', 'Workflow orchestration'] },
-      { title: 'Data Warehousing & Lakes', text: 'Central, trusted storage built for analytics:', items: ['Dimensional modelling', 'Data lakes & lakehouses', 'SQL & NoSQL databases', 'Cloud warehouses'] },
-      { title: 'Real-Time & Streaming', text: 'Act on data as it happens:', items: ['Event streaming', 'Live dashboards', 'Alerts & monitoring', 'Real-time APIs'] },
-      { title: 'Business Intelligence & Dashboards', text: 'Insights your team can actually use:', items: ['Interactive dashboards', 'KPI & reporting automation', 'Self-service analytics', 'Custom admin dashboards'] },
+      { title: 'Data Pipelines & Integration', text: 'Reliable ingestion and transformation from every source:', items: ['ETL / ELT with PySpark', 'Azure Data Factory orchestration', 'API & database integration', 'Batch & incremental loads'] },
+      { title: 'Lakehouse & Warehousing', text: 'Central, trusted storage built for analytics:', items: ['Databricks lakehouse & Delta Lake', 'Medallion (bronze/silver/gold) design', 'Azure Data Lake Storage Gen2', 'Dimensional modelling'] },
+      { title: 'Real-Time & Streaming', text: 'Act on data as it happens:', items: ['Spark Structured Streaming', 'Azure Event Hubs', 'Live dashboards', 'Alerts & monitoring'] },
+      { title: 'Business Intelligence & Dashboards', text: 'Insights your team can actually use:', items: ['Power BI dashboards', 'KPI & reporting automation', 'Self-service analytics', 'Custom admin dashboards'] },
       { title: 'Data Quality & Governance', text: 'Data you can trust:', items: ['Validation & testing', 'Lineage & documentation', 'Access control', 'Privacy & compliance practices'] },
-      { title: 'Cloud Migration & Modernization', text: 'Move from legacy to modern platforms:', items: ['Legacy database migration', 'Cost & performance tuning', 'Scalable cloud architecture', 'Ongoing support & maintenance'] },
+      { title: 'Cloud Migration & Modernization', text: 'Move from legacy to modern platforms:', items: ['On-premises to Azure migration', 'Legacy ETL to PySpark / Databricks', 'Cost & performance tuning', 'Ongoing support & maintenance'] },
     ],
     stepsTitle: 'Our Data Engineering Process',
     steps: [
@@ -502,7 +506,16 @@ export const servicePages: Record<string, ServicePage> = {
       { title: 'Better decisions', text: 'A single, trusted view of your business replaces scattered spreadsheets and conflicting reports.' },
       { title: 'Faster operations', text: 'Automation removes manual data handling, so teams spend time on analysis instead of cleanup.' },
       { title: 'AI-ready foundations', text: 'Clean, well-modelled data is the prerequisite for analytics, machine learning and AI-driven features.' },
-      { title: 'Better products', text: 'Combine data with our web, mobile, VR and UI/UX expertise to ship data-driven experiences.', items: ['Client portals & admin dashboards', 'Personalisation & recommendations', 'Usage analytics for product teams'] },
+      { title: 'Better products', text: 'Combine your data platform with our web, mobile, VR and UI/UX expertise to ship data-driven experiences.', items: ['Client portals & admin dashboards', 'Personalisation & recommendations', 'Usage analytics for product teams'] },
+    ],
+    articles: ['data-engineering-explained-guide-for-business-leaders', 'databricks-lakehouse-what-it-is-and-when-you-need-one', 'pyspark-for-data-engineering-when-to-use-it', 'modern-data-platform-on-azure-reference-architecture'],
+    toolsTitle: 'Tools & technologies we build with',
+    toolsLead: 'A modern, cloud-native data stack — chosen for your scale, budget and team, never for fashion.',
+    tools: [
+      { name: 'Databricks', role: 'Unified lakehouse platform for data engineering, analytics and ML', items: ['Delta Lake', 'Notebooks & Jobs', 'Unity Catalog governance', 'Medallion architecture'] },
+      { name: 'PySpark', role: 'Distributed processing for large-scale transformation', items: ['Batch ETL / ELT', 'Spark SQL & DataFrames', 'Structured Streaming', 'Performance tuning'] },
+      { name: 'Microsoft Azure', role: 'Secure, scalable cloud foundation for your data platform', items: ['Azure Data Factory', 'Azure Data Lake Storage Gen2', 'Azure Synapse Analytics', 'Event Hubs & Key Vault'] },
+      { name: 'Analytics & BI', role: 'Putting trusted data in front of decision-makers', items: ['Power BI', 'SQL & Python', 'Custom dashboards', 'APIs for apps'] },
     ],
     statsTitle: 'Backed by a Proven Track Record',
     stats: [
@@ -587,9 +600,9 @@ export const faqs = {
   general: [
     { q: 'How do I get a quote?', a: 'Fill in the short quote form or message us on WhatsApp. We reply within 24 hours and, after a short discovery call, send a scoped estimate.' },
     { q: 'What does a project cost?', a: 'It depends on scope, features and timeline. We give a clear estimate after understanding your requirements — there is no obligation, and the first consultation is free.' },
-    { q: 'Which technologies do you use?', a: 'React, Next.js, HTML/CSS/JS and Bootstrap on the front end; Node.js, Laravel/PHP, Firebase and SQL/NoSQL databases on the back end; WooCommerce and Shopify for stores.' },
+    { q: 'Which technologies do you use?', a: 'React, Next.js, HTML/CSS/JS and Bootstrap on the front end; Node.js, Laravel/PHP, Firebase and SQL/NoSQL databases on the back end; WooCommerce and Shopify for stores; and Databricks, PySpark and Microsoft Azure for data engineering.' },
     { q: 'Do you provide support after launch?', a: 'Yes. We offer website maintenance and software support so your product stays updated, secure and fast.' },
-    { q: 'Where are you based?', a: 'Saltocorp is based in Noida, Uttar Pradesh, India, and works with clients across industries and regions.' },
+    { q: 'Where are you based?', a: 'SaltoCorp is based in Noida, Uttar Pradesh, India, and works with clients across industries and regions.' },
   ],
   web: [
     { q: 'Will my website be SEO-friendly?', a: 'Yes. We build with clean URL structures, fast loading, proper headings and metadata, keyword-optimized content and responsive design.' },
@@ -612,6 +625,8 @@ export const faqs = {
     { q: 'Can the assets go straight into my website or app?', a: 'Yes. Deployment includes integrating assets into your website, mobile applications and promotional materials.' },
   ],
   data: [
+    { q: 'Which data tools and platforms do you work with?', a: 'We build on Databricks (Delta Lake, notebooks, jobs), PySpark and Microsoft Azure — including Azure Data Factory, Azure Data Lake Storage Gen2, Azure Synapse Analytics and Event Hubs — with SQL, Python and Power BI for analytics.' },
+    { q: 'Do you migrate existing ETL and databases?', a: 'Yes. We migrate legacy ETL jobs and on-premises databases to Azure and Databricks, validating data at every step so reports stay consistent.' },
     { q: 'We only have spreadsheets today. Can you help?', a: 'Yes. We start from your business questions, then build the pipelines, storage and dashboards to replace manual reporting.' },
     { q: 'Do you work with real-time data?', a: 'Yes — event streaming, live dashboards and alerts alongside traditional batch pipelines.' },
     { q: 'How do you keep data secure?', a: 'Access control, encryption and governance practices are designed in from the start, along with validation and testing for data quality.' },
@@ -631,7 +646,7 @@ export const locationPages = {
     eyebrow: 'Noida · Uttar Pradesh',
     title: 'Web development company in Noida for ambitious brands.',
     accent: 'in Noida',
-    lead: 'Saltocorp is a CMMI Level 3 team based in Noida that designs and builds fast, secure, SEO-ready websites, web applications and e-commerce stores for businesses across India and abroad.',
+    lead: 'SaltoCorp is a CMMI Level 3 team based in Noida that designs and builds fast, secure, SEO-ready websites, web applications and e-commerce stores for businesses across India and abroad.',
   },
   india: {
     slug: 'web-app-development-company-india',
@@ -639,6 +654,6 @@ export const locationPages = {
     eyebrow: 'India · Global delivery',
     title: 'Web & app development from India, built to global standards.',
     accent: 'global standards',
-    lead: 'From custom web applications and mobile apps to UI/UX, VR and 3D — Saltocorp combines CMMI Level 3 processes, transparent communication and long-term support to deliver products that grow your business.',
+    lead: 'From custom web applications and mobile apps to UI/UX, VR and 3D — SaltoCorp combines CMMI Level 3 processes, transparent communication and long-term support to deliver products that grow your business.',
   },
 };

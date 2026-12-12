@@ -13,6 +13,7 @@ const about = [
   ['UI/UX Design & Research', 'We offer comprehensive UI/UX services to ensure your digital products are intuitive, engaging and easy to use, backed by thorough research.', 'pen'],
   ['Virtual Reality Apps', 'Step into the future with immersive virtual reality applications. We develop innovative VR solutions for a variety of industries.', 'vr'],
   ['Digital Marketing', 'Leverage our digital marketing expertise to enhance your online presence, reach your target audience, and achieve measurable results.', 'chart'],
+  ['Data Engineering', 'We build reliable data pipelines, lakehouses and analytics platforms that turn raw data into trusted, decision-ready insight.', 'db'],
 ];
 const why = [
   ['Client-Centric Approach', 'We prioritize your goals and tailor our solutions to your business vision.'],
@@ -21,7 +22,7 @@ const why = [
   ['Innovative Minds', 'We stay ahead of trends to deliver future-ready digital products.'],
 ];
 ---
-<Base title="About us" description="Salto Corp is a next-generation agency born in Noida with one mission — to make businesses leap forward through reliable technology, creative design, and human-centered innovation." path="/about-us/">
+<Base title="About us" description="SaltoCorp is a next-generation agency born in Noida with one mission — to make businesses leap forward through reliable technology, creative design, and human-centered innovation." path="/about-us/">
   <section class="hero hero--inner">
     <canvas class="hero__canvas" data-net></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div>
@@ -36,10 +37,10 @@ const why = [
   <section class="sec">
     <div class="wrap about">
       <div>
-        <span class="eyebrow" data-reveal>About Saltocorp</span>
+        <span class="eyebrow" data-reveal>About SaltoCorp</span>
         <h2 class="split">Your trusted partner for innovative digital solutions.</h2>
-        <p class="lead" data-reveal>Salto Corp is a next-generation agency born in Noida with one mission — <b>to make businesses leap forward</b> through reliable technology, creative design, and human-centered innovation.</p>
-        <p class="lead" data-reveal>From web development and custom applications to CRM support, 3D animation, UI/UX design, and digital platforms, we craft solutions that feel alive, intuitive, and meaningful. Every project is treated as a <b>bold transformation</b>, not just general execution.</p>
+        <p class="lead" data-reveal>SaltoCorp is a next-generation agency born in Noida with one mission — <b>to make businesses leap forward</b> through reliable technology, creative design, and human-centered innovation.</p>
+        <p class="lead" data-reveal>From web development and custom applications to CRM support, 3D animation, UI/UX design, data engineering, and digital platforms, we craft solutions that feel alive, intuitive, and meaningful. Every project is treated as a <b>bold transformation</b>, not just general execution.</p>
       </div>
       <Stats stats={[
         { value: 75, suffix: '+', label: 'Happy Customers' },
@@ -54,7 +55,7 @@ const why = [
       <SectionHead eyebrow="Our Services" title="Everything under one roof" />
       <div class="cards cards--3 svc">
         {about.map(([t, d, ic], i) => (
-          <article class="card tilt spot svc__card" data-reveal style={`--d:${i * 60}ms`}>
+          <article class:list={["card tilt spot svc__card", { "svc__card--wide": about.length % 3 === 1 && i === about.length - 1 }]} data-reveal style={`--d:${i * 60}ms`}>
             <span class="svc__ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p>
           </article>
         ))}
@@ -66,7 +67,7 @@ const why = [
     <div class="wrap duo">
       <div>
         <SectionHead eyebrow="Who We Are" title="A team of designers, developers, artists, and strategists." text="Committed to delivering innovative digital solutions that go beyond the ordinary." />
-        <p class="lead" data-reveal>Founded by passionate creators and tech innovators, Saltocorp has grown into a trusted partner for startups, enterprises, and creative studios worldwide. Our expertise lies in blending creativity with functionality — ensuring every product we create not only looks amazing but also performs flawlessly.</p>
+        <p class="lead" data-reveal>Founded by passionate creators and tech innovators, SaltoCorp has grown into a trusted partner for startups, enterprises, and creative studios worldwide. Our expertise lies in blending creativity with functionality — ensuring every product we create not only looks amazing but also performs flawlessly.</p>
       </div>
       <div class="mv">
         <article class="card spot tilt" data-reveal>
@@ -92,7 +93,7 @@ const why = [
 
   <section class="sec">
     <div class="wrap">
-      <SectionHead eyebrow="Why us" title="Why Choose Us, Saltocorp?" />
+      <SectionHead eyebrow="Why us" title="Why Choose SaltoCorp?" />
       <div class="cards cards--4">
         {why.map(([t, d], i) => <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}><span class="card__n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></article>)}
       </div>

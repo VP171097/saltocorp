@@ -16,7 +16,7 @@ const ogImage = root + '/img/logo.png';
 const ld = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'ProfessionalService'],
-  name: 'Saltocorp',
+  name: 'SaltoCorp',
   url: root + '/',
   logo: ogImage,
   email: site.email,
@@ -29,11 +29,11 @@ const ld = {
 <html lang="en" data-form-key={lead.formAccessKey || undefined}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#f6f8fc" />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

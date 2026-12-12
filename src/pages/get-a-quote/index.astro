@@ -6,10 +6,10 @@ import BookCall from '../../components/BookCall.astro';
 import Icon from '../../components/Icon.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import { site, lead, projectTypes, budgets, timelines, faqs } from '../../data/site';
-const wa = `https://wa.me/${lead.whatsapp}?text=${encodeURIComponent('Hi Saltocorp, I would like a quote for my project.')}`;
+const wa = `https://wa.me/${lead.whatsapp}?text=${encodeURIComponent('Hi SaltoCorp, I would like a quote for my project.')}`;
 const chips = (name: string, items: string[]) => items.map((v) => ({ name, v }));
 ---
-<Base title="Get a Free Quote" description="Tell us about your website, app, VR or design project and get a scoped estimate from Saltocorp within 24 hours." path="/get-a-quote/">
+<Base title="Get a Free Quote" description="Tell us about your website, app, VR or design project and get a scoped estimate from SaltoCorp within 24 hours." path="/get-a-quote/">
   <section class="hero hero--inner">
     <canvas class="hero__canvas" data-net></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div>
@@ -33,7 +33,6 @@ const chips = (name: string, items: string[]) => items.map((v) => ({ name, v }))
             <div class="chips">
               {projectTypes.map((v) => <label class="chip"><input type="radio" name="projectType" value={v} required /><span>{v}</span></label>)}
             </div>
-            <div class="chips__label">Package of interest <small class="muted">(optional)</small></div>
             <input type="hidden" name="package" />
           </fieldset>
 
