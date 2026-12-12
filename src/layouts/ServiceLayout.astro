@@ -5,6 +5,9 @@ import Stats from '../components/Stats.astro';
 import CTA from '../components/CTA.astro';
 import Marquee from '../components/Marquee.astro';
 import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import JsonLd from '../components/JsonLd.astro';
 import type { ServicePage } from '../data/site';
 interface Props { page: ServicePage; }
 const { page } = Astro.props;
@@ -12,6 +15,10 @@ const [pre, post] = page.title.split(page.accent).length === 2 ? page.title.spli
 const hasAccent = page.title.includes(page.accent);
 ---
 <Base title={page.seoTitle} description={page.lead.slice(0, 160)} path={`/${page.slug}/`}>
+  <Fragment slot="head">
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: page.seoTitle, provider: { '@type': 'Organization', name: 'Saltocorp' }, areaServed: 'Worldwide', description: page.lead }} />
+    {page.faq && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />}
+  </Fragment>
   <section class="hero hero--inner">
     <canvas class="hero__canvas" data-net></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div>
@@ -20,13 +27,14 @@ const hasAccent = page.title.includes(page.accent);
       <h1 class="h1 split">{hasAccent ? <>{pre}<span class="grad">{page.accent}</span>{post}</> : page.title}</h1>
       <p class="lead" data-reveal>{page.lead}</p>
       <div class="hero__cta" data-reveal>
-        <a class="btn btn--lg magnetic" href={page.ctaPrimary.href}><span>{page.ctaPrimary.label}</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+        <a class="btn btn--lg magnetic" href={page.ctaPrimary.href} data-track="quote_click"><span>{page.ctaPrimary.label}</span><i class="btn__ic"><Icon name="arrow" /></i></a>
         {page.ctaSecondary && <a class="btn btn--ghost btn--lg magnetic" href={page.ctaSecondary.href}><span>{page.ctaSecondary.label}</span></a>}
       </div>
     </div>
   </section>
 
   {page.chips && <Marquee words={page.chips} />}
+  <TrustStrip />
 
   <section class="sec" id="why">
     <div class="wrap">
@@ -125,6 +133,8 @@ const hasAccent = page.title.includes(page.accent);
       </div>
     </div>
   </section>
+
+  {page.faq && <Faq items={page.faq} />}
 
   <CTA />
 </Base>

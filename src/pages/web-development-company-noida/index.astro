@@ -1,0 +1,7 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import { servicePages, locationPages } from '../../data/site';
+const loc = locationPages.noida;
+const page = { ...servicePages.web, ...loc, ctaSecondary: { label: 'Talk to an expert', href: '/get-in-touch/' } };
+---
+<ServiceLayout page={page} />

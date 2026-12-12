@@ -2,9 +2,11 @@
 interface Props { subject?: boolean; title?: string; type?: string; career?: boolean; button?: string; }
 import { careerRoles, jobTypes } from '../data/site';
 const { subject = true, title = 'Send me a message', career = false, button = 'Send Message' } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+import { lead } from '../data/site';
+const endpoint = lead.formEndpoint;
 ---
 <form class="form" data-form data-endpoint={endpoint} data-kind={career ? 'Career application' : 'Contact'} novalidate>
+  <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <h3>{title}</h3>
   <div class="grid2">
     <label class="field"><input name="name" required placeholder=" " autocomplete="name" /><span>{career ? 'Full Name' : 'Name'} *</span></label>
