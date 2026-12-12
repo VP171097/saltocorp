@@ -5,6 +5,8 @@ import SectionHead from '../components/SectionHead.astro';
 import Stats from '../components/Stats.astro';
 import CTA from '../components/CTA.astro';
 import Marquee from '../components/Marquee.astro';
+import Packages from '../components/Packages.astro';
+import { dataPackages } from '../data/site';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import TrustStrip from '../components/TrustStrip.astro';
@@ -84,6 +86,15 @@ const hasAccent = page.title.includes(page.accent);
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  )}
+
+  {page.packagesTitle && (
+    <section class="sec sec--alt">
+      <div class="wrap">
+        <SectionHead eyebrow="Packages" title={page.packagesTitle} text={page.packagesLead} />
+        <Packages list={dataPackages} />
       </div>
     </section>
   )}

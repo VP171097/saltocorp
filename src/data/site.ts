@@ -223,6 +223,10 @@ export interface ServicePage {
   articles?: string[];
   toolsTitle?: string;
   toolsLead?: string;
+  packagesTitle?: string;
+  packagesLead?: string;
+  packagesTitle?: string;
+  packagesLead?: string;
   tools?: { name: string; role: string; items: string[] }[];
 }
 
@@ -510,6 +514,8 @@ export const servicePages: Record<string, ServicePage> = {
     ],
     articles: ['data-engineering-explained-guide-for-business-leaders', 'databricks-lakehouse-what-it-is-and-when-you-need-one', 'pyspark-for-data-engineering-when-to-use-it', 'modern-data-platform-on-azure-reference-architecture'],
     toolsTitle: 'Tools & technologies we build with',
+    packagesTitle: 'Packages by data size',
+    packagesLead: 'Scope depends on how much data you have and how fast it moves. These starting points show what is typically included; the final scope is agreed after a short discovery call.',
     toolsLead: 'A modern, cloud-native data stack — chosen for your scale, budget and team, never for fashion.',
     tools: [
       { name: 'Databricks', role: 'Unified lakehouse platform for data engineering, analytics and ML', items: ['Delta Lake', 'Notebooks & Jobs', 'Unity Catalog governance', 'Medallion architecture'] },
@@ -536,7 +542,7 @@ export const servicePages: Record<string, ServicePage> = {
 // ---------------------------------------------------------------------------
 const env = import.meta.env;
 export const lead = {
-  formEndpoint: (env.PUBLIC_FORM_ENDPOINT as string) || '',      // e.g. https://api.web3forms.com/submit or a Formspree URL
+  formEndpoint: (env.PUBLIC_FORM_ENDPOINT as string) || (env.PUBLIC_FORM_ACCESS_KEY ? 'https://api.web3forms.com/submit' : ''),      // e.g. https://api.web3forms.com/submit or a Formspree URL
   formAccessKey: (env.PUBLIC_FORM_ACCESS_KEY as string) || '',   // Web3Forms access key (public by design)
   bookingUrl: (env.PUBLIC_BOOKING_URL as string) || '',          // Calendly / Google Calendar booking page
   whatsapp: (env.PUBLIC_WHATSAPP as string) || '919354155311',   // international format, no + or spaces
@@ -567,7 +573,8 @@ export const budgets = ['Under ₹50k', '₹50k – ₹2L', '₹2L – ₹5L', '
 export const timelines = ['ASAP', '1 – 3 months', '3 – 6 months', 'Just exploring'];
 
 // Packages describe scope only. Add `price: 'From ₹XX,000'` to show a price on a card.
-export const packages: { name: string; for: string; items: string[]; price?: string; popular?: boolean }[] = [
+export type Package = { name: string; for: string; items: string[]; price?: string; popular?: boolean; meta?: string };
+export const packages: Package[] = [
   {
     name: 'Business Website',
     for: 'Brands that need a fast, SEO-ready website',
@@ -588,6 +595,34 @@ export const packages: { name: string; for: string; items: string[]; price?: str
     name: 'VR / 3D / Animation',
     for: 'Immersive, visual-first experiences',
     items: ['Concept art & 3D modelling', 'VR apps & product visualization', '2D / 3D animation for marketing', 'Integration into web & apps'],
+  },
+  {
+    name: 'Data Engineering',
+    for: 'Teams that need reliable pipelines, a lakehouse and analytics',
+    items: ['Databricks lakehouse & Delta Lake', 'PySpark ETL / ELT pipelines', 'Python & SQL transformation and modelling', 'Azure data platform & Power BI reporting'],
+  },
+];
+
+// Data Engineering packages are scoped by data size. Ranges are guidance — the final scope is agreed after discovery.
+export const dataPackages: Package[] = [
+  {
+    name: 'Data Starter',
+    meta: 'Up to ~100 GB · batch',
+    for: 'Small to mid-size data that needs to be clean, joined and reportable',
+    items: ['Python & SQL pipelines', 'Azure Data Factory / Azure SQL', 'Data cleaning, modelling & validation', 'Power BI dashboards with scheduled refresh'],
+  },
+  {
+    name: 'Data Growth',
+    meta: '100 GB – 10 TB · lakehouse',
+    for: 'Growing data volumes that outgrow spreadsheets and single databases',
+    items: ['Databricks lakehouse & Delta Lake', 'PySpark ETL / ELT with medallion layers', 'Incremental loads, orchestration & data-quality checks', 'BI and API integration for teams and apps'],
+    popular: true,
+  },
+  {
+    name: 'Data Scale',
+    meta: '10 TB+ · streaming & governance',
+    for: 'Large, fast or regulated data that needs performance, control and uptime',
+    items: ['PySpark & Structured Streaming (near real-time)', 'Unity Catalog governance & access control', 'Performance & cost tuning on Databricks / Azure', 'CI/CD, monitoring, alerting & ongoing support'],
   },
 ];
 

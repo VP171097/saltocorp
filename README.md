@@ -27,3 +27,14 @@ Add them as repository **Variables** (Settings → Secrets and variables → Act
 
 ## Go live on saltocorp.com
 Add the domain in Settings → Pages → Custom domain and point DNS to GitHub Pages, then set repository variables `SITE_URL=https://saltocorp.com` and `BASE_PATH=/`. Submit `/sitemap-index.xml` in Search Console.
+
+
+## Free contact forms (Web3Forms, no backend)
+
+1. Go to https://web3forms.com, enter the email that should receive enquiries (e.g. `mail@saltocorp.com`) and confirm. You get an **access key** by email (free, 250 submissions/month).
+2. In the GitHub repo: **Settings → Secrets and variables → Actions → Variables → New repository variable**
+   - Name: `PUBLIC_FORM_ACCESS_KEY` · Value: the access key
+   (`PUBLIC_FORM_ENDPOINT` is optional — it defaults to `https://api.web3forms.com/submit` once a key is set.)
+3. Re-run the deploy (**Actions → Deploy to GitHub Pages → Run workflow**, or push any commit).
+
+All forms (contact, career, quote wizard) then post JSON to Web3Forms and show an on-page success message. A hidden honeypot field filters most spam. Until a key is set, forms fall back to opening a prefilled email.

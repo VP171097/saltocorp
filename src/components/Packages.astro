@@ -1,11 +1,17 @@
 ---
-import { packages } from '../data/site';
+import { packages, type Package } from '../data/site';
 import Icon from './Icon.astro';
+interface Props { list?: Package[]; }
+const { list = packages } = Astro.props;
+const n = list.length;
+// avoid a lonely card in the last row on wide screens
+const fill = n % 3 === 2 ? 'cards--r2' : n === 4 ? '' : n > 4 && n % 3 === 1 ? 'cards--r1' : '';
 ---
-<div class="cards cards--4 pkgs">
-  {packages.map((p, i) => (
+<div class:list={['cards cards--4 pkgs', fill, { 'cards--3col': n === 3 }]}>
+  {list.map((p, i) => (
     <article class:list={['card','tilt','spot','pkg',{ 'pkg--pop': p.popular }]} data-reveal style={`--d:${i * 60}ms`}>
       {p.popular && <span class="pkg__tag">Most requested</span>}
+      {p.meta && <span class="pkg__meta">{p.meta}</span>}
       <h3>{p.name}</h3>
       <p class="pkg__for">{p.for}</p>
       <ul class="ticks">{p.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>
