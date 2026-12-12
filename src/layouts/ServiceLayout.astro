@@ -9,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import JsonLd from '../components/JsonLd.astro';
 import type { ServicePage } from '../data/site';
+import posts from '../data/posts.json';
 interface Props { page: ServicePage; }
 const { page } = Astro.props;
 const [pre, post] = page.title.split(page.accent).length === 2 ? page.title.split(page.accent) : [page.title, ''];
@@ -67,6 +68,24 @@ const hasAccent = page.title.includes(page.accent);
       </div>
     </div>
   </section>
+
+  {page.tools && (
+    <section class="sec">
+      <div class="wrap">
+        <SectionHead eyebrow="Tech stack" title={page.toolsTitle ?? 'Tools & technologies'} text={page.toolsLead} />
+        <div class="cards cards--4 tools">
+          {page.tools.map((t, i) => (
+            <article class="card tilt spot tool" data-reveal style={`--d:${i * 60}ms`}>
+              <span class="tool__mark">{(() => { const w = t.name.split(' ').filter((x) => /^[A-Za-z]/.test(x)); return w.length > 1 ? w.map((x) => x[0]).join('').slice(0, 2) : t.name.slice(0, 2); })()}</span>
+              <h3>{t.name}</h3>
+              <p>{t.role}</p>
+              <div class="pills">{t.items.map((it) => <span>{it}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="sec">
     <div class="wrap">
@@ -133,6 +152,19 @@ const hasAccent = page.title.includes(page.accent);
       </div>
     </div>
   </section>
+
+  {page.articles && (
+    <section class="sec sec--alt">
+      <div class="wrap">
+        <SectionHead eyebrow="From the blog" title="Learn more about the stack" />
+        <div class="posts">
+          {posts.filter((p) => page.articles!.includes(p.slug)).map((p) => (
+            <a href={`/blog-post-saltocorp/${p.slug}/`} class="post tilt spot" data-reveal><h2>{p.title}</h2><p>{p.excerpt}</p><span class="svc__go">Read article →</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {page.faq && <Faq items={page.faq} />}
 
