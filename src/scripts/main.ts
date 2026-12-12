@@ -253,7 +253,7 @@ $<HTMLFormElement>('[data-form]').forEach((form) => {
     const kind = form.dataset.kind || 'Contact';
     try {
       if (endpoint) {
-        const payload: Record<string, string> = { ...data, form: kind, page: location.href, subject: `${kind} — Saltocorp website${data.name ? ' (' + data.name + ')' : ''}` };
+        const payload: Record<string, string> = { ...data, form: kind, page: location.href, subject: `${kind} — SaltoCorp website${data.name ? ' (' + data.name + ')' : ''}` };
         if (key) payload.access_key = key;
         const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         if (!r.ok) throw new Error('bad');

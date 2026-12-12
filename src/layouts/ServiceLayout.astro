@@ -1,4 +1,5 @@
 ---
+const fill = (n: number) => (n % 3 === 2 ? 'cards--r2' : n === 4 ? 'cards--two' : n > 4 && n % 3 === 1 ? 'cards--r1' : '');
 import Base from './Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Stats from '../components/Stats.astro';
@@ -17,7 +18,7 @@ const hasAccent = page.title.includes(page.accent);
 ---
 <Base title={page.seoTitle} description={page.lead.slice(0, 160)} path={`/${page.slug}/`}>
   <Fragment slot="head">
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: page.seoTitle, provider: { '@type': 'Organization', name: 'Saltocorp' }, areaServed: 'Worldwide', description: page.lead }} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: page.seoTitle, provider: { '@type': 'Organization', name: 'SaltoCorp' }, areaServed: 'Worldwide', description: page.lead }} />
     {page.faq && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />}
   </Fragment>
   <section class="hero hero--inner">
@@ -39,9 +40,9 @@ const hasAccent = page.title.includes(page.accent);
 
   <section class="sec" id="why">
     <div class="wrap">
-      <SectionHead eyebrow="Why Saltocorp" title={page.introTitle} />
+      <SectionHead eyebrow="Why SaltoCorp" title={page.introTitle} />
       {page.introNote && <p class="lead narrow" data-reveal>{page.introNote}</p>}
-      <div class="cards">
+      <div class:list={['cards', fill(page.intro.length)]}>
         {page.intro.map((b, i) => (
           <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>
             <span class="card__n">{String(i + 1).padStart(2, '0')}</span>
@@ -57,7 +58,7 @@ const hasAccent = page.title.includes(page.accent);
   <section class="sec sec--alt">
     <div class="wrap">
       <SectionHead eyebrow="What we do" title={page.offersTitle} />
-      <div class="cards cards--3">
+      <div class:list={['cards cards--3', fill(page.offers.length)]}>
         {page.offers.map((b, i) => (
           <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>
             <h3>{b.title}</h3>
@@ -114,7 +115,7 @@ const hasAccent = page.title.includes(page.accent);
     <section class="sec sec--alt">
       <div class="wrap">
         <SectionHead eyebrow="More" title={page.extraTitle ?? ''} />
-        <div class="cards">
+        <div class:list={['cards', fill(page.extra.length + (page.extraList ? 1 : 0))]}>
           {page.extra.map((b, i) => (
             <article class="card tilt spot" data-reveal style={`--d:${i * 60}ms`}>
               <h3>{b.title}</h3>

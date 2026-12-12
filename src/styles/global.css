@@ -114,7 +114,8 @@ h3{font-size:1.35rem}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .split .w>span{display:inline-block;will-change:transform}
-.rot{display:inline-block;position:relative}
+.rot{display:block;position:relative;white-space:nowrap;min-height:1.1em;padding-bottom:.08em}
+@media(max-width:400px){.rot{white-space:normal}}
 .grad .w>span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 
 /* hero */
@@ -415,3 +416,28 @@ html:not([data-theme="dark"]) .dd__panel,html:not([data-theme="dark"]) .float{bo
 html:not([data-theme="dark"]) .card,html:not([data-theme="dark"]) .post,html:not([data-theme="dark"]) .panel,html:not([data-theme="dark"]) .stat{background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -22px rgba(15,23,42,.25)}
 html:not([data-theme="dark"]) body::before{opacity:.025}
 html:not([data-theme="dark"]) .client{background:transparent}html:not([data-theme="dark"]) .client:hover{background:rgba(43,170,225,.08)}
+
+/* floating buttons: compact icon-only on desktop, and only where the page gutter leaves room so they never cover content */
+@media(min-width:901px){
+  .fab{right:10px}
+  .fab__btn{width:48px;height:48px;padding:0;justify-content:center;font-size:1.35rem}
+  .fab__btn span{display:none}
+}
+@media(min-width:901px) and (max-width:1379px){.fab{display:none}}
+/* career role select: full row, never clipped */
+.field--full{grid-column:1/-1}
+.field select{text-overflow:ellipsis;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+/* about: three stats on one row */
+.about .stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.about .stat{padding:26px 20px}
+/* 5-card (or any n%3==2) groups: last row of two spans the full width */
+@media(min-width:1000px){
+  .cards--r2{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cards--r2>*{grid-column:span 2}
+  .cards--r2>:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(min-width:1000px){
+  .cards--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards--r1>:last-child{grid-column:1/-1}
+}
+.about .stat__n{font-size:clamp(2.1rem,3.6vw,3.2rem)}
