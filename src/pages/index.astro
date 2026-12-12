@@ -6,9 +6,18 @@ import Clients from '../components/Clients.astro';
 import Stats from '../components/Stats.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
-import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
+import TrustStrip from '../components/TrustStrip.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import Testimonials from '../components/Testimonials.astro';
+import BookCall from '../components/BookCall.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site, pillars, services, whyChoose, marqueeWords, faqs } from '../data/site';
 ---
 <Base path="/">
+  <Fragment slot="head">
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.general.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
+  </Fragment>
   <section class="hero" id="top">
     <canvas class="hero__canvas" data-net></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div><div class="orb orb--c"></div>
@@ -18,8 +27,8 @@ import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
         <h1 class="h1 split">Young Professionals for your <span class="grad rot" data-rotate='["digital world","next big app","brand story","virtual reality"]'>digital world</span></h1>
         <p class="lead" data-reveal>SaltoCorp is a team of software developers, animation designers, game developers, XR content creators, and UI/UX developers creating digital experiences for global visionaries.</p>
         <div class="hero__cta" data-reveal>
-          <a href="/get-in-touch/" class="btn btn--lg magnetic"><span>Let’s Talk</span><i class="btn__ic"><Icon name="arrow" /></i></a>
-          <a href="/our-services/" class="btn btn--ghost btn--lg magnetic"><span>Our services</span></a>
+          <a href="/get-a-quote/" class="btn btn--lg magnetic" data-track="quote_click"><span>Get a Free Quote</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+          <BookCall label="Book a free call" />
         </div>
         <div class="social social--hero" data-reveal>
           <span>Follow Us</span>
@@ -37,6 +46,7 @@ import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
   </section>
 
   <Marquee words={marqueeWords} />
+  <TrustStrip />
 
   <section class="sec" id="about">
     <div class="wrap about">
@@ -108,6 +118,16 @@ import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
       </ul>
     </div>
   </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="Packages" title="Start with the option that fits" text="Every project is scoped to your goals. Choose a starting point and we’ll tailor the quote." />
+      <Packages />
+    </div>
+  </section>
+
+  <Testimonials />
+  <Faq items={faqs.general} />
 
   <section class="sec sec--alt" id="contact">
     <div class="wrap contact">

@@ -1,27 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { posts } from '../../data/site';
+import posts from '../../data/posts.json';
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
-<Base title="Blog" description="News, trends and guides on web application development in India from the Saltocorp team." path="/blog-post-saltocorp/">
+<Base title="Blog" description="Guides, trends and best practices on web application development in India from the Saltocorp team." path="/blog-post-saltocorp/">
   <section class="hero hero--inner">
     <canvas class="hero__canvas" data-net></canvas>
     <div class="orb orb--a"></div>
     <div class="wrap hero__in">
       <span class="eyebrow" data-reveal>Blog Post</span>
       <h1 class="h1 split">Insights & <span class="grad">trends</span></h1>
-      <p class="lead" data-reveal>Business news, best practices and web app trends from the Saltocorp team.</p>
+      <p class="lead" data-reveal>Guides, trends and best practices for web application development, from the Saltocorp team.</p>
     </div>
   </section>
   <section class="sec">
     <div class="wrap">
       <div class="posts">
         {posts.map((p, i) => (
-          <article class="post tilt spot" data-reveal style={`--d:${i * 70}ms`}>
-            <div class="post__meta"><time>{p.date}</time>{p.tags.map((t) => <span>{t}</span>)}</div>
+          <a href={`/blog-post-saltocorp/${p.slug}/`} class="post tilt spot" data-reveal style={`--d:${(i % 4) * 70}ms`}>
+            <div class="post__meta"><time datetime={p.date}>{fmt(p.date)}</time><span>{Math.max(1, Math.round(p.words / 220))} min read</span></div>
             <h2>{p.title}</h2>
             <p>{p.excerpt}</p>
-            <small class="muted">By Anamika Namdev</small>
-          </article>
+            <span class="svc__go">Read article →</span>
+          </a>
         ))}
       </div>
     </div>

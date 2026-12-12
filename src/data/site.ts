@@ -27,6 +27,7 @@ export const nav = {
     { label: 'Data Engineering', href: '/data-engineering/', blurb: 'Pipelines, warehouses & analytics' },
   ],
   main: [
+    { label: 'Portfolio', href: '/portfolio/' },
     { label: 'About us', href: '/about-us/' },
     { label: 'Career', href: '/career-saltocorp/' },
     { label: 'Blog', href: '/blog-post-saltocorp/' },
@@ -218,6 +219,7 @@ export interface ServicePage {
   statsTitle?: string;
   stats: Stat[];
   closing: { title: string; text: string };
+  faq?: { q: string; a: string }[];
 }
 
 export const servicePages: Record<string, ServicePage> = {
@@ -228,8 +230,8 @@ export const servicePages: Record<string, ServicePage> = {
     title: 'Future-ready website design & web development for ambitious brands.',
     accent: 'Future-ready',
     lead: 'Fast, secure, scalable and SEO-optimized websites — with application-grade functionality built in.',
-    ctaPrimary: { label: 'Get a Free Consultation', href: '/get-in-touch/' },
-    ctaSecondary: { label: 'Request a Quote', href: '/get-in-touch/' },
+    ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
+    ctaSecondary: { label: 'Talk to an expert', href: '/get-in-touch/' },
     chips: ['Website Development', 'Digital Marketing', 'SEO', '3D Modeling and VFX Production', 'Software Support', 'Social Media Marketing'],
     introTitle: 'Why Choose SaltoCorp?',
     intro: [
@@ -296,7 +298,7 @@ export const servicePages: Record<string, ServicePage> = {
     title: 'Virtual Reality App Development',
     accent: 'Virtual Reality',
     lead: 'At Saltocorp, we pride ourselves on being 100% committed to innovation. As a leading Application Design and development company, we understand that VR is not just a trend — it is the future of engagement.',
-    ctaPrimary: { label: 'Start Now', href: '/get-in-touch/' },
+    ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
     ctaSecondary: { label: 'Learn more', href: '#why' },
     introTitle: 'Why Choose SaltoCorp for Website & Application Design?',
     intro: [
@@ -356,7 +358,7 @@ export const servicePages: Record<string, ServicePage> = {
     title: 'Crafting Digital Experiences That Inspire, Engage & Convert',
     accent: 'Inspire, Engage & Convert',
     lead: 'Great design is more than aesthetics — it’s about creating digital experiences that feel intuitive, purposeful, and human-centric. With years of expertise in UI/UX design, website design, application design, and digital product strategy, our team transforms ideas into visually compelling and user-friendly experiences that empower brands to grow.',
-    ctaPrimary: { label: 'Get Started', href: '/get-in-touch/' },
+    ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
     introTitle: 'Why UI/UX Matters for Your Business',
     intro: [
       {
@@ -424,7 +426,7 @@ export const servicePages: Record<string, ServicePage> = {
     title: '2D & 3D Design & Animation Services — Visual Innovation by Saltocorp',
     accent: 'Visual Innovation',
     lead: 'Captivating visuals are the cornerstone of a strong brand presence. Our 3D & 2D Design and Animation services elevate your business’s reputation and engage your audience like never before — from stunning marketing visuals to immersive application experiences.',
-    ctaPrimary: { label: 'Get a Quote', href: '/get-in-touch/' },
+    ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
     ctaSecondary: { label: 'Live Chat', href: '/get-in-touch/' },
     introTitle: 'Why Choose Saltocorp?',
     introNote:
@@ -467,8 +469,8 @@ export const servicePages: Record<string, ServicePage> = {
     title: 'Data engineering that turns raw data into business decisions.',
     accent: 'business decisions',
     lead: 'At Saltocorp, we design and build the data foundations behind great products — reliable pipelines, modern warehouses and analytics platforms that are scalable, secure and ready for BI and AI.',
-    ctaPrimary: { label: 'Get a Free Consultation', href: '/get-in-touch/' },
-    ctaSecondary: { label: 'Request a Quote', href: '/get-in-touch/' },
+    ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
+    ctaSecondary: { label: 'Talk to an expert', href: '/get-in-touch/' },
     chips: ['Data Pipelines', 'ETL / ELT', 'Data Warehousing', 'Cloud Data Platforms', 'Business Intelligence', 'Real-Time Streaming', 'Data Quality'],
     introTitle: 'Why Choose SaltoCorp for Data Engineering?',
     intro: [
@@ -512,5 +514,131 @@ export const servicePages: Record<string, ServicePage> = {
       title: 'Let’s build your data foundation.',
       text: 'Whether you’re starting from spreadsheets or modernizing a legacy platform, SaltoCorp’s team will help you collect, organize and use your data with confidence. Get in touch with our experts.',
     },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Lead-generation configuration. Everything optional is driven by env vars
+// (PUBLIC_*) so no code change is needed once you have the accounts/keys.
+// ---------------------------------------------------------------------------
+const env = import.meta.env;
+export const lead = {
+  formEndpoint: (env.PUBLIC_FORM_ENDPOINT as string) || '',      // e.g. https://api.web3forms.com/submit or a Formspree URL
+  formAccessKey: (env.PUBLIC_FORM_ACCESS_KEY as string) || '',   // Web3Forms access key (public by design)
+  bookingUrl: (env.PUBLIC_BOOKING_URL as string) || '',          // Calendly / Google Calendar booking page
+  whatsapp: (env.PUBLIC_WHATSAPP as string) || '919354155311',   // international format, no + or spaces
+  gaId: (env.PUBLIC_GA_ID as string) || '',                      // e.g. G-XXXXXXXXXX
+  plausibleDomain: (env.PUBLIC_PLAUSIBLE_DOMAIN as string) || '',
+  gscVerification: (env.PUBLIC_GSC_VERIFICATION as string) || '',
+  linkedin: (env.PUBLIC_LINKEDIN as string) || '',
+};
+
+export const trust = [
+  { big: 'CMMI', small: 'Level 3 company' },
+  { big: '75+', small: 'happy customers' },
+  { big: '72+', small: 'projects delivered' },
+  { big: '24h', small: 'response on every enquiry' },
+];
+
+export const projectTypes = [
+  'Website / Web app',
+  'E-commerce store',
+  'Mobile app',
+  'UI/UX design',
+  'VR / 3D / Animation',
+  'Data engineering',
+  'Digital marketing',
+  'Not sure yet',
+];
+export const budgets = ['Under ₹50k', '₹50k – ₹2L', '₹2L – ₹5L', '₹5L – ₹15L', '₹15L+', 'Not decided'];
+export const timelines = ['ASAP', '1 – 3 months', '3 – 6 months', 'Just exploring'];
+
+// Packages describe scope only. Add `price: 'From ₹XX,000'` to show a price on a card.
+export const packages: { name: string; for: string; items: string[]; price?: string; popular?: boolean }[] = [
+  {
+    name: 'Business Website',
+    for: 'Brands that need a fast, SEO-ready website',
+    items: ['Custom responsive design', 'SEO-ready structure & metadata', 'Contact forms & analytics', 'Deployment & basic support'],
+  },
+  {
+    name: 'Web App / E-commerce',
+    for: 'Portals, dashboards, booking systems and online stores',
+    items: ['React / Next.js & Node.js / Laravel', 'Client portals & admin dashboards', 'WooCommerce, Shopify or custom checkout', 'Testing, security & maintenance'],
+    popular: true,
+  },
+  {
+    name: 'Mobile App',
+    for: 'Android, iOS or cross-platform products',
+    items: ['UX research & high-fidelity prototypes', 'Android / iOS / cross-platform build', 'API & backend integration', 'Launch support'],
+  },
+  {
+    name: 'VR / 3D / Animation',
+    for: 'Immersive, visual-first experiences',
+    items: ['Concept art & 3D modelling', 'VR apps & product visualization', '2D / 3D animation for marketing', 'Integration into web & apps'],
+  },
+];
+
+// Add real client quotes here (name, role, company, quote). The section appears automatically.
+export const testimonials: { name: string; role: string; company: string; quote: string }[] = [];
+// Add real case studies here. The case-study grid on /portfolio/ appears automatically.
+export const caseStudies: { title: string; client: string; img?: string; problem: string; solution: string; result: string; tags: string[] }[] = [];
+
+export const faqs = {
+  general: [
+    { q: 'How do I get a quote?', a: 'Fill in the short quote form or message us on WhatsApp. We reply within 24 hours and, after a short discovery call, send a scoped estimate.' },
+    { q: 'What does a project cost?', a: 'It depends on scope, features and timeline. We give a clear estimate after understanding your requirements — there is no obligation, and the first consultation is free.' },
+    { q: 'Which technologies do you use?', a: 'React, Next.js, HTML/CSS/JS and Bootstrap on the front end; Node.js, Laravel/PHP, Firebase and SQL/NoSQL databases on the back end; WooCommerce and Shopify for stores.' },
+    { q: 'Do you provide support after launch?', a: 'Yes. We offer website maintenance and software support so your product stays updated, secure and fast.' },
+    { q: 'Where are you based?', a: 'Saltocorp is based in Noida, Uttar Pradesh, India, and works with clients across industries and regions.' },
+  ],
+  web: [
+    { q: 'Will my website be SEO-friendly?', a: 'Yes. We build with clean URL structures, fast loading, proper headings and metadata, keyword-optimized content and responsive design.' },
+    { q: 'Can you add features like client portals or booking?', a: 'Yes. We integrate client portals, admin dashboards, booking systems, custom CRM features, interactive forms and automation modules.' },
+    { q: 'Do you build e-commerce stores?', a: 'Yes — on WooCommerce, Shopify, or a custom-built e-commerce solution depending on your needs.' },
+    { q: 'Do you maintain the site after launch?', a: 'Yes. Website maintenance keeps your site updated, secure, fast and fully functional.' },
+  ],
+  vr: [
+    { q: 'Which industries benefit from VR apps?', a: 'We build VR applications for healthcare, manufacturing, education, real estate, safety & compliance, retail and automobile demos, among others.' },
+    { q: 'Can VR be used for marketing?', a: 'Yes — VR ads, immersive brand storytelling, event experiences and virtual showrooms.' },
+    { q: 'How do you build a VR app?', a: 'Concept development, 3D modelling & animation, design & prototyping, development & integration, testing & optimization, then deployment & support.' },
+  ],
+  uiux: [
+    { q: 'Do you do research before designing?', a: 'Yes. We use competitor analysis, heuristic evaluation, user surveys & interviews, A/B usability tests and experience mapping.' },
+    { q: 'What do I receive at the end?', a: 'All design assets, prototypes and guidelines needed for seamless development, plus support through deployment.' },
+    { q: 'Do you design mobile apps?', a: 'Yes — Android, iOS or cross-platform, with user flows and high-fidelity prototypes.' },
+  ],
+  design: [
+    { q: 'What 3D & 2D work do you do?', a: '3D and 2D models and animations for advertising, product visualization, digital storytelling, games, film and web/app experiences.' },
+    { q: 'Can the assets go straight into my website or app?', a: 'Yes. Deployment includes integrating assets into your website, mobile applications and promotional materials.' },
+  ],
+  data: [
+    { q: 'We only have spreadsheets today. Can you help?', a: 'Yes. We start from your business questions, then build the pipelines, storage and dashboards to replace manual reporting.' },
+    { q: 'Do you work with real-time data?', a: 'Yes — event streaming, live dashboards and alerts alongside traditional batch pipelines.' },
+    { q: 'How do you keep data secure?', a: 'Access control, encryption and governance practices are designed in from the start, along with validation and testing for data quality.' },
+  ],
+};
+
+servicePages.web.faq = faqs.web;
+servicePages.vr.faq = faqs.vr;
+servicePages.uiux.faq = faqs.uiux;
+servicePages.design.faq = faqs.design;
+servicePages.data.faq = faqs.data;
+
+export const locationPages = {
+  noida: {
+    slug: 'web-development-company-noida',
+    seoTitle: 'Web Development Company in Noida',
+    eyebrow: 'Noida · Uttar Pradesh',
+    title: 'Web development company in Noida for ambitious brands.',
+    accent: 'in Noida',
+    lead: 'Saltocorp is a CMMI Level 3 team based in Noida that designs and builds fast, secure, SEO-ready websites, web applications and e-commerce stores for businesses across India and abroad.',
+  },
+  india: {
+    slug: 'web-app-development-company-india',
+    seoTitle: 'Web & App Development Company in India',
+    eyebrow: 'India · Global delivery',
+    title: 'Web & app development from India, built to global standards.',
+    accent: 'global standards',
+    lead: 'From custom web applications and mobile apps to UI/UX, VR and 3D — Saltocorp combines CMMI Level 3 processes, transparent communication and long-term support to deliver products that grow your business.',
   },
 };

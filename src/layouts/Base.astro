@@ -4,17 +4,18 @@ import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, lead } from '../data/site';
+import FloatingActions from '../components/FloatingActions.astro';
 
-interface Props { title?: string; description?: string; path?: string; }
-const { title, description = site.description, path = Astro.url.pathname } = Astro.props;
+interface Props { title?: string; description?: string; path?: string; noindex?: boolean; }
+const { title, description = site.description, path = Astro.url.pathname, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const root = (Astro.site?.href ?? site.url).replace(/\/$/, '') + import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = root + path;
 const ogImage = root + '/img/logo.png';
 const ld = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
   name: 'Saltocorp',
   url: root + '/',
   logo: ogImage,
@@ -25,7 +26,7 @@ const ld = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-form-key={lead.formAccessKey || undefined}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add("js")</script>
@@ -34,6 +35,7 @@ const ld = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#05070d" />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/img/icon-192.png" />
     <meta property="og:type" content="website" />
@@ -44,6 +46,11 @@ const ld = {
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {lead.gscVerification && <meta name="google-site-verification" content={lead.gscVerification} />}
+    <slot name="head" />
+    {lead.plausibleDomain && <script is:inline defer data-domain={lead.plausibleDomain} src="https://plausible.io/js/script.tagged-events.js"></script>}
+    {lead.gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${lead.gaId}`}></script>}
+    {lead.gaId && <script is:inline define:vars={{ gaId: lead.gaId }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',gaId);</script>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +59,7 @@ const ld = {
     <Nav path={path} />
     <main id="main"><slot /></main>
     <Footer />
+    <FloatingActions />
     <script>
       import '../scripts/main';
     </script>
