@@ -194,32 +194,86 @@ if (toc.length) {
   toc.forEach((a) => { const t = document.querySelector(a.getAttribute('href')!); if (t) ScrollTrigger.create({ trigger: t, start: 'top 40%', end: 'bottom 40%', onToggle: (s) => s.isActive && toc.forEach((x) => x.classList.toggle('on', x === a)) }); });
 }
 
-/* ---------- forms ---------- */
+/* ---------- analytics events ---------- */
+const track = (name: string, props: Record<string, string> = {}) => {
+  const w = window as any;
+  try { w.gtag?.('event', name, props); w.plausible?.(name, { props }); } catch { /* ignore */ }
+};
+document.addEventListener('click', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+  if (el) track(el.dataset.track!, { page: location.pathname });
+});
+
+/* ---------- forms (endpoint if configured, otherwise prefilled email) ---------- */
+const cfg = (document.querySelector('[data-form]') as HTMLElement | null)?.dataset;
 $<HTMLFormElement>('[data-form]').forEach((form) => {
   const msg = form.querySelector<HTMLElement>('.form__msg')!;
+  const validate = (scope: ParentNode = form) => {
+    let ok = true;
+    const seenRadio = new Set<string>();
+    $<HTMLInputElement>('input,textarea,select', scope).forEach((f) => {
+      if (f.type === 'radio') {
+        if (seenRadio.has(f.name)) return; seenRadio.add(f.name);
+        const grp = $<HTMLInputElement>(`input[name="${f.name}"]`, form);
+        const bad = grp.some((r) => r.required) && !grp.some((r) => r.checked);
+        grp[0].closest('.chips')?.classList.toggle('bad', bad); if (bad) ok = false; return;
+      }
+      const bad = !f.checkValidity(); f.closest('.field')?.classList.toggle('bad', bad); if (bad) ok = false;
+    });
+    return ok;
+  };
+
+  // multi-step quote wizard
+  if (form.hasAttribute('data-wizard')) {
+    const panes = $('.wizard__pane', form), next = form.querySelector<HTMLButtonElement>('[data-next]')!, prev = form.querySelector<HTMLButtonElement>('[data-prev]')!, submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector('[data-step-label]')!, fill = form.querySelector<HTMLElement>('.wizard__bar i')!;
+    let i = 0;
+    const show = (n: number) => {
+      i = n; panes.forEach((p, k) => p.classList.toggle('on', k === n));
+      prev.hidden = n === 0; next.hidden = n === panes.length - 1; submit.hidden = n !== panes.length - 1;
+      label.textContent = `Step ${n + 1} of ${panes.length}`; fill.style.width = `${((n + 1) / panes.length) * 100}%`; msg.textContent = '';
+    };
+    next.addEventListener('click', () => { if (validate(panes[i])) { track('quote_step', { step: String(i + 1) }); show(i + 1); } else { msg.className = 'form__msg err'; msg.textContent = 'Please choose an option to continue.'; } });
+    prev.addEventListener('click', () => show(i - 1));
+    const pre = new URLSearchParams(location.search).get('type');
+    if (pre) { const pk = form.querySelector<HTMLInputElement>('input[name=package]'); if (pk) pk.value = pre; }
+    show(0);
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    let ok = true;
-    $<HTMLInputElement>('input,textarea,select', form).forEach((f) => { const bad = !f.checkValidity(); f.closest('.field')?.classList.toggle('bad', bad); if (bad) ok = false; });
     msg.className = 'form__msg';
-    if (!ok) { msg.textContent = 'Please fill in all required fields correctly.'; msg.classList.add('err'); return; }
+    if (!validate()) { msg.textContent = 'Please fill in all required fields correctly.'; msg.classList.add('err'); return; }
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    const endpoint = form.dataset.endpoint;
-    const btn = form.querySelector('button')!; btn.disabled = true;
+    if (data.botcheck) return; // honeypot
+    delete data.botcheck;
+    const endpoint = form.dataset.endpoint || cfg?.endpoint;
+    const key = (document.documentElement.dataset.formKey || '');
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!; btn.disabled = true;
+    const kind = form.dataset.kind || 'Contact';
     try {
       if (endpoint) {
-        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const payload: Record<string, string> = { ...data, form: kind, page: location.href, subject: `${kind} — Saltocorp website${data.name ? ' (' + data.name + ')' : ''}` };
+        if (key) payload.access_key = key;
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         if (!r.ok) throw new Error('bad');
-        form.reset(); msg.textContent = 'Thank you! Your message has been sent — we’ll respond within 24 hours.'; msg.classList.add('ok');
+        form.reset(); track('form_submit', { form: kind });
+        if (form.hasAttribute('data-wizard')) for (let n = 0; n < 3; n++) form.querySelector<HTMLButtonElement>('[data-prev]')?.click();
+        msg.className = 'form__msg ok'; msg.textContent = 'Thank you! Your request has been sent — we’ll respond within 24 hours.';
       } else {
-        const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
-        location.href = `mailto:mail@saltocorp.com?subject=${encodeURIComponent((form.dataset.kind || 'Contact') + (data.subject ? ' — ' + data.subject : ''))}&body=${encodeURIComponent(body)}`;
-        msg.textContent = 'Opening your email app with your message ready to send…'; msg.classList.add('ok');
+        const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+        track('form_submit', { form: kind, mode: 'mailto' });
+        location.href = `mailto:mail@saltocorp.com?subject=${encodeURIComponent(kind + (data.subject ? ' — ' + data.subject : data.name ? ' — ' + data.name : ''))}&body=${encodeURIComponent(body)}`;
+        msg.textContent = 'Opening your email app with your message ready to send. Prefer WhatsApp? Use the green button.'; msg.classList.add('ok');
       }
-    } catch { msg.textContent = 'Something went wrong. Please email mail@saltocorp.com directly.'; msg.classList.add('err'); }
+    } catch { msg.textContent = 'Something went wrong. Please email mail@saltocorp.com or message us on WhatsApp.'; msg.classList.add('err'); }
     btn.disabled = false;
   });
 });
+
+/* ---------- floating action buttons: appear after first scroll ---------- */
+const fab = document.querySelector<HTMLElement>('[data-fab]');
+if (fab) { const t = () => fab.classList.toggle('show', scrollY > 240); addEventListener('scroll', t, { passive: true }); t(); }
 
 /* ---------- refresh after fonts/images ---------- */
 addEventListener('load', () => ScrollTrigger.refresh());

@@ -1,0 +1,9 @@
+---
+import { lead } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { label?: string; ghost?: boolean; }
+const { label = 'Book a free call', ghost = true } = Astro.props;
+const href = lead.bookingUrl || '/get-in-touch/';
+const ext = !!lead.bookingUrl;
+---
+<a href={href} class:list={['btn','btn--lg','magnetic',{ 'btn--ghost': ghost }]} data-track="book_call_click" target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined}><span>{label}</span></a>

@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import Icon from '../../components/Icon.astro';
-import { site } from '../../data/site';
+import { site, lead } from '../../data/site';
+import BookCall from '../../components/BookCall.astro';
+const wa = `https://wa.me/${lead.whatsapp}?text=${encodeURIComponent('Hi Saltocorp, I would like to discuss a project.')}`;
 const why = [
   ['Fast Response', 'Our team responds within 24 hours to all project inquiries.'],
   ['Long-Term Support', 'We stay with you from concept to continuous growth.'],
@@ -31,6 +33,7 @@ const trust = ['Strategic digital marketing', 'Engaging UI/UX design', 'High-per
           <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><Icon name="pin" /><span>Noida sector 125, Uttar Pradesh.</span></li>
         </ul>
+        <div class="hero__cta" data-reveal><a href={wa} target="_blank" rel="noopener noreferrer" class="btn magnetic" data-track="whatsapp_click"><span>Chat on WhatsApp</span></a><BookCall /></div>
         <p class="muted small" data-reveal>From startups to global brands, businesses trust Saltocorp for:</p>
         <div class="pills" data-reveal>{trust.map((t) => <span>{t}</span>)}</div>
       </div>

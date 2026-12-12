@@ -1,0 +1,19 @@
+---
+import { testimonials } from '../data/site';
+import SectionHead from './SectionHead.astro';
+---
+{testimonials.length > 0 && (
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="Testimonials" title="What our clients say" />
+      <div class="cards">
+        {testimonials.map((t, i) => (
+          <figure class="card tq" data-reveal style={`--d:${i * 60}ms`}>
+            <blockquote>“{t.quote}”</blockquote>
+            <figcaption><b>{t.name}</b><span>{t.role}, {t.company}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

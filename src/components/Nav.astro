@@ -20,7 +20,7 @@ const inServices = nav.services.some((s) => s.href === path) || path === '/our-s
       </div>
       {nav.main.map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
     </nav>
-    <a href="/get-in-touch/" class="btn btn--sm magnetic nav__cta"><span>Let’s Talk</span></a>
+    <a href="/get-a-quote/" class="btn btn--sm magnetic nav__cta" data-track="quote_click"><span>Get a Free Quote</span></a>
     <button class="burger" aria-label="Menu" aria-expanded="false" data-burger><i></i><i></i></button>
   </div>
   <div class="mobile" data-mobile>
@@ -28,6 +28,6 @@ const inServices = nav.services.some((s) => s.href === path) || path === '/our-s
     {nav.services.map((s) => <a class="sub" href={s.href}>{s.label}</a>)}
     {nav.main.map((l) => <a href={l.href}>{l.label}</a>)}
     <a href="/terms-and-condition/" class="sub">Terms and condition</a>
-    <a href="/get-in-touch/" class="btn"><span>Let’s Talk</span></a>
+    <a href="/get-a-quote/" class="btn" data-track="quote_click"><span>Get a Free Quote</span></a>
   </div>
 </header>

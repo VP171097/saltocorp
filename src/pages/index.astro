@@ -6,9 +6,18 @@ import Clients from '../components/Clients.astro';
 import Stats from '../components/Stats.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
-import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
+import TrustStrip from '../components/TrustStrip.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import Testimonials from '../components/Testimonials.astro';
+import BookCall from '../components/BookCall.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site, pillars, services, whyChoose, marqueeWords, faqs } from '../data/site';
 ---
 <Base path="/">
+  <Fragment slot="head">
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.general.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
+  </Fragment>
   <section class="hero" id="top">
     <canvas class="hero__canvas" data-net></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div><div class="orb orb--c"></div>
@@ -18,17 +27,13 @@ import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
         <h1 class="h1 split">Young Professionals for your <span class="grad rot" data-rotate='["digital world","next big app","brand story","virtual reality"]'>digital world</span></h1>
         <p class="lead" data-reveal>SaltoCorp is a team of software developers, animation designers, game developers, XR content creators, and UI/UX developers creating digital experiences for global visionaries.</p>
         <div class="hero__cta" data-reveal>
-          <a href="/get-in-touch/" class="btn btn--lg magnetic"><span>Let’s Talk</span><i class="btn__ic"><Icon name="arrow" /></i></a>
-          <a href="/our-services/" class="btn btn--ghost btn--lg magnetic"><span>Our services</span></a>
-        </div>
-        <div class="social social--hero" data-reveal>
-          <span>Follow Us</span>
-          {site.social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+          <a href="/get-a-quote/" class="btn btn--lg magnetic" data-track="quote_click"><span>Get a Free Quote</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+          <BookCall label="Book a free call" />
         </div>
       </div>
       <div class="hero__visual" data-parallax>
         <div class="phone-glow"></div>
-        <img src="/img/mobile.png" alt="Mobile app design by Saltocorp" width="1600" height="540" fetchpriority="high" />
+        <img src="/img/mobile.png" alt="Mobile app design by Saltocorp" width="1200" height="376" fetchpriority="high" />
         <div class="float f1"><b data-count="75">0</b>+ customers</div>
         <div class="float f2"><b data-count="98">0</b>% satisfaction</div>
       </div>
@@ -37,6 +42,7 @@ import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
   </section>
 
   <Marquee words={marqueeWords} />
+  <TrustStrip />
 
   <section class="sec" id="about">
     <div class="wrap about">
@@ -59,7 +65,7 @@ import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
       <SectionHead eyebrow="Services" title="What we build, end to end" />
       <div class="cards cards--3 svc">
         {services.map((s, i) => (
-          <a href={s.href} class="card tilt spot svc__card" data-reveal style={`--d:${i * 60}ms`}>
+          <a href={s.href} class:list={["card tilt spot svc__card", { "svc__card--wide": services.length % 3 === 1 && i === services.length - 1 }]} data-reveal style={`--d:${i * 60}ms`}>
             <span class="svc__ic"><Icon name={s.icon} /></span>
             <h3>{s.title}</h3>
             <p class="svc__lead">{s.lead}</p>
@@ -108,6 +114,16 @@ import { site, pillars, services, whyChoose, marqueeWords } from '../data/site';
       </ul>
     </div>
   </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="Packages" title="Start with the option that fits" text="Every project is scoped to your goals. Choose a starting point and we’ll tailor the quote." />
+      <Packages />
+    </div>
+  </section>
+
+  <Testimonials />
+  <Faq items={faqs.general} />
 
   <section class="sec sec--alt" id="contact">
     <div class="wrap contact">

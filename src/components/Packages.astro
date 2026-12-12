@@ -1,0 +1,16 @@
+---
+import { packages } from '../data/site';
+import Icon from './Icon.astro';
+---
+<div class="cards cards--4 pkgs">
+  {packages.map((p, i) => (
+    <article class:list={['card','tilt','spot','pkg',{ 'pkg--pop': p.popular }]} data-reveal style={`--d:${i * 60}ms`}>
+      {p.popular && <span class="pkg__tag">Most requested</span>}
+      <h3>{p.name}</h3>
+      <p class="pkg__for">{p.for}</p>
+      <ul class="ticks">{p.items.map((it) => <li><Icon name="check" />{it}</li>)}</ul>
+      <div class="pkg__price">{p.price ?? 'Custom quote'}</div>
+      <a href={`/get-a-quote/?type=${encodeURIComponent(p.name)}`} class="btn btn--sm magnetic" data-track="quote_click"><span>Get a quote</span></a>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Packages from '../../components/Packages.astro';
+import Faq from '../../components/Faq.astro';
+import BookCall from '../../components/BookCall.astro';
+import Icon from '../../components/Icon.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { site, lead, projectTypes, budgets, timelines, faqs } from '../../data/site';
+const wa = `https://wa.me/${lead.whatsapp}?text=${encodeURIComponent('Hi Saltocorp, I would like a quote for my project.')}`;
+const chips = (name: string, items: string[]) => items.map((v) => ({ name, v }));
+---
+<Base title="Get a Free Quote" description="Tell us about your website, app, VR or design project and get a scoped estimate from Saltocorp within 24 hours." path="/get-a-quote/">
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>Free quote · reply within 24 hours</span>
+      <h1 class="h1 split">Tell us about your <span class="grad">project</span></h1>
+      <p class="lead" data-reveal>Answer three quick steps and our team will come back with a clear, scoped estimate. No obligation.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap quote">
+      <div class="panel" data-reveal>
+        <form class="form wizard" data-form data-wizard data-endpoint={lead.formEndpoint} data-kind="Quote request" novalidate>
+          <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="wizard__bar"><i></i></div>
+          <p class="wizard__step muted"><span data-step-label>Step 1 of 3</span></p>
+
+          <fieldset class="wizard__pane on" data-pane="0">
+            <legend><h3>What do you need?</h3></legend>
+            <div class="chips">
+              {projectTypes.map((v) => <label class="chip"><input type="radio" name="projectType" value={v} required /><span>{v}</span></label>)}
+            </div>
+            <div class="chips__label">Package of interest <small class="muted">(optional)</small></div>
+            <input type="hidden" name="package" />
+          </fieldset>
+
+          <fieldset class="wizard__pane" data-pane="1">
+            <legend><h3>Budget & timeline</h3></legend>
+            <div class="chips__label">Estimated budget</div>
+            <div class="chips">{budgets.map((v) => <label class="chip"><input type="radio" name="budget" value={v} required /><span>{v}</span></label>)}</div>
+            <div class="chips__label">When do you want to start?</div>
+            <div class="chips">{timelines.map((v) => <label class="chip"><input type="radio" name="timeline" value={v} required /><span>{v}</span></label>)}</div>
+          </fieldset>
+
+          <fieldset class="wizard__pane" data-pane="2">
+            <legend><h3>How can we reach you?</h3></legend>
+            <div class="grid2">
+              <label class="field"><input name="name" required placeholder=" " autocomplete="name" /><span>Name *</span></label>
+              <label class="field"><input name="company" placeholder=" " autocomplete="organization" /><span>Company</span></label>
+              <label class="field"><input name="email" type="email" required placeholder=" " autocomplete="email" /><span>Email *</span></label>
+              <label class="field"><input name="phone" type="tel" placeholder=" " autocomplete="tel" /><span>Phone / WhatsApp</span></label>
+            </div>
+            <label class="field"><textarea name="message" rows="4" placeholder=" "></textarea><span>Tell us about your project</span></label>
+          </fieldset>
+
+          <div class="wizard__nav">
+            <button type="button" class="btn btn--ghost" data-prev hidden><span>Back</span></button>
+            <button type="button" class="btn magnetic" data-next><span>Next</span><i class="btn__ic"><Icon name="arrow" /></i></button>
+            <button type="submit" class="btn magnetic" data-submit hidden data-track="quote_submit"><span>Send my request</span><i class="btn__ic"><Icon name="arrow" /></i></button>
+          </div>
+          <p class="form__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="quote__side">
+        <h2 class="split">Prefer to talk?</h2>
+        <ul class="reach reach--big">
+          <li><Icon name="phone" /><a href={`tel:${site.phoneHref}`} data-track="call_click">{site.phone}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Icon name="pin" /><span>{site.address}</span></li>
+        </ul>
+        <div class="hero__cta">
+          <a href={wa} target="_blank" rel="noopener noreferrer" class="btn magnetic" data-track="whatsapp_click"><span>Chat on WhatsApp</span></a>
+          <BookCall ghost />
+        </div>
+        <ul class="ticks">
+          <li><Icon name="check" />Free consultation, no obligation</li>
+          <li><Icon name="check" />Response within 24 hours</li>
+          <li><Icon name="check" />CMMI Level 3 delivery processes</li>
+          <li><Icon name="check" />Long-term support after launch</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec sec--alt">
+    <div class="wrap">
+      <SectionHead eyebrow="Packages" title="Choose a starting point" text="Every project is scoped to your needs — pick the closest fit and we’ll tailor the quote." />
+      <Packages />
+    </div>
+  </section>
+  <Faq items={faqs.general} />
+</Base>

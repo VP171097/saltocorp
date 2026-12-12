@@ -1,0 +1,17 @@
+---
+import { trust, clients } from '../data/site';
+---
+<section class="trust" aria-label="Why clients trust Saltocorp">
+  <div class="wrap trust__in">
+    <div class="trust__badge" data-reveal>
+      <span class="trust__seal">CMMI<b>3</b></span>
+      <span>Appraised at <b>CMMI Level 3</b> — mature, repeatable delivery processes</span>
+    </div>
+    <ul class="trust__stats">
+      {trust.slice(1).map((t) => <li data-reveal><b>{t.big}</b><span>{t.small}</span></li>)}
+    </ul>
+    <div class="trust__logos" data-reveal aria-label="Clients">
+      {clients.map((c) => <img src={c.img} alt={c.name} width="48" height="48" loading="lazy" />)}
+    </div>
+  </div>
+</section>
