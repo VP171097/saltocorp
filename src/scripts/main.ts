@@ -57,6 +57,10 @@ $('[data-dd]').forEach((dd) => {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') dd.classList.remove('open'); });
 });
 
+/* ---------- hero device screens ---------- */
+const dev = Array.from(document.querySelectorAll<HTMLImageElement>('.laptop__screen img'));
+if (dev.length > 1 && !reduce) { let k = 0; setInterval(() => { dev[k].classList.remove('on'); k = (k + 1) % dev.length; dev[k].classList.add('on'); }, 3200); }
+
 /* ---------- hero network canvases ---------- */
 if (fine) $<HTMLCanvasElement>('[data-net]').forEach(initNetwork); // decorative; skipped on touch devices for speed
 
