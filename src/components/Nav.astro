@@ -30,7 +30,7 @@ const socials = [...site.social.map((s) => ({ name: s.name, href: s.href })), ..
           ))}
         </div>
       </div>
-      {nav.main.filter((l) => ['/career-saltocorp/'].includes(l.href)).map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
+      {nav.main.filter((l) => ['/blog-post-saltocorp/'].includes(l.href)).map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
     </nav>
     <a href="/get-a-quote/" class="btn btn--sm magnetic nav__cta" data-track="quote_click"><span>Get a Free Quote</span></a>
     <div class="nav__tools">
@@ -44,12 +44,10 @@ const socials = [...site.social.map((s) => ({ name: s.name, href: s.href })), ..
     <aside class="menu__side">
       <nav class="menu__list" aria-label="Menu">
         <a href="/">Home</a>
-        <a href="/our-services/" class="on">Our services</a>
-        {nav.main.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="/our-services/" class:list={{ on: !inAbout }} data-mpanel="services">Our services</a>
+        {nav.main.map((l) => <a href={l.href} class:list={{ on: inAbout && l.href === '/about-us/' }} data-mpanel={l.href === '/about-us/' ? 'about' : undefined}>{l.label}</a>)}
       </nav>
       <nav class="menu__sec" aria-label="More">
-        <a href="/about-us/how-we-think/">How we think</a>
-        <a href="/get-a-quote/" data-track="quote_click">Get a free quote</a>
         <a href="/terms-and-condition/">Terms and condition</a>
         <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -63,12 +61,23 @@ const socials = [...site.social.map((s) => ({ name: s.name, href: s.href })), ..
       </div>
     </aside>
     <section class="menu__main">
+      <div class="mpanel" class:list={{ on: !inAbout }} data-panel="services">
       <h2>Our services</h2>
       <div class="menu__cards">
         {nav.services.map((s) => (
           <a href={s.href} class="mcard"><span class="mcard__ic"><Icon name={svcIcon[s.href] ?? 'arrow'} /></span><b>{s.label}</b><small>{s.blurb}</small><span class="mcard__go">Know More <Icon name="arrow" /></span></a>
         ))}
         <a href="/get-a-quote/" class="mcard mcard--cta" data-track="quote_click"><span class="mcard__ic"><Icon name="arrow" /></span><b>Start your project</b><small>Tell us what you need and get a scoped estimate within 24 hours.</small><span class="mcard__go">Get a free quote <Icon name="arrow" /></span></a>
+      </div>
+      </div>
+      <div class="mpanel" class:list={{ on: inAbout }} data-panel="about">
+      <h2>About us</h2>
+      <div class="menu__cards">
+        {nav.about.map((a) => (
+          <a href={a.href} class="mcard"><span class="mcard__ic"><Icon name={a.href === '/about-us/' ? 'pin' : a.href.includes('career') ? 'plus' : 'pen'} /></span><b>{a.label}</b><small>{a.blurb}</small><span class="mcard__go">Know More <Icon name="arrow" /></span></a>
+        ))}
+        <a href="/get-a-quote/" class="mcard mcard--cta" data-track="quote_click"><span class="mcard__ic"><Icon name="arrow" /></span><b>Start your project</b><small>Tell us what you need and get a scoped estimate within 24 hours.</small><span class="mcard__go">Get a free quote <Icon name="arrow" /></span></a>
+      </div>
       </div>
     </section>
   </div>

@@ -29,11 +29,11 @@ export const nav = {
   about: [
     { label: 'About us', href: '/about-us/', blurb: 'Who we are and what we do' },
     { label: 'How we think', href: '/about-us/how-we-think/', blurb: 'Mission, vision & the way we work' },
+    { label: 'Career', href: '/career-saltocorp/', blurb: 'Join the team and build with us' },
   ],
   main: [
     { label: 'Portfolio', href: '/portfolio/' },
     { label: 'About us', href: '/about-us/' },
-    { label: 'Career', href: '/career-saltocorp/' },
     { label: 'Blog', href: '/blog-post-saltocorp/' },
     { label: 'Get in Touch', href: '/get-in-touch/' },
   ],
@@ -164,6 +164,12 @@ export const websiteSteps = [
 ];
 
 export const careerRoles = ['Web Application developer', 'UI UX Researcher', 'Digital Marketing', 'Business Developer'];
+// Open positions. HR can manage these in a Google Sheet instead (see jobsCsvUrl in lead) - the sheet wins when set.
+export type Job = { title: string; type: string; location: string; experience: string; summary: string; details: string };
+export const jobs: Job[] = [
+  { title: 'Web Application Developer', type: 'Full Time (Office)', location: 'Noida', experience: '1-3 years', summary: 'Build fast, secure websites and web apps for our clients.', details: 'Build and maintain websites and web applications.\n- Strong HTML, CSS and JavaScript\n- Comfortable working with a team and meeting deadlines\n- Good communication' },
+  { title: 'UI/UX Researcher', type: 'Work from home', location: 'Remote', experience: '1-3 years', summary: 'Research users and shape clear, easy-to-use product designs.', details: 'Research user needs and turn them into clear designs.\n- Wireframing and prototyping\n- Talking to users and summarising findings\n- A portfolio of past work' },
+];
 export const jobTypes = ['Full Time (Office)', 'Internship', 'Work from home', 'Part time'];
 
 export const posts = [
@@ -557,6 +563,7 @@ const env = import.meta.env;
 export const lead = {
   formEndpoint: (env.PUBLIC_FORM_ENDPOINT as string) || (env.PUBLIC_FORM_ACCESS_KEY ? 'https://api.web3forms.com/submit' : ''),      // e.g. https://api.web3forms.com/submit or a Formspree URL
   formAccessKey: (env.PUBLIC_FORM_ACCESS_KEY as string) || '',   // Web3Forms access key (public by design)
+  jobsCsvUrl: (env.PUBLIC_JOBS_CSV_URL as string) || '',          // Published Google Sheet (CSV) with open positions
   bookingUrl: (env.PUBLIC_BOOKING_URL as string) || '',          // Calendly / Google Calendar booking page
   whatsapp: (env.PUBLIC_WHATSAPP as string) || '919354155311',   // international format, no + or spaces
   gaId: (env.PUBLIC_GA_ID as string) || '',                      // e.g. G-XXXXXXXXXX
