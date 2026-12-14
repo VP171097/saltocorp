@@ -12,13 +12,14 @@ const { title, description = site.description, path = Astro.url.pathname, noinde
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const root = (Astro.site?.href ?? site.url).replace(/\/$/, '') + import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = root + path;
-const ogImage = root + '/img/logo.png';
+const ogImage = root + '/img/og-image.jpg';
+const logoImage = root + '/img/logo.png';
 const ld = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'ProfessionalService'],
   name: 'SaltoCorp',
   url: root + '/',
-  logo: ogImage,
+  logo: logoImage,
   email: site.email,
   telephone: site.phone,
   address: { '@type': 'PostalAddress', streetAddress: 'Sector 125', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
@@ -45,7 +46,10 @@ const ld = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     {lead.gscVerification && <meta name="google-site-verification" content={lead.gscVerification} />}
     <slot name="head" />
