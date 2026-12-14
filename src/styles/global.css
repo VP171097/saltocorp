@@ -84,7 +84,7 @@ html[data-theme="dark"] .brand img{filter:invert(1) hue-rotate(180deg) brightnes
 .mobile a{font:600 1.7rem var(--f-head);padding:10px 4px;border-bottom:1px solid var(--line)}
 .mobile a.sub{font-size:1.1rem;color:var(--muted);padding-left:16px}
 .mobile .btn{margin-top:18px;font-size:1.1rem;border:0;justify-content:center}
-@media(max-width:1080px){.nav .nav__links,.nav .nav__cta{display:none}.burger{display:block}}
+@media(max-width:1180px){.nav .nav__links,.nav .nav__cta{display:none}.burger{display:block}}
 
 /* buttons */
 .btn{--p:0;position:relative;display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:99px;border:0;cursor:pointer;color:#02060f;font:600 1rem var(--f-body);
@@ -406,7 +406,7 @@ a.post:hover{border-color:rgba(43,170,225,.4)}
 .theme-btn .i-moon{display:block}.theme-btn .i-sun{display:none}
 html[data-theme="dark"] .theme-btn .i-moon{display:none}html[data-theme="dark"] .theme-btn .i-sun{display:block}
 .nav__cta{margin-left:0}
-@media(max-width:1080px){.nav__tools{margin-left:auto}}
+@media(max-width:1180px){.nav__tools{margin-left:auto}}
 .logo--d{display:none}
 html[data-theme="dark"] .logo--d{display:block}
 html[data-theme="dark"] .logo--l{display:none}
@@ -449,3 +449,11 @@ html:not([data-theme="dark"]) .client{background:transparent}html:not([data-them
 .wa-btn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#12823f;color:#fff;box-shadow:0 8px 22px -10px rgba(18,130,63,.8);transition:.3s var(--ease)}
 .wa-btn:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 12px 28px -8px rgba(18,130,63,.9)}
 @media(max-width:560px){.wa-btn{display:none}}
+
+.tool-btn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(var(--ink),.05);color:var(--strong);font-size:1.2rem;transition:.3s var(--ease)}
+.tool-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.call-btn{background:linear-gradient(120deg,#0a74ad,#5a49e0);border-color:transparent;color:#fff}
+.li-btn{background:#0a66c2;border-color:transparent;color:#fff}
+.nav__tools{gap:8px}
+@media(min-width:1181px) and (max-width:1240px){.nav__in{gap:16px}.nav__links>a,.dd__btn{padding:9px 10px}.tool-btn,.wa-btn,.theme-btn{width:40px;height:40px}}
+@media(max-width:560px){.call-btn,.li-btn{display:none}}
