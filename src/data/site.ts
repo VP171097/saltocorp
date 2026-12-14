@@ -28,7 +28,6 @@ export const nav = {
   ],
   about: [
     { label: 'About us', href: '/about-us/', blurb: 'Who we are and what we do' },
-    { label: 'Our people', href: '/about-us/our-people/', blurb: 'The core team behind SaltoCorp' },
     { label: 'How we think', href: '/about-us/how-we-think/', blurb: 'Mission, vision & the way we work' },
   ],
   main: [
