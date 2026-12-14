@@ -22,10 +22,22 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
       <span class="eyebrow" data-reveal>Open positions</span>
       <h2 class="split">Current vacancies</h2>
       <div class="jobs" data-jobs data-csv={lead.jobsCsvUrl} data-fallback={JSON.stringify(jobs)}></div>
-      <p class="muted jobs__none" hidden>No openings right now. Send your resume below and we'll keep it on file.</p>
+      <div class="jobs__none panel" hidden>
+        <h3>No openings at the moment</h3>
+        <p>We are not hiring for any position right now, but we are always glad to hear from talented developers, designers and marketers. Please email your CV to <a href={`mailto:${site.email}`}>{site.email}</a> and we will keep it on file for future openings.</p>
+        <form class="subscribe" data-form data-endpoint={lead.formEndpoint} data-kind="Job alerts subscription" novalidate>
+          <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p><b>Get notified about future openings</b></p>
+          <div class="subscribe__row">
+            <label class="field"><input name="email" type="email" required placeholder=" " autocomplete="email" /><span>Your email *</span></label>
+            <button class="btn" type="submit"><span>Notify me</span></button>
+          </div>
+          <p class="form__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
-  <section class="sec">
+  <section class="sec" data-apply hidden>
     <div class="wrap contact">
       <div>
         <span class="eyebrow" data-reveal>Get In Touch</span>
@@ -70,6 +82,7 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
     function el(tag: string, cls?: string, text?: string) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
     load().then((list) => {
       if (!list.length) { none.hidden = false; return; }
+      document.querySelector<HTMLElement>('[data-apply]')!.hidden = false;
       const roleSel = document.querySelector<HTMLSelectElement>('select[name=role]');
       const typeSel = document.querySelector<HTMLSelectElement>('select[name=jobType]');
       list.forEach((j) => {

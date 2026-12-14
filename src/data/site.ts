@@ -166,10 +166,7 @@ export const websiteSteps = [
 export const careerRoles = ['Web Application developer', 'UI UX Researcher', 'Digital Marketing', 'Business Developer'];
 // Open positions. HR can manage these in a Google Sheet instead (see jobsCsvUrl in lead) - the sheet wins when set.
 export type Job = { title: string; type: string; location: string; experience: string; summary: string; details: string };
-export const jobs: Job[] = [
-  { title: 'Web Application Developer', type: 'Full Time (Office)', location: 'Noida', experience: '1-3 years', summary: 'Build fast, secure websites and web apps for our clients.', details: 'Build and maintain websites and web applications.\n- Strong HTML, CSS and JavaScript\n- Comfortable working with a team and meeting deadlines\n- Good communication' },
-  { title: 'UI/UX Researcher', type: 'Work from home', location: 'Remote', experience: '1-3 years', summary: 'Research users and shape clear, easy-to-use product designs.', details: 'Research user needs and turn them into clear designs.\n- Wireframing and prototyping\n- Talking to users and summarising findings\n- A portfolio of past work' },
-];
+export const jobs: Job[] = []; // no openings right now (HR can post via the Google Sheet, see jobsCsvUrl)
 export const jobTypes = ['Full Time (Office)', 'Internship', 'Work from home', 'Part time'];
 
 export const posts = [
