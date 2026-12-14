@@ -19,7 +19,20 @@ import { jobs, lead } from '../../../data/site';
         <h3>Job overview</h3>
         <dl data-jd-facts></dl>
         <a class="btn" data-jd-apply href="/career-saltocorp/#apply"><span>Apply for this role</span></a>
-        <p class="muted jd__mail">Or email your CV to <a href="mailto:mail@saltocorp.com">mail@saltocorp.com</a></p>
+        <button class="btn btn--ghost" type="button" data-refer aria-haspopup="true"><span>Refer a friend</span></button>
+        <div class="share" data-share hidden>
+          <p>Share this job with a friend</p>
+          <div class="share__grid">
+            <a data-s="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a data-s="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a data-s="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a data-s="x" target="_blank" rel="noopener noreferrer">X</a>
+            <a data-s="sms">SMS</a>
+            <a data-s="email">Email</a>
+            <button type="button" data-s="copy">Copy link</button>
+          </div>
+          <p class="form__msg" data-share-msg role="status"></p>
+        </div>
       </aside>
     </div>
     <div class="wrap jd__missing" data-jd-missing hidden>
@@ -44,6 +57,25 @@ import { jobs, lead } from '../../../data/site';
       const facts = document.querySelector<HTMLElement>('[data-jd-facts]')!;
       ([['Job ref', j.ref], ['Posted', j.posted], ['Department', j.department], ['Location', j.location], ['Job type', j.type], ['Experience', j.experience]] as [string, string | undefined][])
         .filter(([, v]) => v).forEach(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v!)); facts.append(d); });
+      const url = location.href.split('#')[0];
+      const text = `Hi! SaltoCorp is hiring a ${j.title}${j.location ? ' (' + j.location + ')' : ''}. I thought of you - have a look and apply here:`;
+      const enc = encodeURIComponent, both = enc(`${text} ${url}`);
+      const links: Record<string, string> = {
+        whatsapp: `https://wa.me/?text=${both}`,
+        telegram: `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`,
+        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`,
+        x: `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}`,
+        sms: `sms:?&body=${both}`,
+        email: `mailto:?subject=${enc('Job opening at SaltoCorp: ' + j.title)}&body=${both}`,
+      };
+      const panel = document.querySelector<HTMLElement>('[data-share]')!;
+      panel.querySelectorAll<HTMLAnchorElement>('a[data-s]').forEach((a) => { a.href = links[a.dataset.s!]; });
+      const note = panel.querySelector<HTMLElement>('[data-share-msg]')!;
+      panel.querySelector('[data-s=copy]')!.addEventListener('click', async () => { try { await navigator.clipboard.writeText(`${text} ${url}`); note.textContent = 'Copied. Paste it in any app.'; } catch { note.textContent = url; } });
+      document.querySelector('[data-refer]')!.addEventListener('click', async () => {
+        if (navigator.share) { try { await navigator.share({ title: `${j.title} at SaltoCorp`, text, url }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
+        panel.hidden = !panel.hidden;
+      });
       (document.querySelector('[data-jd-apply]') as HTMLAnchorElement).href = `${base}/career-saltocorp/?role=${j.slug}#apply`;
     });
   </script>

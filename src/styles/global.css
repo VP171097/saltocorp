@@ -702,3 +702,9 @@ html.menu-open .nav.hide{transform:none}
 .jd__side dl{margin:0;display:grid;gap:12px}.jd__side dt{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t2,var(--t1));opacity:.7}.jd__side dd{margin:2px 0 0;color:var(--strong)}
 .jd__mail{margin:0;font-size:.9rem}.jd__mail a{color:var(--accent)}
 @media(max-width:900px){.jd{grid-template-columns:1fr}.jd__side{position:static}}
+
+.share{padding:14px;border:1px solid var(--line);border-radius:14px}.share[hidden]{display:none}
+.share p{margin:0 0 10px;font-size:.9rem;color:var(--t1)}
+.share__grid{display:flex;flex-wrap:wrap;gap:8px}
+.share__grid a,.share__grid button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(var(--ink),.05);color:var(--strong);font:inherit;font-size:.88rem;cursor:pointer}
+.share__grid a:hover,.share__grid button:hover{border-color:var(--accent)}
