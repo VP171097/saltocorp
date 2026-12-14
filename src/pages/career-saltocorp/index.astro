@@ -37,7 +37,7 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
       </div>
     </div>
   </section>
-  <section class="sec" data-apply hidden>
+  <section class="sec" data-apply>
     <div class="wrap contact">
       <div>
         <span class="eyebrow" data-reveal>Get In Touch</span>
@@ -82,9 +82,14 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
     function el(tag: string, cls?: string, text?: string) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
     load().then((list) => {
       if (!list.length) { none.hidden = false; return; }
-      document.querySelector<HTMLElement>('[data-apply]')!.hidden = false;
       const roleSel = document.querySelector<HTMLSelectElement>('select[name=role]');
       const typeSel = document.querySelector<HTMLSelectElement>('select[name=jobType]');
+      const track = document.querySelector<HTMLElement>('[data-track-wrap]');
+      const trackSel = track?.querySelector('select') as HTMLSelectElement | null;
+      const sync = () => { const on = /data engineer/i.test(roleSel?.value || ''); if (track) track.hidden = !on; if (trackSel) { trackSel.required = on; if (!on) trackSel.value = ''; } };
+      roleSel?.addEventListener('change', sync);
+      setTimeout(sync, 0);
+      if (roleSel) roleSel.length = 0;
       list.forEach((j) => {
         if (roleSel && ![...roleSel.options].some((o) => o.text === j.title)) roleSel.add(new Option(j.title, j.title));
         const card = el('article', 'job');
@@ -99,7 +104,7 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
         });
         det.append(body); card.append(det);
         const a = el('a', 'btn btn--sm', 'Apply for this role'); (a as HTMLAnchorElement).href = '#apply';
-        a.addEventListener('click', () => { if (roleSel) roleSel.value = j.title; if (typeSel) { const o = [...typeSel.options].find((x) => x.text === j.type); if (o) typeSel.value = o.text; } });
+        a.addEventListener('click', () => { if (roleSel) { roleSel.value = j.title; sync(); } if (typeSel) { const o = [...typeSel.options].find((x) => x.text === j.type); if (o) typeSel.value = o.text; } });
         card.append(a); box.append(card);
       });
     });
