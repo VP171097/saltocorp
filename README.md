@@ -38,3 +38,9 @@ Add the domain in Settings → Pages → Custom domain and point DNS to GitHub P
 3. Re-run the deploy (**Actions → Deploy to GitHub Pages → Run workflow**, or push any commit).
 
 All forms (contact, career, quote wizard) then post JSON to Web3Forms and show an on-page success message. A hidden honeypot field filters most spam. Until a key is set, forms fall back to opening a prefilled email.
+
+## Branches and checks
+- Work on a feature branch and open a pull request into `qa`. `qa` is deployed to the preview site under `/qa/` (noindex).
+- When qa looks right, open a pull request from `qa` into `main`. `main` is the live site.
+- Checks: pull requests into `qa` run "Basic checks" (lint and build). Pull requests into `main` also run "Link check" and a rule that the source branch must be `qa`.
+- Locally: `npm test` runs lint, type check, build and link check.

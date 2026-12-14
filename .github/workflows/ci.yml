@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [qa, main]
+  push:
+    branches: [qa]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs on every pull request into qa or main, and on every push to qa.
+  basic:
+    name: Basic checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+
+  # Extra check, only for pull requests into main.
+  links:
+    name: Link check
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check internal links and assets
+        run: npm run check:links
+
+  # main only accepts changes that already went through qa.
+  source-branch:
+    name: Source branch must be qa
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require qa as the source
+        run: |
+          if [ "${{ github.head_ref }}" != "qa" ]; then
+            echo "Pull requests into main must come from the qa branch (this one is from '${{ github.head_ref }}')."
+            exit 1
+          fi
