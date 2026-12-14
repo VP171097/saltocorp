@@ -304,6 +304,9 @@ html[data-theme="dark"] .foot__logo{filter:invert(1) hue-rotate(180deg)}
 
 /* reveal base (JS adds .js to html) */
 .js [data-reveal]{opacity:0;transform:translateY(34px)}
+/* above-the-fold reveals run in pure CSS so the hero text never waits for JS */
+@keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.js .hero [data-reveal]{opacity:1;transform:none;animation:heroIn 1s cubic-bezier(.22,1,.36,1) calc(.35s + var(--d,0s)) both}
 .js .tilt{will-change:transform}
 
 @media (prefers-reduced-motion:reduce){

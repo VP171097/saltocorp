@@ -90,10 +90,10 @@ $('.split').forEach((el) => {
 /* ---------- reveal ---------- */
 if (!reduce) {
   $('[data-reveal]').forEach((el) => {
+    if (el.closest('.hero')) return; // hero reveals are CSS-driven (see global.css)
     const d = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
-    const inHero = !!el.closest('.hero');
-    gsap.to(el, { opacity: 1, y: 0, duration: 1, delay: (inHero ? 0.35 : 0) + d / 1000, ease: 'power3.out',
-      scrollTrigger: inHero ? undefined : { trigger: el, start: 'top 90%', once: true } });
+    gsap.to(el, { opacity: 1, y: 0, duration: 1, delay: d / 1000, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
 }
 
