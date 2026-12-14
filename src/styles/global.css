@@ -84,7 +84,7 @@ html[data-theme="dark"] .brand img{filter:invert(1) hue-rotate(180deg) brightnes
 .mobile a{font:600 1.7rem var(--f-head);padding:10px 4px;border-bottom:1px solid var(--line)}
 .mobile a.sub{font-size:1.1rem;color:var(--muted);padding-left:16px}
 .mobile .btn{margin-top:18px;font-size:1.1rem;border:0;justify-content:center}
-@media(max-width:1180px){.nav .nav__links,.nav .nav__cta{display:none}.burger{display:block}}
+@media(max-width:1080px){.nav .nav__links,.nav .nav__cta{display:none}.burger{display:block}}
 
 /* buttons */
 .btn{--p:0;position:relative;display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:99px;border:0;cursor:pointer;color:#02060f;font:600 1rem var(--f-body);
@@ -406,7 +406,7 @@ a.post:hover{border-color:rgba(43,170,225,.4)}
 .theme-btn .i-moon{display:block}.theme-btn .i-sun{display:none}
 html[data-theme="dark"] .theme-btn .i-moon{display:none}html[data-theme="dark"] .theme-btn .i-sun{display:block}
 .nav__cta{margin-left:0}
-@media(max-width:1180px){.nav__tools{margin-left:auto}}
+@media(max-width:1080px){.nav__tools{margin-left:auto}}
 .logo--d{display:none}
 html[data-theme="dark"] .logo--d{display:block}
 html[data-theme="dark"] .logo--l{display:none}
@@ -423,7 +423,6 @@ html:not([data-theme="dark"]) .client{background:transparent}html:not([data-them
   .fab__btn{width:48px;height:48px;padding:0;justify-content:center;font-size:1.35rem}
   .fab__btn span{display:none}
 }
-@media(min-width:901px) and (max-width:1379px){.fab{display:none}}
 /* career role select: full row, never clipped */
 .field--full{grid-column:1/-1}
 .field select{text-overflow:ellipsis;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
@@ -455,5 +454,5 @@ html:not([data-theme="dark"]) .client{background:transparent}html:not([data-them
 .call-btn{background:linear-gradient(120deg,#0a74ad,#5a49e0);border-color:transparent;color:#fff}
 .li-btn{background:#0a66c2;border-color:transparent;color:#fff}
 .nav__tools{gap:8px}
-@media(min-width:1181px) and (max-width:1240px){.nav__in{gap:16px}.nav__links>a,.dd__btn{padding:9px 10px}.tool-btn,.wa-btn,.theme-btn{width:40px;height:40px}}
+@media(min-width:1081px) and (max-width:1240px){.nav__in{gap:16px}.nav__links>a,.dd__btn{padding:9px 10px}.tool-btn,.wa-btn,.theme-btn{width:40px;height:40px}}
 @media(max-width:560px){.call-btn,.li-btn{display:none}}
