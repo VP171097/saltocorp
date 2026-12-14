@@ -584,3 +584,4 @@ html.menu-open .nav.hide{transform:none}
   .menu__sec a{padding:3px 12px}.menu__social{padding-top:4px}.menu__social a{height:30px}
   .menu__main{margin:4px 12px 8px;padding:10px}.menu__main h2{margin-bottom:6px}.mcard{padding:8px 10px}
 }
+.hero--inner:has(canvas[data-net="data"]){padding-bottom:140px}
