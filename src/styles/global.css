@@ -517,4 +517,4 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .mcard__ic{font-size:1.6rem;opacity:.95}.mcard b{font:500 1.35rem var(--f-head)}.mcard small{font-size:.92rem;opacity:.85;line-height:1.5}
 .mcard__go{margin-top:auto;font-weight:600;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.7);align-self:flex-start}
 @media(max-width:900px){.menu{grid-template-columns:1fr}.menu__side{padding:96px 20px 8px}.menu__main{margin:8px 14px 24px;border-radius:22px}.menu__social{margin-top:0}}
-@media(max-width:900px){html.menu-open .nav__in{background:var(--bg);border-radius:0 0 22px 22px;box-shadow:0 10px 24px -18px rgba(15,23,42,.4)}}
+@media(max-width:900px){html.menu-open .nav__in{z-index:3;background:var(--bg);border-radius:0 0 22px 22px;box-shadow:0 10px 24px -18px rgba(15,23,42,.4)}}
