@@ -280,7 +280,7 @@ if (fab) fab.classList.add('show'); // always visible, floating at the right cor
 addEventListener('load', () => ScrollTrigger.refresh());
 
 
-/* ---------- theme toggle (light default) ---------- */
+/* ---------- theme toggle (dark default) ---------- */
 {
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -290,7 +290,7 @@ addEventListener('load', () => ScrollTrigger.refresh());
     meta?.setAttribute('content', t === 'dark' ? '#05070d' : '#f6f8fc');
     btn?.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   };
-  apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  apply(root.dataset.theme === 'light' ? 'light' : 'dark');
   btn?.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     apply(next);
