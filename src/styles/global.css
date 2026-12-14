@@ -666,3 +666,6 @@ html.menu-open .nav.hide{transform:none}
 .pmodal__exp{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:.8rem;background:rgba(43,170,225,.14);color:var(--ai)}
 .pmodal__bio{color:var(--t2);line-height:1.7;margin:0 0 16px}.pmodal h4{margin:0 0 8px;font-size:.95rem}
 .pmodal__skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}.pmodal__skills li{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:.86rem}
+
+.mpanel{display:none}.mpanel.on{display:block}
+@media(min-width:901px){.mpanel.on{display:flex;flex-direction:column;flex:1;min-height:0}}

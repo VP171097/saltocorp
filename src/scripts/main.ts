@@ -50,6 +50,16 @@ burger?.addEventListener('click', () => {
   document.documentElement.classList.toggle('menu-open', open);
   open ? lenis?.stop() : lenis?.start();
 });
+$('[data-mpanel]').forEach((a) => {
+  const show = () => {
+    const k = a.getAttribute('data-mpanel');
+    $('[data-mpanel]').forEach((x) => x.classList.toggle('on', x === a));
+    $('[data-panel]').forEach((x) => x.classList.toggle('on', x.getAttribute('data-panel') === k));
+  };
+  a.addEventListener('mouseenter', show);
+  a.addEventListener('focus', show);
+  a.addEventListener('click', (e) => { e.preventDefault(); show(); });
+});
 $('[data-dd]').forEach((dd) => {
   const btn = dd.querySelector('button')!;
   btn.addEventListener('click', () => { const o = dd.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
