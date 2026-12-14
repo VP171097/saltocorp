@@ -3,6 +3,7 @@ import { nav, site, lead } from '../data/site';
 import Icon from './Icon.astro';
 const { path = '/' } = Astro.props;
 const active = (h: string) => (path === h ? 'page' : undefined);
+const inAbout = nav.about.some((a) => a.href === path);
 const inServices = nav.services.some((s) => s.href === path) || path === '/our-services/';
 const svcIcon: Record<string,string> = { '/web-design/':'code','/virtual-reality/':'vr','/ui-ux-design/':'layout','/2d-3d-design/':'cube','/data-engineering/':'db' };
 const socials = [...site.social.map((s) => ({ name: s.name, href: s.href })), ...(lead.linkedin ? [{ name: 'LinkedIn', href: lead.linkedin }] : [])];
@@ -21,7 +22,15 @@ const socials = [...site.social.map((s) => ({ name: s.name, href: s.href })), ..
           ))}
         </div>
       </div>
-      {nav.main.filter((l) => ['/about-us/','/career-saltocorp/'].includes(l.href)).map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
+      <div class="dd" data-dd>
+        <button class:list={['dd__btn', { on: inAbout }]} aria-expanded="false" aria-haspopup="true">About us <span class="chev"></span></button>
+        <div class="dd__panel dd__panel--sm" role="menu">
+          {nav.about.map((a) => (
+            <a href={a.href} role="menuitem" aria-current={active(a.href)}><b>{a.label}</b><small>{a.blurb}</small></a>
+          ))}
+        </div>
+      </div>
+      {nav.main.filter((l) => ['/career-saltocorp/'].includes(l.href)).map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
     </nav>
     <a href="/get-a-quote/" class="btn btn--sm magnetic nav__cta" data-track="quote_click"><span>Get a Free Quote</span></a>
     <div class="nav__tools">
@@ -39,6 +48,8 @@ const socials = [...site.social.map((s) => ({ name: s.name, href: s.href })), ..
         {nav.main.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
       <nav class="menu__sec" aria-label="More">
+        <a href="/about-us/our-people/">Our people</a>
+        <a href="/about-us/how-we-think/">How we think</a>
         <a href="/get-a-quote/" data-track="quote_click">Get a free quote</a>
         <a href="/terms-and-condition/">Terms and condition</a>
         <a href={`tel:${site.phoneHref}`}>{site.phone}</a>

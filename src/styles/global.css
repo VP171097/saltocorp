@@ -641,3 +641,13 @@ html.menu-open .nav.hide{transform:none}
 .phone2{animation:none}
 @media(max-width:700px){.phone2{box-shadow:0 0 0 1px #8a90a0,0 0 0 3px #1a1d26;padding:3.6%}.phone2::before,.phone2::after{display:none}}
 .phone2 img{object-fit:fill}
+
+.dd__panel--sm{width:290px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.person{padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);text-align:center;transition:transform .4s var(--ease),box-shadow .4s}
+.person:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(43,170,225,.5)}
+.person__ph{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font:600 2.2rem var(--f-head);color:#fff;background:linear-gradient(135deg,#2baae1,#7c6bff)}
+.person__ph img{width:100%;height:100%;object-fit:cover}
+.person h3{margin:0 0 2px;font-size:1.15rem}.person .role{color:var(--ai);font-weight:600;font-size:.92rem;margin-bottom:8px}.person p{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.person a.in{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--t1)}
+.sample-tag{display:inline-block;margin-bottom:14px;padding:4px 10px;border-radius:99px;font-size:.75rem;letter-spacing:.08em;background:rgba(255,180,60,.15);color:#ffb43c}
