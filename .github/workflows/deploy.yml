@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
+# One Pages site: main is the live site (root), qa is the preview under /qa/.
 on:
   push:
-    branches: [main]
+    branches: [main, qa]
   workflow_dispatch:
 
 permissions:
@@ -19,14 +20,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: main-src
+      - uses: actions/checkout@v5
+        with:
+          ref: qa
+          path: qa-src
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            main-src/package-lock.json
+            qa-src/package-lock.json
       - uses: actions/configure-pages@v6
         id: pages
-      - run: npm ci
-      - name: Build
+      - name: Build main (live site)
+        working-directory: main-src
         env:
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
           BASE_PATH: ${{ vars.BASE_PATH || steps.pages.outputs.base_path }}
@@ -37,10 +48,30 @@ jobs:
           PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
           PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PUBLIC_PLAUSIBLE_DOMAIN }}
           PUBLIC_GSC_VERIFICATION: ${{ vars.PUBLIC_GSC_VERIFICATION }}
-        run: npm run build
+        run: npm ci && npm run build
+      - name: Build qa (preview site)
+        working-directory: qa-src
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
+          BASE_PATH: ${{ vars.BASE_PATH || steps.pages.outputs.base_path }}/qa
+          PUBLIC_NOINDEX: '1'
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          PUBLIC_FORM_ACCESS_KEY: ${{ vars.PUBLIC_FORM_ACCESS_KEY }}
+          PUBLIC_BOOKING_URL: ${{ vars.PUBLIC_BOOKING_URL }}
+          PUBLIC_WHATSAPP: ${{ vars.PUBLIC_WHATSAPP }}
+          PUBLIC_GA_ID: ''
+          PUBLIC_PLAUSIBLE_DOMAIN: ''
+          PUBLIC_GSC_VERIFICATION: ''
+        run: npm ci && npm run build
+      - name: Assemble site (main at the root, qa under /qa/)
+        run: |
+          mkdir site
+          cp -r main-src/dist/. site/
+          mkdir site/qa
+          cp -r qa-src/dist/. site/qa/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build
