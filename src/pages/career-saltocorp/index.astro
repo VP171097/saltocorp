@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import Marquee from '../../components/Marquee.astro';
 import Icon from '../../components/Icon.astro';
-import { site, marqueeWords, careerRoles } from '../../data/site';
+import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
 ---
 <Base title="Career" description="Join SaltoCorp — industry-experienced developers, designers and marketers. Apply for full-time, internship, work-from-home or part-time roles." path="/career-saltocorp/">
   <section class="hero hero--inner">
@@ -17,6 +17,14 @@ import { site, marqueeWords, careerRoles } from '../../data/site';
     </div>
   </section>
   <Marquee words={marqueeWords} />
+  <section class="sec" id="openings">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Open positions</span>
+      <h2 class="split">Current vacancies</h2>
+      <div class="jobs" data-jobs data-csv={lead.jobsCsvUrl} data-fallback={JSON.stringify(jobs)}></div>
+      <p class="muted jobs__none" hidden>No openings right now. Send your resume below and we'll keep it on file.</p>
+    </div>
+  </section>
   <section class="sec">
     <div class="wrap contact">
       <div>
@@ -28,7 +36,59 @@ import { site, marqueeWords, careerRoles } from '../../data/site';
           <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
       </div>
-      <div class="panel" data-reveal><ContactForm career title="Send me a message" /></div>
+      <div class="panel" id="apply" data-reveal><ContactForm career title="Send me a message" /></div>
     </div>
   </section>
+  <script>
+    type J = { title: string; type: string; location: string; experience: string; summary: string; details: string };
+    const box = document.querySelector<HTMLElement>('[data-jobs]')!;
+    const none = document.querySelector<HTMLElement>('.jobs__none')!;
+    function csv(t: string) {
+      const rows: string[][] = []; let r: string[] = [], c = '', q = false;
+      for (let i = 0; i < t.length; i++) {
+        const ch = t[i];
+        if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+        else if (ch === '"') q = true;
+        else if (ch === ',') { r.push(c); c = ''; }
+        else if (ch === '\n') { r.push(c); rows.push(r); r = []; c = ''; }
+        else if (ch !== '\r') c += ch;
+      }
+      if (c || r.length) { r.push(c); rows.push(r); }
+      const head = rows.shift()!.map((h) => h.trim().toLowerCase());
+      return rows.map((x) => Object.fromEntries(head.map((h, i) => [h, (x[i] || '').trim()])));
+    }
+    async function load(): Promise<J[]> {
+      const url = box.dataset.csv;
+      if (url) {
+        try {
+          const res = await fetch(url); const rows = csv(await res.text());
+          return rows.filter((x) => x.title && (x.status || 'open').toLowerCase() !== 'closed').map((x) => ({ title: x.title, type: x.type || '', location: x.location || '', experience: x.experience || '', summary: x.summary || '', details: x.details || '' }));
+        } catch { /* fall back */ }
+      }
+      return JSON.parse(box.dataset.fallback || '[]');
+    }
+    function el(tag: string, cls?: string, text?: string) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    load().then((list) => {
+      if (!list.length) { none.hidden = false; return; }
+      const roleSel = document.querySelector<HTMLSelectElement>('select[name=role]');
+      const typeSel = document.querySelector<HTMLSelectElement>('select[name=jobType]');
+      list.forEach((j) => {
+        if (roleSel && ![...roleSel.options].some((o) => o.text === j.title)) roleSel.add(new Option(j.title, j.title));
+        const card = el('article', 'job');
+        const top = el('div', 'job__top'); top.append(el('h3', '', j.title));
+        const tags = el('div', 'job__tags'); [j.type, j.location, j.experience].filter(Boolean).forEach((t) => tags.append(el('span', '', t)));
+        card.append(top, tags, el('p', 'job__sum', j.summary));
+        const det = document.createElement('details'); det.append(el('summary', '', 'Role details'));
+        const body = el('div', 'job__body'); let ul: HTMLElement | null = null;
+        j.details.split('\n').forEach((line) => {
+          const l = line.trim(); if (!l) return;
+          if (l.startsWith('-')) { if (!ul) { ul = el('ul'); body.append(ul); } ul.append(el('li', '', l.replace(/^-\s*/, ''))); } else { ul = null; body.append(el('p', '', l)); }
+        });
+        det.append(body); card.append(det);
+        const a = el('a', 'btn btn--sm', 'Apply for this role'); (a as HTMLAnchorElement).href = '#apply';
+        a.addEventListener('click', () => { if (roleSel) roleSel.value = j.title; if (typeSel) { const o = [...typeSel.options].find((x) => x.text === j.type); if (o) typeSel.value = o.text; } });
+        card.append(a); box.append(card);
+      });
+    });
+  </script>
 </Base>
