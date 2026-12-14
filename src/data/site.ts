@@ -547,6 +547,7 @@ export const lead = {
   bookingUrl: (env.PUBLIC_BOOKING_URL as string) || '',          // Calendly / Google Calendar booking page
   whatsapp: (env.PUBLIC_WHATSAPP as string) || '919354155311',   // international format, no + or spaces
   gaId: (env.PUBLIC_GA_ID as string) || '',                      // e.g. G-XXXXXXXXXX
+  gtmId: (env.PUBLIC_GTM_ID as string) || 'GTM-PGDN43FS',        // Google Tag Manager container id
   plausibleDomain: (env.PUBLIC_PLAUSIBLE_DOMAIN as string) || '',
   gscVerification: (env.PUBLIC_GSC_VERIFICATION as string) || '',
   linkedin: (env.PUBLIC_LINKEDIN as string) || 'https://www.linkedin.com/company/saltocorp/home/',
