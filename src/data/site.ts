@@ -29,11 +29,11 @@ export const nav = {
   about: [
     { label: 'About us', href: '/about-us/', blurb: 'Who we are and what we do' },
     { label: 'How we think', href: '/about-us/how-we-think/', blurb: 'Mission, vision & the way we work' },
+    { label: 'Career', href: '/career-saltocorp/', blurb: 'Join the team and build with us' },
   ],
   main: [
     { label: 'Portfolio', href: '/portfolio/' },
     { label: 'About us', href: '/about-us/' },
-    { label: 'Career', href: '/career-saltocorp/' },
     { label: 'Blog', href: '/blog-post-saltocorp/' },
     { label: 'Get in Touch', href: '/get-in-touch/' },
   ],
