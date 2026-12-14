@@ -18,7 +18,7 @@ const { page } = Astro.props;
 const [pre, post] = page.title.split(page.accent).length === 2 ? page.title.split(page.accent) : [page.title, ''];
 const hasAccent = page.title.includes(page.accent);
 ---
-<Base title={page.seoTitle} description={page.lead.slice(0, 160)} path={`/${page.slug}/`}>
+<Base title={page.metaTitle ?? page.seoTitle} description={page.lead.slice(0, 160)} path={`/${page.slug}/`}>
   <Fragment slot="head">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: page.seoTitle, provider: { '@type': 'Organization', name: 'SaltoCorp' }, areaServed: 'Worldwide', description: page.lead }} />
     {page.faq && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />}

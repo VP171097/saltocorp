@@ -14,7 +14,7 @@ import BookCall from '../components/BookCall.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { site, pillars, services, whyChoose, marqueeWords, faqs } from '../data/site';
 ---
-<Base path="/">
+<Base title="Web & App Development Company in Noida, India" description="SaltoCorp, a CMMI Level 3 company in Noida, builds websites, web & mobile apps, UI/UX, VR, 3D and data platforms. Get a free quote." path="/">
   <Fragment slot="head">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.general.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
   </Fragment>

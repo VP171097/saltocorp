@@ -199,6 +199,7 @@ export type Block = { title: string; text?: string; items?: string[] };
 export interface ServicePage {
   slug: string;
   seoTitle: string;
+  metaTitle?: string; // overrides the <title> only
   eyebrow: string;
   title: string;
   accent: string; // word(s) in title to highlight
@@ -234,6 +235,7 @@ export const servicePages: Record<string, ServicePage> = {
   web: {
     slug: 'web-design',
     seoTitle: 'Web Development',
+    metaTitle: 'Website & Web App Development Services in India',
     eyebrow: 'Web Dev',
     title: 'Future-ready website design & web development for ambitious brands.',
     accent: 'Future-ready',
@@ -302,6 +304,7 @@ export const servicePages: Record<string, ServicePage> = {
   vr: {
     slug: 'virtual-reality',
     seoTitle: 'Virtual Reality App Development',
+    metaTitle: 'VR App Development Company in India',
     eyebrow: 'Virtual Reality',
     title: 'Virtual Reality App Development',
     accent: 'Virtual Reality',
@@ -362,6 +365,7 @@ export const servicePages: Record<string, ServicePage> = {
   uiux: {
     slug: 'ui-ux-design',
     seoTitle: 'UI/UX Design & Research',
+    metaTitle: 'UI/UX Design Services & Research in India',
     eyebrow: 'UI/UX Design & Research',
     title: 'Crafting Digital Experiences That Inspire, Engage & Convert',
     accent: 'Inspire, Engage & Convert',
@@ -430,6 +434,7 @@ export const servicePages: Record<string, ServicePage> = {
   design: {
     slug: '2d-3d-design',
     seoTitle: '3D & 2D Design and Animation',
+    metaTitle: '3D & 2D Animation & Design Services in India',
     eyebrow: '3D & 2D Design',
     title: '2D & 3D Design & Animation Services — Visual Innovation by SaltoCorp',
     accent: 'Visual Innovation',
@@ -473,6 +478,7 @@ export const servicePages: Record<string, ServicePage> = {
   data: {
     slug: 'data-engineering',
     seoTitle: 'Data Engineering',
+    metaTitle: 'Data Engineering Services: Pipelines & Analytics',
     eyebrow: 'Data Engineering',
     title: 'Data engineering that turns raw data into business decisions.',
     accent: 'business decisions',
