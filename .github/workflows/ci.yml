@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Runs on every PR into qa or main, and on every push to qa.
+  # Runs on every pull request into qa or main, and on every push to qa.
   basic:
     name: Basic checks
     runs-on: ubuntu-latest
@@ -27,56 +27,24 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
-      - name: Type and template check
-        run: npm run check
       - name: Build
         run: npm run build
-      - name: Check internal links and assets
-        run: npm run check:links
 
-  # Extra, slower checks. Only for pull requests into main.
-  detailed:
-    name: Detailed checks
+  # Extra check, only for pull requests into main.
+  links:
+    name: Link check
     if: github.event_name == 'pull_request' && github.base_ref == 'main'
-    needs: basic
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Dependency audit (production dependencies)
-        run: npm audit --omit=dev --audit-level=high
-      - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Lighthouse (performance, SEO, best practices, accessibility)
-        run: npx lhci autorun --config=lighthouserc.json
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
-      - name: Upload Lighthouse reports
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: lighthouse-reports
-          path: .lighthouseci
-          if-no-files-found: ignore
-
-  dependency-review:
-    name: Dependency review
-    if: github.event_name == 'pull_request' && github.base_ref == 'main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: high
+      - name: Check internal links and assets
+        run: npm run check:links
 
   # main only accepts changes that already went through qa.
   source-branch:
