@@ -485,7 +485,7 @@ export const servicePages: Record<string, ServicePage> = {
     lead: 'At SaltoCorp, we design and build the data foundations behind great products — reliable pipelines, lakehouses and analytics platforms on Databricks, PySpark and Microsoft Azure that are scalable, secure and ready for BI and AI.',
     ctaPrimary: { label: 'Get a Free Quote', href: '/get-a-quote/' },
     ctaSecondary: { label: 'Talk to an expert', href: '/get-in-touch/' },
-    chips: ['Databricks', 'PySpark', 'Microsoft Azure', 'Data Pipelines', 'ETL / ELT', 'Delta Lake', 'Lakehouse', 'Azure Data Factory', 'Power BI', 'Real-Time Streaming'],
+    chips: ['Databricks', 'PySpark', 'Microsoft Azure', 'Data Pipelines', 'ETL / ELT', 'Delta Lake', 'Lakehouse', 'Kafka', 'Unity Catalog', 'Real-Time Streaming'],
     introTitle: 'Why Choose SaltoCorp for Data Engineering?',
     intro: [
       { title: 'Business-First Planning', text: 'We start with your goals, not your tools — understanding the decisions your data must support before we design a single pipeline.' },
@@ -495,10 +495,10 @@ export const servicePages: Record<string, ServicePage> = {
     ],
     offersTitle: 'Our Data Engineering Services',
     offers: [
-      { title: 'Data Pipelines & Integration', text: 'Reliable ingestion and transformation from every source:', items: ['ETL / ELT with PySpark', 'Azure Data Factory orchestration', 'API & database integration', 'Batch & incremental loads'] },
-      { title: 'Lakehouse & Warehousing', text: 'Central, trusted storage built for analytics:', items: ['Databricks lakehouse & Delta Lake', 'Medallion (bronze/silver/gold) design', 'Azure Data Lake Storage Gen2', 'Dimensional modelling'] },
-      { title: 'Real-Time & Streaming', text: 'Act on data as it happens:', items: ['Spark Structured Streaming', 'Azure Event Hubs', 'Live dashboards', 'Alerts & monitoring'] },
-      { title: 'Business Intelligence & Dashboards', text: 'Insights your team can actually use:', items: ['Power BI dashboards', 'KPI & reporting automation', 'Self-service analytics', 'Custom admin dashboards'] },
+      { title: 'Data Pipelines & Integration', text: 'Reliable ingestion and transformation from every source:', items: ['ETL / ELT with PySpark', 'Databricks Jobs & Azure Function Apps orchestration', 'API & database integration', 'Batch & incremental loads'] },
+      { title: 'Lakehouse & Warehousing', text: 'Central, trusted storage built for analytics:', items: ['Databricks lakehouse & Delta Lake', 'Medallion (bronze/silver/gold) design', 'Azure Data Lake Storage Gen2', 'Data modelling in Python & SQL'] },
+      { title: 'Real-Time & Streaming', text: 'Act on data as it happens:', items: ['Spark Structured Streaming', 'Kafka streaming', 'Live dashboards', 'Alerts & monitoring'] },
+      { title: 'Reporting & Dashboards', text: 'Insights your team can actually use:', items: ['Curated Gold-layer datasets for reporting', 'KPI & reporting automation', 'Self-service analytics', 'Custom admin dashboards'] },
       { title: 'Data Quality & Governance', text: 'Data you can trust:', items: ['Validation & testing', 'Lineage & documentation', 'Access control', 'Privacy & compliance practices'] },
       { title: 'Cloud Migration & Modernization', text: 'Move from legacy to modern platforms:', items: ['On-premises to Azure migration', 'Legacy ETL to PySpark / Databricks', 'Cost & performance tuning', 'Ongoing support & maintenance'] },
     ],
@@ -526,8 +526,8 @@ export const servicePages: Record<string, ServicePage> = {
     tools: [
       { name: 'Databricks', role: 'Unified lakehouse platform for data engineering, analytics and ML', items: ['Delta Lake', 'Notebooks & Jobs', 'Unity Catalog governance', 'Medallion architecture'] },
       { name: 'PySpark', role: 'Distributed processing for large-scale transformation', items: ['Batch ETL / ELT', 'Spark SQL & DataFrames', 'Structured Streaming', 'Performance tuning'] },
-      { name: 'Microsoft Azure', role: 'Secure, scalable cloud foundation for your data platform', items: ['Azure Data Factory', 'Azure Data Lake Storage Gen2', 'Azure Synapse Analytics', 'Event Hubs & Key Vault'] },
-      { name: 'Analytics & BI', role: 'Putting trusted data in front of decision-makers', items: ['Power BI', 'SQL & Python', 'Custom dashboards', 'APIs for apps'] },
+      { name: 'Microsoft Azure', role: 'Secure, scalable cloud foundation for your data platform', items: ['Azure Data Lake Storage Gen2', 'Azure SQL Server & Cosmos DB', 'Azure Function Apps', 'Key Vault'] },
+      { name: 'Analytics & Reporting', role: 'Putting trusted data in front of decision-makers', items: ['SQL & Python', 'Kafka & Structured Streaming', 'Custom dashboards', 'APIs for apps'] },
     ],
     statsTitle: 'Backed by a Proven Track Record',
     stats: [
@@ -606,7 +606,7 @@ export const packages: Package[] = [
   {
     name: 'Data Engineering',
     for: 'Teams that need reliable pipelines, a lakehouse and analytics',
-    items: ['Databricks lakehouse & Delta Lake', 'PySpark ETL / ELT pipelines', 'Python & SQL transformation and modelling', 'Azure data platform & Power BI reporting'],
+    items: ['Databricks lakehouse & Delta Lake', 'PySpark ETL / ELT pipelines', 'Python & SQL transformation and modelling', 'Azure data platform & reporting-ready Gold layers'],
   },
 ];
 
@@ -616,7 +616,7 @@ export const dataPackages: Package[] = [
     name: 'Data Starter',
     meta: 'Up to ~100 GB · batch',
     for: 'Small to mid-size data that needs to be clean, joined and reportable',
-    items: ['Python & SQL pipelines', 'Azure Data Factory / Azure SQL', 'Data cleaning, modelling & validation', 'Power BI dashboards with scheduled refresh'],
+    items: ['Python & SQL pipelines', 'Azure SQL Server & Azure Function Apps', 'Data cleaning, modelling & validation', 'Reporting-ready datasets with scheduled refresh'],
   },
   {
     name: 'Data Growth',
@@ -667,7 +667,7 @@ export const faqs = {
     { q: 'Can the assets go straight into my website or app?', a: 'Yes. Deployment includes integrating assets into your website, mobile applications and promotional materials.' },
   ],
   data: [
-    { q: 'Which data tools and platforms do you work with?', a: 'We build on Databricks (Delta Lake, notebooks, jobs), PySpark and Microsoft Azure — including Azure Data Factory, Azure Data Lake Storage Gen2, Azure Synapse Analytics and Event Hubs — with SQL, Python and Power BI for analytics.' },
+    { q: 'Which data tools and platforms do you work with?', a: 'We build on Databricks (Delta Lake, notebooks, jobs), PySpark and Microsoft Azure — including Azure Data Lake Storage Gen2, Azure SQL Server, Cosmos DB, Function Apps and Key Vault, plus Kafka and Spark Structured Streaming — with SQL and Python for transformation and analytics.' },
     { q: 'Do you migrate existing ETL and databases?', a: 'Yes. We migrate legacy ETL jobs and on-premises databases to Azure and Databricks, validating data at every step so reports stay consistent.' },
     { q: 'We only have spreadsheets today. Can you help?', a: 'Yes. We start from your business questions, then build the pipelines, storage and dashboards to replace manual reporting.' },
     { q: 'Do you work with real-time data?', a: 'Yes — event streaming, live dashboards and alerts alongside traditional batch pipelines.' },
