@@ -1,0 +1,245 @@
+{
+ "/": {
+  "title": "Web &amp; App Development Company in Noida, India \u2014 SaltoCorp",
+  "description": "SaltoCorp, a CMMI Level 3 company in Noida, builds websites, web &amp; mobile apps, UI/UX, VR, 3D and data platforms. Get a free quote.",
+  "ld": []
+ },
+ "/terms-and-condition/": {
+  "title": "Terms and Condition \u2014 SaltoCorp",
+  "description": "SaltoCorp terms and conditions and privacy policy.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Terms and Condition\",\"item\":\"https://saltocorp.com/terms-and-condition/\"}]}"
+  ]
+ },
+ "/2d-3d-design/": {
+  "title": "3D &amp; 2D Animation &amp; Design Services in India \u2014 SaltoCorp",
+  "description": "Captivating visuals are the cornerstone of a strong brand presence. Our 3D &amp; 2D Design and Animation services elevate your business\u2019s reputation and engage your",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"3D & 2D Animation & Design Services in India\",\"item\":\"https://saltocorp.com/2d-3d-design/\"}]}"
+  ]
+ },
+ "/our-services/": {
+  "title": "Our Services \u2014 SaltoCorp",
+  "description": "Website design, app development, VR, UI/UX, 3D &amp; 2D animation, data engineering and digital marketing \u2014 full-service digital solutions by SaltoCorp.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Services\",\"item\":\"https://saltocorp.com/our-services/\"}]}"
+  ]
+ },
+ "/data-engineering/": {
+  "title": "Data Engineering Services: Pipelines &amp; Analytics \u2014 SaltoCorp",
+  "description": "At SaltoCorp, we design and build the data foundations behind great products \u2014 reliable pipelines, lakehouses and analytics platforms on Databricks, PySpark and",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Data Engineering Services: Pipelines & Analytics\",\"item\":\"https://saltocorp.com/data-engineering/\"}]}"
+  ]
+ },
+ "/virtual-reality/": {
+  "title": "VR App Development Company in India \u2014 SaltoCorp",
+  "description": "At SaltoCorp, we pride ourselves on being 100% committed to innovation. As a leading Application Design and development company, we understand that VR is not ju",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"VR App Development Company in India\",\"item\":\"https://saltocorp.com/virtual-reality/\"}]}"
+  ]
+ },
+ "/web-design/": {
+  "title": "Website &amp; Web App Development Services in India \u2014 SaltoCorp",
+  "description": "Fast, secure, scalable and SEO-optimized websites \u2014 with application-grade functionality built in.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Website & Web App Development Services in India\",\"item\":\"https://saltocorp.com/web-design/\"}]}"
+  ]
+ },
+ "/get-in-touch/": {
+  "title": "Get In Touch \u2014 SaltoCorp",
+  "description": "Every great project begins with a conversation. Talk to SaltoCorp about your website, app or 3D digital experience.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Get In Touch\",\"item\":\"https://saltocorp.com/get-in-touch/\"}]}"
+  ]
+ },
+ "/web-development-company-noida/": {
+  "title": "Website &amp; Web App Development Services in India \u2014 SaltoCorp",
+  "description": "SaltoCorp is a CMMI Level 3 team based in Noida that designs and builds fast, secure, SEO-ready websites, web applications and e-commerce stores for businesses ",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Website & Web App Development Services in India\",\"item\":\"https://saltocorp.com/web-development-company-noida/\"}]}"
+  ]
+ },
+ "/career-saltocorp/": {
+  "title": "Career \u2014 SaltoCorp",
+  "description": "Join SaltoCorp \u2014 industry-experienced developers, designers and marketers. Apply for full-time, internship, work-from-home or part-time roles.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Career\",\"item\":\"https://saltocorp.com/career-saltocorp/\"}]}"
+  ]
+ },
+ "/portfolio/": {
+  "title": "Portfolio \u2014 SaltoCorp",
+  "description": "Brands that trust SaltoCorp, and the capabilities behind our web, app, VR, UI/UX and 3D work.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Portfolio\",\"item\":\"https://saltocorp.com/portfolio/\"}]}"
+  ]
+ },
+ "/web-app-development-company-india/": {
+  "title": "Website &amp; Web App Development Services in India \u2014 SaltoCorp",
+  "description": "From custom web applications and mobile apps to UI/UX, VR and 3D \u2014 SaltoCorp combines CMMI Level 3 processes, transparent communication and long-term support to",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Website & Web App Development Services in India\",\"item\":\"https://saltocorp.com/web-app-development-company-india/\"}]}"
+  ]
+ },
+ "/ui-ux-design/": {
+  "title": "UI/UX Design Services &amp; Research in India \u2014 SaltoCorp",
+  "description": "Great design is more than aesthetics \u2014 it\u2019s about creating digital experiences that feel intuitive, purposeful, and human-centric. With years of expertise in UI",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"UI/UX Design Services & Research in India\",\"item\":\"https://saltocorp.com/ui-ux-design/\"}]}"
+  ]
+ },
+ "/about-us/": {
+  "title": "About us \u2014 SaltoCorp",
+  "description": "SaltoCorp is a next-generation agency born in Noida with one mission \u2014 to make businesses leap forward through reliable technology, creative design, and human-centered innovation.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"About us\",\"item\":\"https://saltocorp.com/about-us/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/": {
+  "title": "Blog \u2014 SaltoCorp",
+  "description": "Guides, trends and best practices on web application development in India from the SaltoCorp team.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"}]}"
+  ]
+ },
+ "/get-a-quote/": {
+  "title": "Get a Free Quote \u2014 SaltoCorp",
+  "description": "Tell us about your website, app, VR or design project and get a scoped estimate from SaltoCorp within 24 hours.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Get a Free Quote\",\"item\":\"https://saltocorp.com/get-a-quote/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/the-best-ui-ux-blogs-and-resources-for-designers-in-2026/": {
+  "title": "The Best UI/UX Blogs &amp; Resources for Designers in 2026 \u2014 SaltoCorp",
+  "description": "Staying updated with the latest trends, tools, and design thinking is essential for UI/UX designers who want to remain competitive in 2026. Whether you\u2019re a s",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"The Best UI/UX Blogs & Resources for Designers in 2026\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/the-best-ui-ux-blogs-and-resources-for-designers-in-2026/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/data-engineering-explained-guide-for-business-leaders/": {
+  "title": "Data Engineering Explained: A Practical Guide for Business Leaders \u2014 SaltoCorp",
+  "description": "Data engineering is the work that makes dashboards, analytics and AI possible. Here is what it covers, what it delivers and how to start without overspending\u2026",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Data Engineering Explained: A Practical Guide for Business Leaders\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/data-engineering-explained-guide-for-business-leaders/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/custom-web-application-development-vs-saas-what-should-you-build/": {
+  "title": "Custom Web App &amp; SaaS: How to Choose the Right Solution \u2014 SaltoCorp",
+  "description": "When businesses plan a digital product, one of the most important decisions they face is choosing between custom web application development and Software as a",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Custom Web App & SaaS: How to Choose the Right Solution\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/custom-web-application-development-vs-saas-what-should-you-build/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/modern-data-platform-on-azure-reference-architecture/": {
+  "title": "Building a Modern Data Platform on Azure: A Practical Reference Architecture \u2014 SaltoCorp",
+  "description": "A clear, layered approach to ingesting, storing, transforming and serving data on Microsoft Azure with ADLS Gen2, Databricks and Kafka\u2026",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Building a Modern Data Platform on Azure: A Practical Reference Architecture\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/modern-data-platform-on-azure-reference-architecture/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/how-indian-web-app-development-companies-ensure-security-scalability/": {
+  "title": "Secure &amp; Scalable Web App Development in India: Best Practices &amp; Techniques \u2014 SaltoCorp",
+  "description": "In today\u2019s digital-first world, web applications must be secure, scalable, and future-ready. As cyber threats increase and user expectations grow, businesses ",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Secure & Scalable Web App Development in India: Best Practices & Techniques\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/how-indian-web-app-development-companies-ensure-security-scalability/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/why-global-businesses-prefer-indian-web-application-development-companies/": {
+  "title": "Why Outsourcing Web Development to India Makes Business Sense \u2014 SaltoCorp",
+  "description": "In the rapidly evolving digital economy of 2026, a web application is no longer just a digital storefront; it is the backbone of business operations. As globa",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Why Outsourcing Web Development to India Makes Business Sense\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/why-global-businesses-prefer-indian-web-application-development-companies/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/common-mistakes-to-avoid-when-hiring-a-web-app-development-company-in-india/": {
+  "title": "How to Choose the Right Web App Development Company Without Mistakes \u2014 SaltoCorp",
+  "description": "India is one of the top destinations for web application development, offering skilled talent, modern technologies, and cost-effective solutions. However, cho",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"How to Choose the Right Web App Development Company Without Mistakes\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/common-mistakes-to-avoid-when-hiring-a-web-app-development-company-in-india/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/web-application-development-trends-in-india-that-will-dominate-2026/": {
+  "title": "From AI to Edge: Top Web App Trends in India 2026 \u2014 SaltoCorp",
+  "description": "Development Trends in India That Will Dominate 2026 The web application development landscape is rapidly evolving \u2014 especially in India, a global hub for digi",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"From AI to Edge: Top Web App Trends in India 2026\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/web-application-development-trends-in-india-that-will-dominate-2026/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/top-technologies-used-by-leading-web-application-development-companies-in-india/": {
+  "title": "Technology Used by Top Web App Development Companies in India \u2014 SaltoCorp",
+  "description": "In 2026, India\u2019s web application development landscape thrives as global businesses seek scalable, innovative solutions from top firms like SaltoCorp. Leading",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Technology Used by Top Web App Development Companies in India\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/top-technologies-used-by-leading-web-application-development-companies-in-india/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/databricks-lakehouse-what-it-is-and-when-you-need-one/": {
+  "title": "Databricks Lakehouse: What It Is and When Your Business Needs One \u2014 SaltoCorp",
+  "description": "A lakehouse combines the flexibility of a data lake with the reliability of a warehouse. Learn how Databricks and Delta Lake work, and when the approach is wo",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Databricks Lakehouse: What It Is and When Your Business Needs One\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/databricks-lakehouse-what-it-is-and-when-you-need-one/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/best-web-application-development-company-in-india-for-startups-smes/": {
+  "title": "Best Indian Web App Development Company for Startup &amp; SMEs Growth \u2014 SaltoCorp",
+  "description": "Top web application development companies in India for startups and SMEs are noted for balancing quality with cost-effective, scalable, and agile solutions, i",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Best Indian Web App Development Company for Startup & SMEs Growth\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/best-web-application-development-company-in-india-for-startups-smes/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/pyspark-for-data-engineering-when-to-use-it/": {
+  "title": "PySpark for Data Engineering: When to Use It (and When Not To) \u2014 SaltoCorp",
+  "description": "PySpark brings Apache Spark\u2019s distributed processing to Python. See what it is good at, common pitfalls and how it fits with Databricks and Azure\u2026",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"PySpark for Data Engineering: When to Use It (and When Not To)\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/pyspark-for-data-engineering-when-to-use-it/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/how-to-choose-the-best-web-application-development-company-in-india/": {
+  "title": "How to Choose the Best Web Application Development Company in India \u2014 SaltoCorp",
+  "description": "Choosing the right web application development company in India can be the difference between a successful digital product and a costly failure. With hundreds",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"How to Choose the Best Web Application Development Company in India\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/how-to-choose-the-best-web-application-development-company-in-india/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/best-web-application-development-company-in-noida/": {
+  "title": "Building Powerful Web Applications from Noida for the World \u2014 SaltoCorp",
+  "description": "Noida has emerged as a significant hub for IT and web development. Learn what to look for in a web application development partner here, the services that mat",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Building Powerful Web Applications from Noida for the World\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/best-web-application-development-company-in-noida/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/why-saltocorp-is-emerging-as-a-trusted-web-app-development-company-in-india/": {
+  "title": "Trusted Quality: The Rise of SaltoCorp in India\u2019s Tech Sector \u2014 SaltoCorp",
+  "description": "India has become a global hub for web application development, known for its technical expertise, innovation, and cost-effective solutions. Among the many com",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Trusted Quality: The Rise of SaltoCorp in India\u2019s Tech Sector\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/why-saltocorp-is-emerging-as-a-trusted-web-app-development-company-in-india/\"}]}"
+  ]
+ },
+ "/blog-post-saltocorp/top-web-application-development-companies-in-india-2026-expert-guide/": {
+  "title": "India\u2019s Top Web Development Companies to Watch in 2026 \u2014 SaltoCorp",
+  "description": "India has emerged as a global powerhouse for web application development, serving startups, SMEs, and enterprises across the world. From scalable SaaS platfor",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"India\u2019s Top Web Development Companies to Watch in 2026\",\"item\":\"https://saltocorp.com/blog-post-saltocorp/top-web-application-development-companies-in-india-2026-expert-guide/\"}]}"
+  ]
+ },
+ "/about-us/how-we-think/": {
+  "title": "How we think: mission, vision &amp; process \u2014 SaltoCorp",
+  "description": "SaltoCorp's mission, vision and the way we work: how we assess needs, gather requirements and deliver customized solutions with clear communication.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"About Us\",\"item\":\"https://saltocorp.com/about-us/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"How we think: mission, vision & process\",\"item\":\"https://saltocorp.com/about-us/how-we-think/\"}]}"
+  ]
+ },
+ "/career-saltocorp/job/": {
+  "title": "Job details \u2014 SaltoCorp",
+  "description": "Role details and how to apply at SaltoCorp.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Career Saltocorp\",\"item\":\"https://saltocorp.com/career-saltocorp/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Job details\",\"item\":\"https://saltocorp.com/career-saltocorp/job/\"}]}"
+  ]
+ },
+ "/404/": {
+  "title": "Page not found \u2014 SaltoCorp",
+  "description": "SaltoCorp a CMMI Level 3 company is a team of app developers creating digital experiences for global visionaries.",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://saltocorp.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Page not found\",\"item\":\"https://saltocorp.com/404/\"}]}"
+  ]
+ }
+}
