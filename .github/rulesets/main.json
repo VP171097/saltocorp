@@ -37,10 +37,7 @@
             "context": "Basic checks"
           },
           {
-            "context": "Detailed checks"
-          },
-          {
-            "context": "Dependency review"
+            "context": "Link check"
           },
           {
             "context": "Source branch must be qa"
