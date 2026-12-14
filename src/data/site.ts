@@ -237,8 +237,6 @@ export interface ServicePage {
   toolsLead?: string;
   packagesTitle?: string;
   packagesLead?: string;
-  packagesTitle?: string;
-  packagesLead?: string;
   tools?: { name: string; role: string; items: string[] }[];
 }
 
