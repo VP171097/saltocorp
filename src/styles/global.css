@@ -518,3 +518,16 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .mcard__go{margin-top:auto;font-weight:600;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.7);align-self:flex-start}
 @media(max-width:900px){.menu{grid-template-columns:1fr}.menu__side{padding:96px 20px 8px}.menu__main{margin:8px 14px 24px;border-radius:22px}.menu__social{margin-top:0}}
 @media(max-width:900px){html.menu-open .nav__in{z-index:3;background:var(--bg);border-radius:0 0 22px 22px;box-shadow:0 10px 24px -18px rgba(15,23,42,.4)}}
+/* ===== tighter vertical spacing across all pages ===== */
+.sec{padding:clamp(40px,5.5vw,76px) 0}
+.sh{margin-bottom:clamp(22px,3vw,40px)}
+.hero{min-height:min(88svh,740px);padding:128px 0 56px}
+.hero--inner{min-height:0;padding:124px 0 36px}
+.hero--short{min-height:0}
+.hero::after{height:90px}
+.hero__cta{margin:24px 0}
+.cta__box{padding:clamp(34px,5vw,64px) 24px}
+.closing{margin-top:36px}
+.foot{padding-top:48px}
+.foot__giant{margin-top:-.05em}
+@media(max-width:900px){.hero{padding-top:104px}.hero--inner{padding-top:104px}}
