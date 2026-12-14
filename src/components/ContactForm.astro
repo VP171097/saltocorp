@@ -1,6 +1,6 @@
 ---
 interface Props { subject?: boolean; title?: string; type?: string; career?: boolean; button?: string; }
-import { careerRoles, jobTypes } from '../data/site';
+import { careerRoles, jobTypes, dataEngineerTracks } from '../data/site';
 const { subject = true, title = 'Send me a message', career = false, button = 'Send Message' } = Astro.props;
 import { lead } from '../data/site';
 const endpoint = lead.formEndpoint;
@@ -18,8 +18,10 @@ const endpoint = lead.formEndpoint;
     <>
       <div class="grid2">
         <label class="field sel field--full"><select name="jobType" required>{jobTypes.map((j) => <option>{j}</option>)}</select><span>Job Type *</span></label>
-        <label class="field sel field--full"><select name="role" required>{careerRoles.map((j) => <option>{j}</option>)}</select><span>We are currently hiring for *</span></label>
+        <label class="field sel field--full"><select name="role" required>{careerRoles.map((j) => <option>{j}</option>)}</select><span>Role *</span></label>
       </div>
+      <label class="field sel field--full" data-track-wrap hidden><select name="dataTrack"><option value="">Select your data platform</option>{dataEngineerTracks.map((j) => <option>{j}</option>)}</select><span>Data Engineer type *</span></label>
+      <label class="field"><input name="skills" required placeholder=" " /><span>Skills (comma separated) *</span></label>
       <label class="field"><input name="resume" type="url" required placeholder=" " /><span>Resume (Drive link) *</span></label>
     </>
   ) : (
