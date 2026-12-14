@@ -2,7 +2,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initNetwork } from './network';
-import { initShowcase } from './showcase';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,9 +57,6 @@ $('[data-dd]').forEach((dd) => {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') dd.classList.remove('open'); });
 });
 
-/* ---------- hero showcase ---------- */
-$<HTMLElement>('[data-showcase]').forEach(initShowcase);
-
 /* ---------- hero network canvases ---------- */
 if (fine) $<HTMLCanvasElement>('[data-net]').forEach(initNetwork); // decorative; skipped on touch devices for speed
 
@@ -114,9 +110,11 @@ $('[data-count]').forEach((el) => {
 $('[data-rotate]').forEach((el) => {
   const words: string[] = JSON.parse(el.dataset.rotate || '[]');
   if (words.length < 2 || reduce) return;
+  const themes: string[] = JSON.parse((el as HTMLElement).dataset.themes || '[]');
   let i = 0;
   setInterval(() => {
     i = (i + 1) % words.length;
+    if (themes[i]) document.dispatchEvent(new CustomEvent('hero-theme', { detail: themes[i] }));
     gsap.to(el, { yPercent: -60, opacity: 0, duration: 0.35, ease: 'power2.in', onComplete: () => { el.textContent = words[i]; gsap.fromTo(el, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'expo.out' }); } });
   }, 2600);
 });

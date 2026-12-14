@@ -7,7 +7,8 @@ export function initNetwork(canvas: HTMLCanvasElement) {
   const mouse = { x: -9999, y: -9999 };
   type P = { x: number; y: number; vx: number; vy: number; r: number };
   let pts: P[] = [];
-  const theme = canvas.dataset.net || 'home';
+  let theme = canvas.dataset.net || 'home';
+  let fade = 1;
   type Sp = { g: string; x: number; y: number; z: number; vx: number; vy: number; r: number; ph: number };
   let sp: Sp[] = [];
   let pk: { a: P; b: P; u: number; s: number }[] = [];
@@ -32,12 +33,16 @@ export function initNetwork(canvas: HTMLCanvasElement) {
       x: Math.random() * w, y: Math.random() * h,
       vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: Math.random() * 1.6 + 0.6,
     }));
-    const g = GL[theme] || [];
-    const per = theme === 'home' ? 1 : 2;
-    sp = [];
-    for (let i = 0; i < g.length * per && g.length; i++) sp.push({ g: g[i % g.length], x: Math.random() * w, y: Math.random() * h, z: 0.5 + Math.random(), vx: (Math.random() - 0.5) * 0.3, vy: -0.15 - Math.random() * 0.3, r: Math.random() * 6, ph: Math.random() * 6 });
+    build();
   };
 
+  const build = () => {
+    const g = GL[theme] || [];
+    const per = theme === 'home' ? 1 : 2;
+    sp = []; packets = []; pk = [];
+    for (let i = 0; i < g.length * per && g.length; i++) sp.push({ g: g[i % g.length], x: Math.random() * w, y: Math.random() * h, z: 0.5 + Math.random(), vx: (Math.random() - 0.5) * 0.3, vy: -0.15 - Math.random() * 0.3, r: Math.random() * 6, ph: Math.random() * 6 });
+  };
+  if (canvas.dataset.net === 'home') document.addEventListener('hero-theme', (e) => { theme = (e as CustomEvent<string>).detail; fade = 0; build(); });
   const dark = () => document.documentElement.dataset.theme === 'dark';
 
   const c1 = (a: number) => (dark() ? `rgba(43,170,225,${a})` : `rgba(10,108,158,${a + 0.1})`);
@@ -125,8 +130,10 @@ export function initNetwork(canvas: HTMLCanvasElement) {
       ctx.fillStyle = dark() ? 'rgba(180,225,255,.85)' : 'rgba(10,108,158,.7)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
     }
     if (pk.length) { pk = pk.filter((q) => q.u < 1); for (const q of pk) { q.u += q.s; ctx.fillStyle = 'rgba(196,107,255,.95)'; ctx.fillRect(q.a.x + (q.b.x - q.a.x) * q.u - 2, q.a.y + (q.b.y - q.a.y) * q.u - 2, 4, 4); } }
+    fade = Math.min(1, fade + 0.03); ctx.globalAlpha = fade;
     for (const q of sp) { q.x += q.vx * q.z; q.y += q.vy * q.z; if (q.y < -80) q.y = h + 60; if (q.x < -100) q.x = w + 60; if (q.x > w + 100) q.x = -60; drawSprite(q); }
     if (theme === 'data') drawPipeline();
+    ctx.globalAlpha = 1;
   };
 
   resize();
