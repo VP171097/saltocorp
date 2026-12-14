@@ -10,7 +10,7 @@ const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document)
 
 /* ---------- smooth scroll ---------- */
 let lenis: Lenis | null = null;
-if (!reduce) {
+if (!reduce && fine) {
   lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
@@ -57,7 +57,7 @@ $('[data-dd]').forEach((dd) => {
 });
 
 /* ---------- hero network canvases ---------- */
-$<HTMLCanvasElement>('[data-net]').forEach(initNetwork);
+if (fine) $<HTMLCanvasElement>('[data-net]').forEach(initNetwork); // decorative; skipped on touch devices for speed
 
 /* ---------- split headings ---------- */
 function splitWords(el: HTMLElement) {
