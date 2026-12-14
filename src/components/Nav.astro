@@ -1,9 +1,11 @@
 ---
-import { nav } from '../data/site';
+import { nav, site, lead } from '../data/site';
 import Icon from './Icon.astro';
 const { path = '/' } = Astro.props;
 const active = (h: string) => (path === h ? 'page' : undefined);
 const inServices = nav.services.some((s) => s.href === path) || path === '/our-services/';
+const svcIcon: Record<string,string> = { '/web-design/':'code','/virtual-reality/':'vr','/ui-ux-design/':'layout','/2d-3d-design/':'cube','/data-engineering/':'db' };
+const socials = [...site.social.map((s) => ({ name: s.name, href: s.href })), ...(lead.linkedin ? [{ name: 'LinkedIn', href: lead.linkedin }] : [])];
 ---
 <header class="nav" data-nav>
   <div class="wrap nav__in">
@@ -19,7 +21,7 @@ const inServices = nav.services.some((s) => s.href === path) || path === '/our-s
           ))}
         </div>
       </div>
-      {nav.main.map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
+      {nav.main.filter((l) => ['/about-us/','/career-saltocorp/'].includes(l.href)).map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
     </nav>
     <a href="/get-a-quote/" class="btn btn--sm magnetic nav__cta" data-track="quote_click"><span>Get a Free Quote</span></a>
     <div class="nav__tools">
@@ -29,11 +31,35 @@ const inServices = nav.services.some((s) => s.href === path) || path === '/our-s
       </button>
     </div>
   </div>
-  <div class="mobile" data-mobile>
-    <a href="/our-services/">Our services</a>
-    {nav.services.map((s) => <a class="sub" href={s.href}>{s.label}</a>)}
-    {nav.main.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a href="/terms-and-condition/" class="sub">Terms and condition</a>
-    <a href="/get-a-quote/" class="btn" data-track="quote_click"><span>Get a Free Quote</span></a>
+  <div class="menu" data-mobile>
+    <aside class="menu__side">
+      <nav class="menu__list" aria-label="Menu">
+        <a href="/">Home</a>
+        <a href="/our-services/" class="on">Our services</a>
+        {nav.main.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <nav class="menu__sec" aria-label="More">
+        <a href="/get-a-quote/" data-track="quote_click">Get a free quote</a>
+        <a href="/terms-and-condition/">Terms and condition</a>
+        <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </nav>
+      <div class="menu__social">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}>
+            {s.name === 'Instagram' && <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>}{s.name === 'Twitter' && <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>}{s.name === 'Facebook' && <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6h1.5V4.3c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.5v3h2.5V21z"/></svg>}{s.name === 'LinkedIn' && <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.75 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.59V21h-4V9.75z"/></svg>}
+          </a>
+        ))}
+      </div>
+    </aside>
+    <section class="menu__main">
+      <h2>Our services</h2>
+      <div class="menu__cards">
+        {nav.services.map((s) => (
+          <a href={s.href} class="mcard"><span class="mcard__ic"><Icon name={svcIcon[s.href] ?? 'arrow'} /></span><b>{s.label}</b><small>{s.blurb}</small><span class="mcard__go">Know More <Icon name="arrow" /></span></a>
+        ))}
+        <a href="/get-a-quote/" class="mcard mcard--cta" data-track="quote_click"><span class="mcard__ic"><Icon name="arrow" /></span><b>Start your project</b><small>Tell us what you need and get a scoped estimate within 24 hours.</small><span class="mcard__go">Get a free quote <Icon name="arrow" /></span></a>
+      </div>
+    </section>
   </div>
 </header>
