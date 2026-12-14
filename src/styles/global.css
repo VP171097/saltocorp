@@ -459,3 +459,33 @@ html:not([data-theme="dark"]) .client{background:transparent}html:not([data-them
 .nav__tools{gap:8px}
 @media(min-width:1081px) and (max-width:1240px){.nav__in{gap:16px}.nav__links>a,.dd__btn{padding:9px 10px}.tool-btn,.wa-btn,.theme-btn{width:40px;height:40px}}
 @media(max-width:560px){.call-btn,.li-btn{display:none}}
+
+/* ===== Infosys-style layout: floating pill navigation + centred hero (background animation unchanged) ===== */
+.nav{border-bottom:0}
+.nav.scrolled{background:transparent;backdrop-filter:none;border-color:transparent;box-shadow:none}
+.nav__in{gap:16px;height:92px;position:relative}
+.burger{display:block;flex:none;width:52px;height:52px;background:#fff;border:0;box-shadow:0 6px 24px -10px rgba(15,23,42,.35)}
+.burger i{left:15px;right:15px;background:#0a1226}.burger i:nth-child(1){top:20px}.burger i:nth-child(2){top:30px}
+.burger[aria-expanded=true] i:nth-child(1),.burger[aria-expanded=true] i:nth-child(2){top:25px}
+.nav__links{position:absolute;left:50%;transform:translateX(-50%);margin:0;padding:6px;gap:2px;border-radius:99px;
+  background:rgba(var(--ink),.10);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(var(--ink),.06)}
+.nav__links>a,.dd__btn{padding:12px 22px;font-size:1rem;color:var(--strong)}
+.nav__cta{margin-left:auto}
+.nav__tools{margin-left:0}
+.mobile{inset:92px 0 0;clip-path:circle(0 at 46px -20px)}
+.mobile.open{clip-path:circle(160% at 46px -20px)}
+@media(max-width:1180px){.nav .nav__links{display:none}.nav .nav__cta{display:none}}
+@media(max-width:1180px){.nav__tools{margin-left:auto}}
+@media(max-width:600px){.nav__in{height:78px}.burger{width:46px;height:46px}.burger i{left:13px;right:13px}.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}.burger[aria-expanded=true] i:nth-child(1),.burger[aria-expanded=true] i:nth-child(2){top:21.5px}.mobile{inset:78px 0 0}}
+/* centred hero */
+.hero__grid{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:8px}
+.hero__grid>div:first-child{display:flex;flex-direction:column;align-items:center}
+.hero .h1{max-width:20ch;font-weight:500;font-size:clamp(2.4rem,6vw,5rem);margin-inline:auto}
+.hero .lead{margin-inline:auto;text-align:center}
+.hero__cta{justify-content:center}
+.hero__visual{max-width:min(760px,100%);margin-inline:auto}
+.hero--inner .wrap.hero__in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero--inner .h1{max-width:22ch;font-weight:500;margin-inline:auto}
+.hero--inner{padding-top:170px}
+.hero{padding-top:150px}
+.hero__in .eyebrow{align-self:center}
