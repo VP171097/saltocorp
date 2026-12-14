@@ -492,10 +492,11 @@ html:not([data-theme="dark"]) .client{background:transparent}html:not([data-them
 /* ===== slide-out menu (Infosys-style): list on the left, card panel on the right ===== */
 .mobile{display:none}
 .menu{position:fixed;inset:0;z-index:2;display:grid;grid-template-columns:minmax(260px,420px) 1fr;background:var(--bg);
-  clip-path:circle(0 at 46px 46px);transition:clip-path .7s var(--ease);visibility:hidden;overflow:auto}
+  clip-path:circle(0 at 46px 46px);transition:clip-path .7s var(--ease);visibility:hidden;overflow-y:auto;overscroll-behavior:contain;align-items:start}
+html.menu-open,html.menu-open body{overflow:hidden}
 .menu.open{clip-path:circle(160% at 46px 46px);visibility:visible}
 .nav__in>.burger,.nav__in>.brand{position:relative;z-index:3}
-.menu__side{padding:130px 28px 28px 28px;background:linear-gradient(rgba(43,170,225,.08),rgba(43,170,225,.08)),var(--bg);display:flex;flex-direction:column;gap:22px}
+.menu__side{min-height:100dvh;box-sizing:border-box;padding:130px 28px 28px 28px;background:linear-gradient(rgba(43,170,225,.08),rgba(43,170,225,.08)),var(--bg);display:flex;flex-direction:column;gap:22px}
 .menu__list{display:flex;flex-direction:column;gap:4px}
 .menu__list a{font:500 1.25rem var(--f-body);color:var(--t1);padding:13px 18px;border-radius:12px;border-left:4px solid transparent;transition:.25s}
 .menu__list a:hover{background:rgba(var(--ink),.05)}
@@ -504,7 +505,7 @@ html:not([data-theme="dark"]) .client{background:transparent}html:not([data-them
 .menu__sec a{font:400 1rem var(--f-body);color:var(--muted);padding:9px 18px}.menu__sec a:hover{color:var(--strong)}
 .menu__social{display:flex;gap:18px;padding:18px 18px 0;margin-top:auto;border-top:1px solid var(--line)}
 .menu__social a{color:var(--t1);display:grid;place-items:center;width:36px;height:36px}
-.menu__main{margin:28px 28px 28px 0;padding:clamp(24px,4vw,56px);background:var(--surface);border-radius:28px;overflow:auto}
+.menu__main{margin:28px 28px 40px 0;padding:clamp(24px,4vw,56px);background:var(--surface);border-radius:28px;min-height:calc(100dvh - 68px)}
 .menu__main h2{font:500 clamp(1.8rem,3vw,2.6rem) var(--f-head);margin:0 0 clamp(20px,3vw,40px)}
 .menu__cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .mcard{display:flex;flex-direction:column;gap:8px;min-height:210px;padding:24px;border-radius:20px;color:#fff;
@@ -516,3 +517,4 @@ html:not([data-theme="dark"]) .client{background:transparent}html:not([data-them
 .mcard__ic{font-size:1.6rem;opacity:.95}.mcard b{font:500 1.35rem var(--f-head)}.mcard small{font-size:.92rem;opacity:.85;line-height:1.5}
 .mcard__go{margin-top:auto;font-weight:600;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.7);align-self:flex-start}
 @media(max-width:900px){.menu{grid-template-columns:1fr}.menu__side{padding:96px 20px 8px}.menu__main{margin:8px 14px 24px;border-radius:22px}.menu__social{margin-top:0}}
+@media(max-width:900px){html.menu-open .nav__in{background:var(--bg);border-radius:0 0 22px 22px;box-shadow:0 10px 24px -18px rgba(15,23,42,.4)}}

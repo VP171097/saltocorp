@@ -47,6 +47,7 @@ burger?.addEventListener('click', () => {
   const open = burger.getAttribute('aria-expanded') !== 'true';
   burger.setAttribute('aria-expanded', String(open));
   mobile?.classList.toggle('open', open);
+  document.documentElement.classList.toggle('menu-open', open);
   open ? lenis?.stop() : lenis?.start();
 });
 $('[data-dd]').forEach((dd) => {
