@@ -601,3 +601,18 @@ html.menu-open .nav.hide{transform:none}
 @media(min-width:901px){#top.hero{padding-top:130px}}
 #top .devices{width:min(640px,88%);margin-top:26px}
 @media(max-width:700px){#top .devices{width:92%}}
+/* first screen: headline, buttons and devices fit the viewport on desktop */
+@media(min-width:901px){
+  #top.hero{min-height:100svh;height:100svh;max-height:none;padding-top:clamp(84px,11vh,120px);padding-bottom:clamp(40px,6vh,64px);justify-content:center}
+  #top .h1{font-size:clamp(2.2rem,min(5.4vw,8.2vh),4.6rem)}
+  #top .lead{font-size:clamp(.95rem,2.1vh,1.12rem);margin-top:clamp(8px,1.6vh,18px)}
+  #top .hero__cta{margin-top:clamp(12px,2.4vh,26px)}
+  #top .devices{width:clamp(220px,calc((100svh - 560px) * 1.75),640px);margin-top:clamp(12px,2.4vh,26px);padding-bottom:0}
+  #top .eyebrow{margin-bottom:clamp(6px,1.4vh,14px)}
+}
+@media(min-width:901px){
+  #top.hero{padding-top:clamp(100px,13vh,136px)}
+  #top .h1{margin-bottom:0}
+  #top .lead{margin-top:clamp(6px,1.2vh,14px)}
+  #top .scrollhint{display:none}
+}
