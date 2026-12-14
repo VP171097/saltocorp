@@ -19,7 +19,7 @@ import { site, pillars, services, whyChoose, marqueeWords, faqs } from '../data/
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.general.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
   </Fragment>
   <section class="hero" id="top">
-    <canvas class="hero__canvas" data-net></canvas>
+    <canvas class="hero__canvas" data-net="home"></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div><div class="orb orb--c"></div>
     <div class="wrap hero__in hero__grid">
       <div>
