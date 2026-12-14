@@ -197,7 +197,7 @@ if (toc.length) {
 /* ---------- analytics events ---------- */
 const track = (name: string, props: Record<string, string> = {}) => {
   const w = window as any;
-  try { w.gtag?.('event', name, props); w.plausible?.(name, { props }); } catch { /* ignore */ }
+  try { (w.dataLayer = w.dataLayer || []).push({ event: name, ...props }); w.gtag?.('event', name, props); w.plausible?.(name, { props }); } catch { /* ignore */ }
 };
 document.addEventListener('click', (e) => {
   const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
