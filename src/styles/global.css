@@ -599,3 +599,5 @@ html.menu-open .nav.hide{transform:none}
 #top.hero{flex-direction:column;justify-content:center;min-height:0;padding-bottom:70px}
 #top .devices{width:min(820px,92%)}
 @media(min-width:901px){#top.hero{padding-top:130px}}
+#top .devices{width:min(640px,88%);margin-top:26px}
+@media(max-width:700px){#top .devices{width:92%}}
