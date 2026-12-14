@@ -679,3 +679,12 @@ html.menu-open .nav.hide{transform:none}
 .job__body{margin-top:10px;color:var(--t1);font-size:.95rem}.job__body ul{padding-left:18px;margin:6px 0}
 .job .btn{align-self:flex-start;margin-top:auto}
 .job__body ul{list-style:disc}
+
+.jobs__none{max-width:760px;margin-top:28px;padding:clamp(22px,3vw,36px)}
+.jobs__none h3{font:500 1.5rem var(--f-head);margin:0 0 10px}.jobs__none p{color:var(--t1)}
+.jobs__none a{color:var(--accent)}
+.subscribe{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.subscribe__row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.subscribe__row .field{flex:1;min-width:230px}
+
+[data-track-wrap][hidden]{display:none!important}
+.jobs__sub{max-width:760px;margin-top:28px;padding:clamp(22px,3vw,36px)}.jobs__sub .subscribe{margin:0;padding:0;border:0}
