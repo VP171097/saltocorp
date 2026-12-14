@@ -16,6 +16,8 @@ import posts from '../data/posts.json';
 interface Props { page: ServicePage; }
 const { page } = Astro.props;
 const [pre, post] = page.title.split(page.accent).length === 2 ? page.title.split(page.accent) : [page.title, ''];
+const themes: Record<string, string> = { 'web-design': 'web', 'virtual-reality': 'vr', 'ui-ux-design': 'ux', '2d-3d-design': 'd3', 'data-engineering': 'data' };
+const netTheme = themes[page.slug] ?? 'web';
 const hasAccent = page.title.includes(page.accent);
 ---
 <Base title={page.metaTitle ?? page.seoTitle} description={page.lead.slice(0, 160)} path={`/${page.slug}/`}>
@@ -24,7 +26,7 @@ const hasAccent = page.title.includes(page.accent);
     {page.faq && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />}
   </Fragment>
   <section class="hero hero--inner">
-    <canvas class="hero__canvas" data-net></canvas>
+    <canvas class="hero__canvas" data-net={netTheme}></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div>
     <div class="wrap hero__in">
       <span class="eyebrow" data-reveal>{page.eyebrow}</span>
