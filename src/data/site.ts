@@ -41,7 +41,7 @@ export const nav = {
 };
 
 // Core team shown on /about-us/our-people/. Leave empty until real details are provided.
-export const people: { name: string; role: string; bio: string; details?: string; experience?: string; skills?: string[]; photo?: string; linkedin?: string }[] = [];
+export const people: { name: string; role: string; bio: string; details?: string; experience?: string; skills?: string[]; badge?: string; photo?: string; linkedin?: string }[] = [];
 
 export const clients = [
   { name: 'Career Thirst', img: '/img/client-careerthirst.png' },

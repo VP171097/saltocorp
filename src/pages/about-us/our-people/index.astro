@@ -31,7 +31,7 @@ const isSample = !people.length;
       <div class="people">
         {list.map((p, i) => (
           <article class="person" data-reveal style={`--d:${i * 70}ms`} data-person={i} tabindex="0" role="button" aria-haspopup="dialog" aria-label={`Open profile: ${p.name}, ${p.role}`}>
-            <div class="person__ph">{p.photo ? <img src={p.photo} alt={p.name} width="132" height="132" loading="lazy" /> : initials(p.name)}</div>
+            <div class="person__ph">{p.photo ? <img src={p.photo} alt={p.name} width="132" height="132" loading="lazy" /> : (p.badge ?? initials(p.name))}</div>
             <h3>{p.name}</h3>
             <div class="role">{p.role}</div>
             <p>{p.bio}</p>
@@ -54,7 +54,7 @@ const isSample = !people.length;
       <a class="btn" href="/get-in-touch/"><span>Talk to the team</span></a>
     </div>
   </div>
-  <script type="application/json" id="people-data" set:html={JSON.stringify(list.map((p) => ({ ...p, initials: initials(p.name) })))}></script>
+  <script type="application/json" id="people-data" set:html={JSON.stringify(list.map((p) => ({ ...p, initials: p.badge ?? initials(p.name) })))}></script>
   <script>
     const data = JSON.parse(document.getElementById('people-data')!.textContent || '[]');
     const m = document.querySelector<HTMLElement>('[data-pmodal]')!;
