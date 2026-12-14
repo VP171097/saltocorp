@@ -687,3 +687,4 @@ html.menu-open .nav.hide{transform:none}
 .subscribe__row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.subscribe__row .field{flex:1;min-width:230px}
 
 [data-track-wrap][hidden]{display:none!important}
+.jobs__sub{max-width:760px;margin-top:28px;padding:clamp(22px,3vw,36px)}.jobs__sub .subscribe{margin:0;padding:0;border:0}

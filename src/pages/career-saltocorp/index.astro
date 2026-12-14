@@ -25,15 +25,18 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
       <div class="jobs__none panel" hidden>
         <h3>No openings at the moment</h3>
         <p>We are not hiring for any position right now, but we are always glad to hear from talented developers, designers and marketers. Please email your CV to <a href={`mailto:${site.email}`}>{site.email}</a> and we will keep it on file for future openings.</p>
+      </div>
+      <div class="panel jobs__sub">
         <form class="subscribe" data-form data-endpoint={lead.formEndpoint} data-kind="Job alerts subscription" novalidate>
-          <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <p><b>Get notified about future openings</b></p>
-          <div class="subscribe__row">
-            <label class="field"><input name="email" type="email" required placeholder=" " autocomplete="email" /><span>Your email *</span></label>
-            <button class="btn" type="submit"><span>Notify me</span></button>
-          </div>
-          <p class="form__msg" role="status" aria-live="polite"></p>
-        </form>
+        <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p><b>Get notified about future openings</b><br /><span class="muted">Tell us the role you are interested in and we will email you when it opens.</span></p>
+        <div class="subscribe__row">
+          <label class="field sel"><select name="roleInterest" required><option value="">Select a role</option>{jobs.map((j) => <option>{j.title}</option>)}<option>Other</option></select><span>Role you are interested in *</span></label>
+          <label class="field"><input name="email" type="email" required placeholder=" " autocomplete="email" /><span>Your email *</span></label>
+          <button class="btn" type="submit"><span>Notify me</span></button>
+        </div>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+      </form>
       </div>
     </div>
   </section>
