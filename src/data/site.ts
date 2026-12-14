@@ -26,6 +26,10 @@ export const nav = {
     { label: '2D & 3D Design', href: '/2d-3d-design/', blurb: 'Animation, modelling & visuals' },
     { label: 'Data Engineering', href: '/data-engineering/', blurb: 'Pipelines, warehouses & analytics' },
   ],
+  about: [
+    { label: 'About us', href: '/about-us/', blurb: 'Who we are and what we do' },
+    { label: 'How we think', href: '/about-us/how-we-think/', blurb: 'Mission, vision & the way we work' },
+  ],
   main: [
     { label: 'Portfolio', href: '/portfolio/' },
     { label: 'About us', href: '/about-us/' },
@@ -34,6 +38,9 @@ export const nav = {
     { label: 'Get in Touch', href: '/get-in-touch/' },
   ],
 };
+
+// Core team shown on /about-us/our-people/. Leave empty until real details are provided.
+export const people: { name: string; role: string; bio: string; details?: string; experience?: string; skills?: string[]; badge?: string; photo?: string; linkedin?: string }[] = [];
 
 export const clients = [
   { name: 'Career Thirst', img: '/img/client-careerthirst.png' },

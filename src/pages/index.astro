@@ -12,7 +12,7 @@ import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
 import BookCall from '../components/BookCall.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { site, pillars, services, whyChoose, marqueeWords, faqs } from '../data/site';
+import { site, services, whyChoose, marqueeWords, faqs } from '../data/site';
 ---
 <Base title="Web & App Development Company in Noida, India" description="SaltoCorp, a CMMI Level 3 company in Noida, builds websites, web & mobile apps, UI/UX, VR, 3D and data platforms. Get a free quote." path="/">
   <Fragment slot="head">
@@ -87,28 +87,6 @@ import { site, pillars, services, whyChoose, marqueeWords, faqs } from '../data/
     <div class="wrap">
       <SectionHead eyebrow="Our clients" title="Our selected happy clients" center />
       <Clients />
-    </div>
-  </section>
-
-  <section class="sec sec--alt">
-    <div class="wrap">
-      <SectionHead eyebrow="How we think" title="Mission, vision & the way we work" />
-      <div class="tabs" data-tabs>
-        <div class="tabs__nav" role="tablist">
-          {pillars.map((p, i) => (
-            <button role="tab" class:list={{ on: i === 0 }} aria-selected={i === 0} data-i={i}><b>{p.n}.</b><span>{p.title}</span></button>
-          ))}
-        </div>
-        <div class="tabs__body">
-          {pillars.map((p, i) => (
-            <div class:list={['tabs__pane', { on: i === 0 }]} role="tabpanel" data-i={i}>
-              <span class="big">{p.n}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   </section>
 
