@@ -31,7 +31,7 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
         <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <p><b>Get notified about future openings</b><br /><span class="muted">Tell us the role you are interested in and we will email you when it opens.</span></p>
         <div class="subscribe__row">
-          <label class="field sel"><select name="roleInterest" required><option value="">Select a role</option>{jobs.map((j) => <option>{j.title}</option>)}<option>Other</option></select><span>Role you are interested in *</span></label>
+          <label class="field sel"><select name="roleInterest" required><option value="">Select a role</option>{careerRoles.map((r) => <option>{r}</option>)}<option>Other</option></select><span>Role you are interested in *</span></label>
           <label class="field"><input name="email" type="email" required placeholder=" " autocomplete="email" /><span>Your email *</span></label>
           <button class="btn" type="submit"><span>Notify me</span></button>
         </div>
@@ -83,18 +83,17 @@ import { site, marqueeWords, careerRoles, jobs, lead } from '../../data/site';
       return JSON.parse(box.dataset.fallback || '[]');
     }
     function el(tag: string, cls?: string, text?: string) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-    load().then((list) => {
-      if (!list.length) { none.hidden = false; return; }
-      const roleSel = document.querySelector<HTMLSelectElement>('select[name=role]');
-      const typeSel = document.querySelector<HTMLSelectElement>('select[name=jobType]');
+    const roleSel = document.querySelector<HTMLSelectElement>('select[name=role]');
+    const typeSel = document.querySelector<HTMLSelectElement>('select[name=jobType]');
       const track = document.querySelector<HTMLElement>('[data-track-wrap]');
       const trackSel = track?.querySelector('select') as HTMLSelectElement | null;
       const sync = () => { const on = /data engineer/i.test(roleSel?.value || ''); if (track) track.hidden = !on; if (trackSel) { trackSel.required = on; if (!on) trackSel.value = ''; } };
       roleSel?.addEventListener('change', sync);
       setTimeout(sync, 0);
-      if (roleSel) roleSel.length = 0;
+    load().then((list) => {
+      if (!list.length) { none.hidden = false; return; }
       list.forEach((j) => {
-        if (roleSel && ![...roleSel.options].some((o) => o.text === j.title)) roleSel.add(new Option(j.title, j.title));
+        if (roleSel && ![...roleSel.options].some((o) => o.text.toLowerCase() === j.title.toLowerCase())) roleSel.add(new Option(j.title, j.title));
         const card = el('article', 'job');
         const top = el('div', 'job__top'); top.append(el('h3', '', j.title));
         const tags = el('div', 'job__tags'); [j.type, j.location, j.experience].filter(Boolean).forEach((t) => tags.append(el('span', '', t)));
