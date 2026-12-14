@@ -273,7 +273,7 @@ $<HTMLFormElement>('[data-form]').forEach((form) => {
 
 /* ---------- floating action buttons: appear after first scroll ---------- */
 const fab = document.querySelector<HTMLElement>('[data-fab]');
-if (fab) { const t = () => fab.classList.toggle('show', scrollY > 240); addEventListener('scroll', t, { passive: true }); t(); }
+if (fab) fab.classList.add('show'); // always visible, floating at the right corner
 
 /* ---------- refresh after fonts/images ---------- */
 addEventListener('load', () => ScrollTrigger.refresh());

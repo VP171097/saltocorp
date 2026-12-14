@@ -549,7 +549,7 @@ export const lead = {
   gaId: (env.PUBLIC_GA_ID as string) || '',                      // e.g. G-XXXXXXXXXX
   plausibleDomain: (env.PUBLIC_PLAUSIBLE_DOMAIN as string) || '',
   gscVerification: (env.PUBLIC_GSC_VERIFICATION as string) || '',
-  linkedin: (env.PUBLIC_LINKEDIN as string) || '',
+  linkedin: (env.PUBLIC_LINKEDIN as string) || 'https://www.linkedin.com/company/saltocorp/home/',
 };
 
 export const trust = [

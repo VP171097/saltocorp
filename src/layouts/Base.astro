@@ -22,7 +22,7 @@ const ld = {
   email: site.email,
   telephone: site.phone,
   address: { '@type': 'PostalAddress', streetAddress: 'Sector 125', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
-  sameAs: site.social.map((s) => s.href),
+  sameAs: [...site.social.map((s) => s.href), lead.linkedin].filter(Boolean),
 };
 ---
 <!doctype html>
