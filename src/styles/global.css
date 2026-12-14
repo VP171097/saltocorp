@@ -688,3 +688,17 @@ html.menu-open .nav.hide{transform:none}
 
 [data-track-wrap][hidden]{display:none!important}
 .jobs__sub{max-width:760px;margin-top:28px;padding:clamp(22px,3vw,36px)}.jobs__sub .subscribe{margin:0;padding:0;border:0}
+.job__row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btn--ghost{background:transparent!important;border:1px solid var(--line);color:var(--strong)!important;box-shadow:none!important}
+.backlink{display:inline-block;margin-bottom:14px;color:var(--t1)}.backlink:hover{color:var(--accent)}
+.hero--job .job__tags{margin-top:14px}
+.jd{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);align-items:start}
+.jd[hidden],.jd__missing[hidden]{display:none}
+.jd__lead{font-size:1.2rem;color:var(--strong);margin:0 0 28px}
+.jd__sec{margin-bottom:32px}.jd__sec h2{font:500 1.5rem var(--f-head);margin:0 0 12px;color:var(--strong)}
+.jd__sec p,.jd__sec li{color:var(--t1);line-height:1.7}.jd__sec ul{list-style:disc;padding-left:22px;display:grid;gap:6px}
+.jd__side{position:sticky;top:96px;padding:26px;display:grid;gap:16px}
+.jd__side h3{margin:0;font:500 1.2rem var(--f-head)}
+.jd__side dl{margin:0;display:grid;gap:12px}.jd__side dt{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t2,var(--t1));opacity:.7}.jd__side dd{margin:2px 0 0;color:var(--strong)}
+.jd__mail{margin:0;font-size:.9rem}.jd__mail a{color:var(--accent)}
+@media(max-width:900px){.jd{grid-template-columns:1fr}.jd__side{position:static}}

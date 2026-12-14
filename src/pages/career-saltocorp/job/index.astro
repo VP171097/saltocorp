@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { jobs, lead } from '../../../data/site';
+---
+<Base title="Job details" description="Role details and how to apply at SaltoCorp." path="/career-saltocorp/job/" noindex>
+  <section class="hero hero--inner hero--job">
+    <canvas class="hero__canvas" data-net="home"></canvas>
+    <div class="wrap hero__in">
+      <a class="backlink" href="/career-saltocorp/#openings">&larr; All careers</a>
+      <h1 class="h1" data-job-title>Job details</h1>
+      <div class="job__tags" data-job-tags></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap jd" data-jd data-csv={lead.jobsCsvUrl} data-fallback={JSON.stringify(jobs)}>
+      <article class="jd__main" data-jd-main></article>
+      <aside class="jd__side panel">
+        <h3>Job overview</h3>
+        <dl data-jd-facts></dl>
+        <a class="btn" data-jd-apply href="/career-saltocorp/#apply"><span>Apply for this role</span></a>
+        <p class="muted jd__mail">Or email your CV to <a href="mailto:mail@saltocorp.com">mail@saltocorp.com</a></p>
+      </aside>
+    </div>
+    <div class="wrap jd__missing" data-jd-missing hidden>
+      <h2>This role is no longer open</h2>
+      <p>Please see our <a href="/career-saltocorp/#openings">current openings</a>.</p>
+    </div>
+  </section>
+  <script>
+    import { loadJobs, el, renderDetails } from '../../../scripts/jobs';
+    const root = document.querySelector<HTMLElement>('[data-jd]')!;
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    loadJobs(root.dataset.csv, root.dataset.fallback).then((list) => {
+      const j = list.find((x) => x.slug === new URLSearchParams(location.search).get('role'));
+      if (!j) { root.hidden = true; document.querySelector<HTMLElement>('[data-jd-missing]')!.hidden = false; return; }
+      document.title = `${j.title} — Careers — SaltoCorp`;
+      document.querySelector('[data-job-title]')!.textContent = j.title;
+      const tags = document.querySelector<HTMLElement>('[data-job-tags]')!;
+      [j.type, j.location, j.experience].filter(Boolean).forEach((t) => tags.append(el('span', '', t)));
+      const main = document.querySelector<HTMLElement>('[data-jd-main]')!;
+      if (j.summary) main.append(el('p', 'jd__lead', j.summary));
+      renderDetails(main, j.details);
+      const facts = document.querySelector<HTMLElement>('[data-jd-facts]')!;
+      ([['Job ref', j.ref], ['Posted', j.posted], ['Department', j.department], ['Location', j.location], ['Job type', j.type], ['Experience', j.experience]] as [string, string | undefined][])
+        .filter(([, v]) => v).forEach(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v!)); facts.append(d); });
+      (document.querySelector('[data-jd-apply]') as HTMLAnchorElement).href = `${base}/career-saltocorp/?role=${j.slug}#apply`;
+    });
+  </script>
+</Base>
