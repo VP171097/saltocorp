@@ -25,6 +25,20 @@ const ld = {
   address: { '@type': 'PostalAddress', streetAddress: 'Sector 125', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
   sameAs: [...site.social.map((s) => s.href), lead.linkedin].filter(Boolean),
 };
+const segs = path.split('/').filter(Boolean);
+const crumbs = segs.length === 0 ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: root + '/' },
+    ...segs.map((seg, i) => ({
+      '@type': 'ListItem',
+      position: i + 2,
+      name: i === segs.length - 1 && title ? title : seg === 'blog-post-saltocorp' ? 'Blog' : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+      item: root + '/' + segs.slice(0, i + 1).join('/') + '/',
+    })),
+  ],
+};
 ---
 <!doctype html>
 <html lang="en" data-form-key={lead.formAccessKey || undefined}>
@@ -51,6 +65,7 @@ const ld = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    {crumbs && <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />}
     {lead.gscVerification && <meta name="google-site-verification" content={lead.gscVerification} />}
     <slot name="head" />
     {lead.plausibleDomain && <script is:inline defer data-domain={lead.plausibleDomain} src="https://plausible.io/js/script.tagged-events.js"></script>}
