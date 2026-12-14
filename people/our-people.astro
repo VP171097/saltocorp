@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import CTA from '../../../components/CTA.astro';
+import { people } from '../../../data/site';
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const sample = [
+  { name: 'Name Surname', role: 'Role / Title', bio: 'A short two-line bio goes here.', details: 'The expanded bio goes here: what this person does, the kind of projects they lead, and how they work with clients.', experience: '8+ years', skills: ['Skill one', 'Skill two', 'Skill three', 'Skill four'] },
+  { name: 'Name Surname', role: 'Role / Title', bio: 'A short two-line bio goes here.', details: 'The expanded bio goes here: what this person does, the kind of projects they lead, and how they work with clients.', experience: '6+ years', skills: ['Skill one', 'Skill two', 'Skill three'] },
+  { name: 'Name Surname', role: 'Role / Title', bio: 'A short two-line bio goes here.', details: 'The expanded bio goes here: what this person does, the kind of projects they lead, and how they work with clients.', experience: '5+ years', skills: ['Skill one', 'Skill two', 'Skill three'] },
+  { name: 'Name Surname', role: 'Role / Title', bio: 'A short two-line bio goes here.', details: 'The expanded bio goes here: what this person does, the kind of projects they lead, and how they work with clients.', experience: '4+ years', skills: ['Skill one', 'Skill two', 'Skill three'] },
+];
+const list = people.length ? people : sample;
+const isSample = !people.length;
+---
+<Base title="Our people: the core team" description="Meet the core team behind SaltoCorp: the people who lead our design, development and delivery." path="/about-us/our-people/">
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net="home"></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>About us</span>
+      <h1 class="h1 split">The <span class="grad">people</span> behind SaltoCorp</h1>
+      <p class="lead" data-reveal>A team of designers, developers, artists and strategists committed to your success.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="Core team" title="Meet the people who lead our work" />
+      {isSample && <span class="sample-tag">SAMPLE LAYOUT · REAL DETAILS COMING</span>}
+      <div class="people">
+        {list.map((p, i) => (
+          <article class="person" data-reveal style={`--d:${i * 70}ms`} data-person={i} tabindex="0" role="button" aria-haspopup="dialog" aria-label={`Open profile: ${p.name}, ${p.role}`}>
+            <div class="person__ph">{p.photo ? <img src={p.photo} alt={p.name} width="132" height="132" loading="lazy" /> : (p.badge ?? initials(p.name))}</div>
+            <h3>{p.name}</h3>
+            <div class="role">{p.role}</div>
+            <p>{p.bio}</p>
+            <span class="person__more">View profile <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            {p.linkedin && <a class="in" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn`}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.75 9.75h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.59V21h-4V9.75z"/></svg></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="pmodal" data-pmodal hidden>
+    <div class="pmodal__back" data-pclose></div>
+    <div class="pmodal__box" role="dialog" aria-modal="true" aria-labelledby="pm-name" data-lenis-prevent>
+      <button class="pmodal__x" data-pclose aria-label="Close profile">×</button>
+      <div class="pmodal__head"><div class="person__ph" data-pm-ph></div><div><h3 id="pm-name" data-pm-name></h3><div class="role" data-pm-role></div><span class="pmodal__exp" data-pm-exp></span></div></div>
+      <p class="pmodal__bio" data-pm-bio></p>
+      <h4>Skills &amp; tools</h4>
+      <ul class="pmodal__skills" data-pm-skills></ul>
+      <a class="btn" href="/get-in-touch/"><span>Talk to the team</span></a>
+    </div>
+  </div>
+  <script type="application/json" id="people-data" set:html={JSON.stringify(list.map((p) => ({ ...p, initials: p.badge ?? initials(p.name) })))}></script>
+  <script>
+    const data = JSON.parse(document.getElementById('people-data')!.textContent || '[]');
+    const m = document.querySelector<HTMLElement>('[data-pmodal]')!;
+    const q = (s: string) => m.querySelector<HTMLElement>(s)!;
+    let last: HTMLElement | null = null;
+    const open = (i: number, from: HTMLElement) => {
+      const p = data[i]; last = from;
+      q('[data-pm-name]').textContent = p.name; q('[data-pm-role]').textContent = p.role;
+      q('[data-pm-exp]').textContent = p.experience || ''; q('[data-pm-exp]').hidden = !p.experience;
+      q('[data-pm-bio]').textContent = p.details || p.bio;
+      q('[data-pm-skills]').innerHTML = (p.skills || []).map((s: string) => `<li>${s.replace(/</g, '&lt;')}</li>`).join('');
+      const ph = q('[data-pm-ph]'); ph.innerHTML = ''; if (p.photo) { const im = document.createElement('img'); im.src = p.photo; im.alt = p.name; ph.appendChild(im); } else ph.textContent = p.initials;
+      m.hidden = false; requestAnimationFrame(() => m.classList.add('on')); document.documentElement.classList.add('menu-open');
+      q('.pmodal__x').focus();
+    };
+    const close = () => { m.classList.remove('on'); document.documentElement.classList.remove('menu-open'); setTimeout(() => (m.hidden = true), 250); last?.focus(); };
+    document.querySelectorAll<HTMLElement>('[data-person]').forEach((c) => {
+      c.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) return; open(+c.dataset.person!, c); });
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(+c.dataset.person!, c); } });
+    });
+    m.querySelectorAll('[data-pclose]').forEach((b) => b.addEventListener('click', close));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
+  </script>
+
+  <CTA title="Want to work with us?" text="Talk to the team about your next project." button="Get in touch" />
+</Base>

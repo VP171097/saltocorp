@@ -641,3 +641,28 @@ html.menu-open .nav.hide{transform:none}
 .phone2{animation:none}
 @media(max-width:700px){.phone2{box-shadow:0 0 0 1px #8a90a0,0 0 0 3px #1a1d26;padding:3.6%}.phone2::before,.phone2::after{display:none}}
 .phone2 img{object-fit:fill}
+
+.dd__panel--sm{width:290px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.person{padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);text-align:center;transition:transform .4s var(--ease),box-shadow .4s}
+.person:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(43,170,225,.5)}
+.person__ph{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font:600 2.2rem var(--f-head);color:#fff;background:linear-gradient(135deg,#2baae1,#7c6bff)}
+.person__ph img{width:100%;height:100%;object-fit:cover}
+.person h3{margin:0 0 2px;font-size:1.15rem}.person .role{color:var(--ai);font-weight:600;font-size:.92rem;margin-bottom:8px}.person p{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.person a.in{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--t1)}
+.sample-tag{display:inline-block;margin-bottom:14px;padding:4px 10px;border-radius:99px;font-size:.75rem;letter-spacing:.08em;background:rgba(255,180,60,.15);color:#ffb43c}
+
+.person{cursor:pointer}.person:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.person__more{display:inline-flex;align-items:center;gap:6px;color:var(--ai);font-weight:600;font-size:.88rem;margin-top:2px}
+.person:hover .person__more svg{transform:translateX(4px)}.person__more svg{transition:transform .3s}
+.pmodal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+.pmodal[hidden]{display:none}.pmodal.on{opacity:1}
+.pmodal__back{position:absolute;inset:0;background:rgba(3,5,12,.72);backdrop-filter:blur(6px)}
+.pmodal__box{position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;padding:30px;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(43,170,225,.5);transform:translateY(16px) scale(.97);transition:transform .35s var(--ease)}
+.pmodal.on .pmodal__box{transform:none}
+.pmodal__x{position:absolute;right:14px;top:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--t1);font-size:1.5rem;line-height:1;cursor:pointer}
+.pmodal__head{display:flex;gap:18px;align-items:center;margin-bottom:16px}.pmodal__head .person__ph{width:92px;height:92px;margin:0;font-size:1.6rem;flex:none}
+.pmodal__head h3{margin:0;font-size:1.4rem}.pmodal__head .role{color:var(--ai);font-weight:600}
+.pmodal__exp{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:.8rem;background:rgba(43,170,225,.14);color:var(--ai)}
+.pmodal__bio{color:var(--t2);line-height:1.7;margin:0 0 16px}.pmodal h4{margin:0 0 8px;font-size:.95rem}
+.pmodal__skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}.pmodal__skills li{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:.86rem}

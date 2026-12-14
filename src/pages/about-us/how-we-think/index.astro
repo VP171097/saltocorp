@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import CTA from '../../../components/CTA.astro';
+import Icon from '../../../components/Icon.astro';
+import { pillars } from '../../../data/site';
+---
+<Base title="How we think: mission, vision & process" description="SaltoCorp's mission, vision and the way we work: how we assess needs, gather requirements and deliver customized solutions with clear communication." path="/about-us/how-we-think/">
+  <section class="hero hero--inner">
+    <canvas class="hero__canvas" data-net="web"></canvas>
+    <div class="orb orb--a"></div><div class="orb orb--b"></div>
+    <div class="wrap hero__in">
+      <span class="eyebrow" data-reveal>About us</span>
+      <h1 class="h1 split">How we <span class="grad">think</span> and work</h1>
+      <p class="lead" data-reveal>Our mission, our vision and the way we turn your requirements into working products.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead eyebrow="How we think" title="Mission, vision & the way we work" />
+      <div class="tabs" data-tabs>
+        <div class="tabs__nav" role="tablist">
+          {pillars.map((p, i) => (
+            <button role="tab" class:list={{ on: i === 0 }} aria-selected={i === 0} data-i={i}><b>{p.n}.</b><span>{p.title}</span></button>
+          ))}
+        </div>
+        <div class="tabs__body">
+          {pillars.map((p, i) => (
+            <div class:list={['tabs__pane', { on: i === 0 }]} role="tabpanel" data-i={i}>
+              <span class="big">{p.n}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Let’s create together" text="Tell us what you need and we’ll show you how we’d build it." button="Get a free quote" />
+</Base>
