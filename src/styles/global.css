@@ -585,3 +585,17 @@ html.menu-open .nav.hide{transform:none}
   .menu__main{margin:4px 12px 8px;padding:10px}.menu__main h2{margin-bottom:6px}.mcard{padding:8px 10px}
 }
 .hero--inner:has(canvas[data-net="data"]){padding-bottom:140px}
+
+/* hero devices: real screenshots of this site in a laptop and phone frame */
+.devices{position:relative;width:min(860px,92%);margin:34px auto 0;padding-bottom:10px;z-index:2}
+.laptop{position:relative;width:86%;filter:drop-shadow(0 40px 60px rgba(43,170,225,.25))}
+.laptop__screen{position:relative;aspect-ratio:960/570;border:9px solid #1a2130;border-bottom-width:12px;border-radius:16px 16px 4px 4px;background:#05070d;overflow:hidden}
+.laptop__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.laptop__screen img.on{opacity:1}
+.laptop__base{height:12px;margin:0 -4%;border-radius:0 0 14px 14px;background:linear-gradient(#2a3347,#121826)}
+.phone2{position:absolute;right:0;bottom:-6px;width:22%;aspect-ratio:390/800;border:6px solid #1a2130;border-radius:26px;overflow:hidden;background:#05070d;box-shadow:0 30px 60px -20px rgba(124,107,255,.5);animation:bob 7s ease-in-out infinite}
+.phone2 img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.devices{margin-top:24px}.laptop__screen{border-width:6px}.phone2{border-width:4px;border-radius:16px}}
+#top.hero{flex-direction:column;justify-content:center;min-height:0;padding-bottom:70px}
+#top .devices{width:min(820px,92%)}
+@media(min-width:901px){#top.hero{padding-top:130px}}
