@@ -9,6 +9,9 @@ export function getStaticPaths() {
 const { post, related } = Astro.props;
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
 const path = `/blog-post-saltocorp/${post.slug}/`;
+const siteRoot = (Astro.site?.href ?? 'https://saltocorp.com').replace(/\/$/, '') + import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonicalUrl = siteRoot + path;
+const ogImg = siteRoot + '/img/og-image.jpg';
 // FAQPage structured data from the "FAQs" section of the article (h3 question + following paragraph)
 const strip = (t: string) => t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const faqAt = post.html.search(/<h3>[^<]*FAQs?\b/i);
@@ -16,7 +19,7 @@ const faqItems = faqAt < 0 ? [] : [...post.html.slice(faqAt).matchAll(/<h3>\s*(?
 ---
 <Base title={post.title} description={post.excerpt.slice(0, 158)} path={path}>
   <Fragment slot="head">
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date, author: { '@type': 'Organization', name: 'SaltoCorp' }, publisher: { '@type': 'Organization', name: 'SaltoCorp' }, description: post.excerpt }} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BlogPosting', mainEntityOfPage: canonicalUrl, image: ogImg, headline: post.title, datePublished: post.date, author: { '@type': 'Organization', name: 'SaltoCorp' }, publisher: { '@type': 'Organization', name: 'SaltoCorp' }, description: post.excerpt }} />
   {faqItems.length > 0 && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems }} />}
   </Fragment>
   <section class="hero hero--inner hero--short">

@@ -20,7 +20,7 @@ const hasAccent = page.title.includes(page.accent);
 ---
 <Base title={page.metaTitle ?? page.seoTitle} description={page.lead.slice(0, 160)} path={`/${page.slug}/`}>
   <Fragment slot="head">
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: page.seoTitle, provider: { '@type': 'Organization', name: 'SaltoCorp' }, areaServed: 'Worldwide', description: page.lead }} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: page.seoTitle, url: `https://saltocorp.com/${page.slug}/`, provider: { '@type': 'Organization', name: 'SaltoCorp', url: 'https://saltocorp.com/', telephone: '+91 93541 55311' }, areaServed: 'Worldwide', description: page.lead }} />
     {page.faq && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />}
   </Fragment>
   <section class="hero hero--inner">
