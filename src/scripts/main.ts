@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initNetwork } from './network';
+import { initShowcase } from './showcase';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,6 +57,9 @@ $('[data-dd]').forEach((dd) => {
   document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') dd.classList.remove('open'); });
 });
+
+/* ---------- hero showcase ---------- */
+$<HTMLElement>('[data-showcase]').forEach(initShowcase);
 
 /* ---------- hero network canvases ---------- */
 if (fine) $<HTMLCanvasElement>('[data-net]').forEach(initNetwork); // decorative; skipped on touch devices for speed

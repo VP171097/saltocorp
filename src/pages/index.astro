@@ -33,9 +33,12 @@ import { site, pillars, services, whyChoose, marqueeWords, faqs } from '../data/
       </div>
       <div class="hero__visual" data-parallax>
         <div class="phone-glow"></div>
-        <img src="/img/mobile.webp" alt="Mobile app design by SaltoCorp" width="1200" height="376" fetchpriority="high" />
+        <div class="showcase" data-showcase aria-label="What we build: web, UI/UX, VR, 3D and data">
+          <div class="showcase__top"><span class="d"></span><span class="d"></span><span class="d"></span><div class="showcase__tabs" data-tabs></div></div>
+          <div class="showcase__stage"><canvas></canvas></div>
+          <div class="showcase__cap"><span data-cap></span><b data-nm></b></div>
+        </div>
         <div class="float f1"><b data-count="75">0</b>+ customers</div>
-        <div class="float f2"><b data-count="98">0</b>% satisfaction</div>
       </div>
     </div>
     <a href="#about" class="scrollhint" aria-label="Scroll down"><span></span></a>
