@@ -218,3 +218,8 @@ html[data-theme="dark"] .cta__box{background:var(--surface)}
 #top.hero.hero--s3{height:auto;min-height:0;max-height:none;display:block;padding-top:104px;padding-bottom:28px}
 #top.hero--s3 .devices{margin:0 auto;padding-bottom:0}
 @media(max-width:900px){#top.hero.hero--s3{padding-top:92px}}
+/* desktop: smaller device mockup so the whole hero card fits the first screen */
+@media(min-width:901px){
+  #top.hero--s3 .herocard{min-height:0;padding:88px 24px 34px}
+  #top.hero--s3 .herocard .devices{width:min(540px,100%)!important}
+}
