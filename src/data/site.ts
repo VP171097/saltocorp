@@ -132,7 +132,7 @@ export const services = [
   },
 ];
 
-export const whyChoose = ['UI and UX Design', 'Concept Art', 'Animation', 'Virtual Reality App', 'Digital Marketing', 'Data Engineering'];
+export const whyChoose = ['Web Development', 'UI and UX Design', 'Concept Art', 'Animation', 'Virtual Reality App', 'Digital Marketing', 'Data Engineering'];
 
 export const marqueeWords = [
   'Website Development',
@@ -233,6 +233,7 @@ export interface ServicePage {
   closing: { title: string; text: string };
   faq?: { q: string; a: string }[];
   articles?: string[];
+  siteTypes?: { title: string; lead?: string; items: Block[] };
   toolsTitle?: string;
   toolsLead?: string;
   packagesTitle?: string;
@@ -289,6 +290,24 @@ export const servicePages: Record<string, ServicePage> = {
       { title: 'UI/UX Design', text: 'Interactive, modern and intuitive design backed by:', items: ['User journey analysis', 'Wireframing', 'Prototyping', 'Usability testing'] },
       { title: 'Website Maintenance', text: 'We ensure your website stays:', items: ['Updated', 'Secure', 'Fast', 'Fully functional'] },
     ],
+    siteTypes: {
+      title: 'Websites we build for every kind of business',
+      lead: 'Whatever your industry, we design and develop a site that fits how your customers find, trust and buy from you.',
+      items: [
+        { title: 'E-commerce stores', text: 'Online shops with catalogue, cart, secure payments, order tracking and inventory sync.', items: ['WooCommerce', 'Shopify', 'Custom checkout'] },
+        { title: 'Retail & local shops', text: 'Product showcases, store locators, offers and WhatsApp ordering for brick-and-mortar brands.', items: ['Catalogue', 'Store locator', 'Click-to-order'] },
+        { title: 'Pharmacy websites', text: 'Medicine catalogues, prescription upload, reorder reminders and home-delivery flows.', items: ['Prescription upload', 'Search & reorder', 'Delivery tracking'] },
+        { title: 'Hospital & clinic websites', text: 'Doctor profiles, department pages, online appointment booking and patient information.', items: ['Appointment booking', 'Doctor profiles', 'Patient portal'] },
+        { title: 'School & college websites', text: 'Admissions, notices, fee and results information, galleries, events and parent or student logins.', items: ['Admissions', 'Notices & events', 'Student/parent portal'] },
+        { title: 'Real estate websites', text: 'Property listings with filters, galleries, maps, virtual tours and enquiry capture.', items: ['Listings & filters', 'Virtual tours', 'Lead forms'] },
+        { title: 'Restaurant & hospitality', text: 'Menus, table or room booking, online ordering and Google-friendly local pages.', items: ['Menu & ordering', 'Table / room booking', 'Local SEO'] },
+        { title: 'Corporate & business sites', text: 'Clear, credible company websites that explain what you do and bring in enquiries.', items: ['Service pages', 'Case studies', 'Lead capture'] },
+        { title: 'Startup & SaaS websites', text: 'Fast landing pages, pricing, sign-up flows and product demos built to convert.', items: ['Landing pages', 'Pricing & sign-up', 'Integrations'] },
+        { title: 'Portfolio & personal brands', text: 'Visual-first sites for designers, doctors, consultants, photographers and creators.', items: ['Galleries', 'Booking', 'Blog'] },
+        { title: 'NGO & community sites', text: 'Cause pages, donation forms, event and volunteer sign-ups with a trustworthy look.', items: ['Donations', 'Events', 'Volunteer forms'] },
+        { title: 'Booking & portal websites', text: 'Custom client portals, dashboards and appointment systems that automate your workflow.', items: ['Client logins', 'Dashboards', 'Automation'] },
+      ],
+    },
     stepsTitle: 'Our Web Development Process',
     steps: [
       { title: 'Planning', text: 'We begin with a detailed understanding of your business goals and industry trends.' },
