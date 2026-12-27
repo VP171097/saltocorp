@@ -8,9 +8,16 @@ const { title = 'We love to collaborate and make awesome content. Let’s talk!'
   <div class="wrap">
     <div class="cta__box" data-reveal>
       <div class="cta__orb"></div>
-      <h2 class="split">{title}</h2>
-      <p>{text}</p>
-      <div class="cta__btns"><a href={href} class="btn btn--lg magnetic" data-track="quote_click"><span>{button}</span><i class="btn__ic"><Icon name="arrow" /></i></a><BookCall /></div>
+      <div class="cta__main">
+        <h2 class="split">{title}</h2>
+        <p>{text}</p>
+        <div class="cta__btns"><a href={href} class="btn btn--lg magnetic" data-track="quote_click"><span>{button}</span><i class="btn__ic"><Icon name="arrow" /></i></a><BookCall /></div>
+      </div>
+      <aside class="cta__side">
+        <h3>Your digital growth partner</h3>
+        <p>We help businesses with their online journey, from understanding your requirements to building custom technical solutions and the strategy that drives real growth.</p>
+        <ul class="ticks"><li><Icon name="check" />Reply within 24 hours</li><li><Icon name="check" />Free, scoped estimate</li><li><Icon name="check" />CMMI Level 3 delivery</li></ul>
+      </aside>
     </div>
   </div>
 </section>
