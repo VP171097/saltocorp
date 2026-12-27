@@ -45,7 +45,7 @@ html[data-theme="dark"] .btn--ghost{background:transparent;color:#fff}
 .link{color:var(--ai)}
 
 /* header: clean white bar with hairline */
-.nav{background:rgba(var(--bgrgb),.92);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.nav{background:rgba(var(--bgrgb),.97);border-bottom:1px solid var(--line)}
 .nav.scrolled{box-shadow:none}
 .nav__in{height:68px}
 .nav__cta.btn{background:#09090b;color:#fff;box-shadow:none}
@@ -223,3 +223,5 @@ html[data-theme="dark"] .cta__box{background:var(--surface)}
   #top.hero--s3 .herocard{min-height:0;padding:88px 24px 34px}
   #top.hero--s3 .herocard .devices{width:min(540px,100%)!important}
 }
+/* backdrop-filter makes the header a containing block, which squashed the full-screen menu into the header bar */
+.nav.scrolled,html:not(.menu-open) .nav.scrolled{background:rgba(var(--bgrgb),.97);backdrop-filter:none}
