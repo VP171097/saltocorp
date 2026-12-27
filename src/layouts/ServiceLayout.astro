@@ -176,10 +176,12 @@ const hasAccent = page.title.includes(page.accent);
   <section class="sec">
     <div class="wrap">
       <SectionHead eyebrow="By the numbers" title={(!page.extra && page.extraList) || !page.statsTitle ? 'Results that speak' : page.statsTitle} />
-      <Stats stats={page.stats} />
-      <div class="closing" data-reveal>
-        <h3>{page.closing.title}</h3>
-        <p>{page.closing.text}</p>
+      <div class:list={['numbers', { 'numbers--one': page.stats.length === 1 }]}>
+        <Stats stats={page.stats} />
+        <div class="closing" data-reveal>
+          <h3>{page.closing.title}</h3>
+          <p>{page.closing.text}</p>
+        </div>
       </div>
     </div>
   </section>

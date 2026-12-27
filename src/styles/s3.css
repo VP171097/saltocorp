@@ -225,3 +225,9 @@ html[data-theme="dark"] .cta__box{background:var(--surface)}
 }
 /* backdrop-filter makes the header a containing block, which squashed the full-screen menu into the header bar */
 .nav.scrolled,html:not(.menu-open) .nav.scrolled{background:rgba(var(--bgrgb),.97);backdrop-filter:none}
+/* a lone stat sits beside the closing statement instead of stretching across the page */
+.numbers--one{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:stretch}
+.numbers--one .stats{display:block;margin:20px 0 0}
+.numbers--one .stat{height:100%;display:flex;flex-direction:column;justify-content:center}
+.numbers--one .closing{margin:20px 0 0;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:760px){.numbers--one{grid-template-columns:minmax(0,1fr)}.numbers--one .stats,.numbers--one .closing{margin-top:16px}}
