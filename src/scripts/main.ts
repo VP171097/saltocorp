@@ -313,3 +313,11 @@ addEventListener('load', () => ScrollTrigger.refresh());
     try { localStorage.setItem('theme', next); } catch {}
   });
 }
+
+/* ---------- carousels (home: latest insights) ---------- */
+$('[data-car]').forEach((car) => {
+  const sec = car.closest('section');
+  const step = () => (car.querySelector('.car__card') as HTMLElement | null)?.getBoundingClientRect().width ?? 320;
+  sec?.querySelector('[data-car-prev]')?.addEventListener('click', () => car.scrollBy({ left: -(step() + 24), behavior: 'smooth' }));
+  sec?.querySelector('[data-car-next]')?.addEventListener('click', () => car.scrollBy({ left: step() + 24, behavior: 'smooth' }));
+});
