@@ -74,6 +74,23 @@ const hasAccent = page.title.includes(page.accent);
     </div>
   </section>
 
+  {page.siteTypes && (
+    <section class="sec">
+      <div class="wrap">
+        <SectionHead eyebrow="Industries" title={page.siteTypes.title} text={page.siteTypes.lead} />
+        <div class="cards cards--3 cards--3col">
+          {page.siteTypes.items.map((b, i) => (
+            <article class="card tilt spot" data-reveal style={`--d:${(i % 3) * 60}ms`}>
+              <h3>{b.title}</h3>
+              {b.text && <p>{b.text}</p>}
+              {b.items && <div class="pills">{b.items.map((it) => <span>{it}</span>)}</div>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   {page.tools && (
     <section class="sec">
       <div class="wrap">

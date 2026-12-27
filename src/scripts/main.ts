@@ -303,7 +303,7 @@ addEventListener('load', () => ScrollTrigger.refresh());
   const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const apply = (t: 'light' | 'dark') => {
     root.dataset.theme = t;
-    meta?.setAttribute('content', t === 'dark' ? '#05070d' : '#f6f8fc');
+    meta?.setAttribute('content', t === 'dark' ? '#05070d' : '#ffffff');
     btn?.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   };
   apply(root.dataset.theme === 'light' ? 'light' : 'dark');
@@ -313,3 +313,11 @@ addEventListener('load', () => ScrollTrigger.refresh());
     try { localStorage.setItem('theme', next); } catch {}
   });
 }
+
+/* ---------- carousels (home: latest insights) ---------- */
+$('[data-car]').forEach((car) => {
+  const sec = car.closest('section');
+  const step = () => (car.querySelector('.car__card') as HTMLElement | null)?.getBoundingClientRect().width ?? 320;
+  sec?.querySelector('[data-car-prev]')?.addEventListener('click', () => car.scrollBy({ left: -(step() + 24), behavior: 'smooth' }));
+  sec?.querySelector('[data-car-next]')?.addEventListener('click', () => car.scrollBy({ left: step() + 24, behavior: 'smooth' }));
+});

@@ -2,6 +2,11 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
+import '../styles/s3.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site, lead } from '../data/site';
@@ -47,11 +52,11 @@ const crumbs = segs.length === 0 ? null : {
   <head>
     <meta charset="utf-8" />
     {lead.gtmId && <script is:inline define:vars={{ gtmId: lead.gtmId }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtmId);</script>}
-    <script is:inline>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+    <script is:inline>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -76,7 +81,7 @@ const crumbs = segs.length === 0 ? null : {
     {lead.gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${lead.gaId}`}></script>}
     {lead.gaId && <script is:inline define:vars={{ gaId: lead.gaId }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',gaId);</script>}
   </head>
-  <body>
+  <body class={path === '/' ? 'home' : undefined}>
     {lead.gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${lead.gtmId}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
     <a class="skip" href="#main">Skip to content</a>
     <div class="progress" aria-hidden="true"><span></span></div>

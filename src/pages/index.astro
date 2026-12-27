@@ -12,39 +12,47 @@ import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
 import BookCall from '../components/BookCall.astro';
 import JsonLd from '../components/JsonLd.astro';
+import CTA from '../components/CTA.astro';
+import posts from '../data/posts.json';
 import { site, services, whyChoose, marqueeWords, faqs } from '../data/site';
+const latest = [...posts].sort((a: any, b: any) => +new Date(b.date) - +new Date(a.date)).slice(0, 8);
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 <Base title="Web & App Development Company in Noida, India" description="SaltoCorp, a CMMI Level 3 company in Noida, builds websites, web & mobile apps, UI/UX, VR, 3D and data platforms. Get a free quote." path="/">
   <Fragment slot="head">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.general.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
   </Fragment>
-  <section class="hero" id="top">
+  <section class="hero hero--s3" id="top">
     <canvas class="hero__canvas" data-net="home"></canvas>
     <div class="orb orb--a"></div><div class="orb orb--b"></div><div class="orb orb--c"></div>
-    <div class="wrap hero__in hero__grid">
-      <div>
-        <span class="eyebrow" data-reveal><i class="dot"></i> CMMI Level 3 company · Noida, India</span>
+    <div class="wrap hero__in">
+      <div class="hero__top">
         <h1 class="h1 split">Young Professionals for your <span class="grad rot" data-rotate='["digital world","next big app","brand story","virtual reality","data platform"]' data-themes='["home","web","d3","vr","data"]'>digital world</span></h1>
-        <p class="lead" data-reveal>SaltoCorp is a team of software developers, animation designers, game developers, XR content creators, and UI/UX developers creating digital experiences for global visionaries.</p>
-        <div class="hero__cta" data-reveal>
-          <a href="/get-a-quote/" class="btn btn--lg magnetic" data-track="quote_click"><span>Get a Free Quote</span><i class="btn__ic"><Icon name="arrow" /></i></a>
-          <BookCall label="Book a free call" />
+        <div class="hero__side">
+          <p class="lead" data-reveal>SaltoCorp is a team of software developers, animation designers, game developers, XR content creators, and UI/UX developers creating digital experiences for global visionaries.</p>
+          <div class="hero__cta" data-reveal>
+            <a href="/get-a-quote/" class="btn btn--lg magnetic" data-track="quote_click"><span>Get a Free Quote</span><i class="btn__ic"><Icon name="arrow" /></i></a>
+            <BookCall label="Book a free call" />
+          </div>
+        </div>
+      </div>
+      <div class="herocard" data-reveal>
+        <div class="herocard__badge herocard__badge--tl"><span class="herocard__n">{site.stats.projects}+ Projects</span><span class="herocard__s">Delivered Worldwide</span></div>
+        <div class="herocard__badge herocard__badge--tr"><span>Design</span><i></i><span>Development</span></div>
+        <div class="devices" aria-hidden="true">
+          <div class="laptop">
+            <div class="laptop__screen"><b class="cam"></b>
+              <img src="/img/device-shop.webp" alt="" width="960" height="570" loading="lazy" class="on" />
+              <img src="/img/device-vr.webp" alt="" width="960" height="570" loading="lazy" />
+              <img src="/img/device-ux.webp" alt="" width="960" height="570" loading="lazy" />
+              <img src="/img/device-data.webp" alt="" width="960" height="570" loading="lazy" />
+            </div>
+            <div class="laptop__base"><i></i></div>
+          </div>
+          <div class="phone2"><b class="isl"></b><img src="/img/device-phone.webp" alt="" width="390" height="800" loading="lazy" /></div>
         </div>
       </div>
     </div>
-    <div class="devices" aria-hidden="true">
-        <div class="laptop">
-          <div class="laptop__screen"><b class="cam"></b>
-            <img src="/img/device-shop.webp" alt="" width="960" height="570" loading="lazy" class="on" />
-            <img src="/img/device-vr.webp" alt="" width="960" height="570" loading="lazy" />
-            <img src="/img/device-ux.webp" alt="" width="960" height="570" loading="lazy" />
-            <img src="/img/device-data.webp" alt="" width="960" height="570" loading="lazy" />
-          </div>
-          <div class="laptop__base"><i></i></div>
-        </div>
-        <div class="phone2"><b class="isl"></b><img src="/img/device-phone.webp" alt="" width="390" height="800" loading="lazy" /></div>
-      </div>
-    <a href="#about" class="scrollhint" aria-label="Scroll down"><span></span></a>
   </section>
 
   <Marquee words={marqueeWords} />
@@ -68,7 +76,7 @@ import { site, services, whyChoose, marqueeWords, faqs } from '../data/site';
 
   <section class="sec sec--alt">
     <div class="wrap">
-      <SectionHead eyebrow="Services" title="What we build, end to end" />
+      <SectionHead eyebrow="Services" title="Services We Offer" text="From concept to deployment, we engineer digital products that scale and perform." center />
       <div class="cards cards--3 svc">
         {services.map((s, i) => (
           <a href={s.href} class:list={["card tilt spot svc__card", { "svc__card--wide": services.length % 3 === 1 && i === services.length - 1 }]} data-reveal style={`--d:${i * 60}ms`}>
@@ -80,6 +88,7 @@ import { site, services, whyChoose, marqueeWords, faqs } from '../data/site';
           </a>
         ))}
       </div>
+      <div class="more"><a href="/our-services/" class="btn btn--ghost"><span>Explore all services</span><Icon name="arrow" /></a></div>
     </div>
   </section>
 
@@ -92,7 +101,7 @@ import { site, services, whyChoose, marqueeWords, faqs } from '../data/site';
 
   <section class="sec">
     <div class="wrap why">
-      <SectionHead eyebrow="Why us" title="Why Choose SaltoCorp For Your Next Project?" />
+      <SectionHead eyebrow="Why us" title="Why Choose SaltoCorp For Your Next Project?" center />
       <ul class="why__list">
         {whyChoose.map((w, i) => <li data-reveal style={`--d:${i * 70}ms`}><span>{String(i + 1).padStart(2, '0')}</span><b>{w}</b><Icon name="arrow" /></li>)}
       </ul>
@@ -101,13 +110,33 @@ import { site, services, whyChoose, marqueeWords, faqs } from '../data/site';
 
   <section class="sec">
     <div class="wrap">
-      <SectionHead eyebrow="Packages" title="Start with the option that fits" text="Every project is scoped to your goals. Choose a starting point and we’ll tailor the quote." />
+      <SectionHead eyebrow="Packages" title="Start with the option that fits" text="Every project is scoped to your goals. Choose a starting point and we’ll tailor the quote." center />
       <Packages />
     </div>
   </section>
 
   <Testimonials />
+  <section class="sec sec--alt" id="insights">
+    <div class="wrap">
+      <div class="sh sh--row">
+        <div><span class="eyebrow" data-reveal>Blog</span><h2 class="split">Latest Insights</h2><p class="lead" data-reveal>Read our latest articles on web development, design, data and tech trends.</p></div>
+        <div class="car__ctl"><a href="/blog-post-saltocorp/" class="link">View All <Icon name="arrow" /></a><button type="button" class="car__b" data-car-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="car__b" data-car-next aria-label="Next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      </div>
+      <div class="car" data-car>
+        {latest.map((p: any) => (
+          <a href={`/blog-post-saltocorp/${p.slug}/`} class="car__card">
+            <div class="car__meta"><time datetime={p.date}>{fmt(p.date)}</time><span>{Math.max(1, Math.round(p.words / 220))} min read</span></div>
+            <h3>{p.title}</h3>
+            <p>{p.excerpt}</p>
+            <span class="car__go">Read article <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <Faq items={faqs.general} />
+  <CTA title="Build & Launch Your Next Big Idea" text="Partner with SaltoCorp to build high-performance websites, apps and data platforms — from the first requirement to deployment and growth." />
 
   <section class="sec sec--alt" id="contact">
     <div class="wrap contact">
