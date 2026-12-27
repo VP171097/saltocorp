@@ -104,6 +104,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { year: 'nume
       <SectionHead eyebrow="Why us" title="Why Choose SaltoCorp For Your Next Project?" center />
       <ul class="why__list">
         {whyChoose.map((w, i) => <li data-reveal style={`--d:${i * 70}ms`}><span>{String(i + 1).padStart(2, '0')}</span><b>{w}</b><Icon name="arrow" /></li>)}
+        <li class="why__cta" data-reveal><a href="/get-a-quote/" data-track="quote_click"><span>Have a project in mind?</span><b>Get a free quote <Icon name="arrow" /></b></a></li>
       </ul>
     </div>
   </section>
